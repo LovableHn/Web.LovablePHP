@@ -1,3 +1,3 @@
 # LovablePHP
 
-Lovable Admin
+Lovable Admin PHP
