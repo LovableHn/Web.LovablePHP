@@ -1,777 +1,319 @@
-<?php
-/*API LOVABLEPHP*/
-declare(strict_types=1);
-spl_autoload_register(function ($class) {
-    require "src/$class.php";
-});
-set_exception_handler("ErrorHandler::handleException");
-header("Content-type: application/json; charset=UTF-8");
-$blocked_ips = ['45.166.93.26', '138.204.180.229', '186.2.159.143', '191.103.86.105', '8.208.10.94'];
-if (in_array($_SERVER['REMOTE_ADDR'], $blocked_ips)) {
-    http_response_code(403);
-    echo json_encode(["error" => "Acceso denegado"]);
-    exit;
-}
-if (
-    substr($_SERVER['REMOTE_ADDR'], 0, 4) !== '172.'
-    && substr($_SERVER['REMOTE_ADDR'], 0, 4) !== '192.'
-) {
-    http_response_code(403);
-    echo json_encode(["error" => "Acceso denegado"]);
-    exit;
-}
-$parts = explode("/", $_SERVER["REQUEST_URI"]);
-$prg = $parts[2];
-$request = $parts[3];
-if ($prg != "" && $request != "") {
-    $db = new Database('as400', 'PHPUSER', 'lova202303');
-    switch ($prg) {
-        case 'Access':
-            $usuario = $_GET['user'] ?? '';
-            $contra = $_GET['ps'] ?? '';
-            $anoing = $_GET['anoing'] ?? '';
-            $numemp = $_GET['numemp'] ?? '';
-            try {
-                $controller = new AccessController($db);
-                $controller->processRequest($request, $usuario, $contra, $anoing, $numemp);
-            } catch (Throwable $e) {
+<!DOCTYPE html>
+<html lang="es">
 
-                ErrorHandler::handleException($e);
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <style type='text/css'>
+        @media (min-width: 1200px) {
+            <?php $FiltroDiv = (float) (isset($_GET['c']) ? $_GET['c'] : 1);
+            if ($FiltroDiv == 2 || $FiltroDiv == 3 || $FiltroDiv == 4 || $FiltroDiv == 5 || $FiltroDiv == 6 || $FiltroDiv == 7) {
+                echo '#colHonMes3,#colHonMes2 {margin-top:11%; margin-bottom:13%;}';
             }
-            break;
-        case 'Radio':
-            try {
-                $controller = new RadioController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
+            ?>
+        }
+        @media (min-width: 1600px) {
+            <?php $FiltroDiv = (float) (isset($_GET['c']) ? $_GET['c'] : 1);
+            if ($FiltroDiv == 2 || $FiltroDiv == 3 || $FiltroDiv == 4 || $FiltroDiv == 5 || $FiltroDiv == 6 || $FiltroDiv == 7) {
+                echo '#colHonMes3,#colHonMes2 {margin-top:11%; margin-bottom:15%;}';
+            }
+            ?>
+        }
+    </style>
+</head>
+<body>
+    <?php
+    include 'layout.php';
+    include 'assets/php/index/phpindex.php';
+    ?>
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb my-0 ms-2">
+                <li class="breadcrumb-item">
+                    <span>Inicio</span>
+                </li>
+                <li class="breadcrumb-item active"><span>Página principal</span></li>
+            </ol>
+        </nav>
+    </div>
+    </header>
+    <div class="body flex-grow-1 px-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <form id="formGraficas" action="assets/php/index/grafica-filtro.php" method="POST">
+                    <div class="row mb-2">
+                        <div class="col-sm-12 col-lg-6 mt-2">
+                            <label>Fecha:</label>
+                            <input type="date" class="form-control" name="fechagra" id="fechagra"
+                                data-date-format="dd/mm/yyyy" onfocus="(this.type='date')" onkeydown="return false;">
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mt-2">
+                            <label>Vista por:</label>
+                            <select class="form-select" id="cbbMesgra" name="cbbMesgra">
+                                <option class="fw-bold" value="1">Lovable de Honduras</option>
+                                <option class="fw-bold" value="2">Tiendas Honduras (Lov. Ecommerce)</option>
+                                <option class="fw-bold" value="3">Tiendas Honduras (Mod. Íntima)</option>
+                                <option class="fw-bold" value="4">Tiendas Guatemala</option>
+                                <option class="fw-bold" value="5">Tiendas El Salvador</option>
+                                <option class="fw-bold" value="6">Tiendas Nicaragua</option>
+                                <option class="fw-bold" value="7">Tiendas Costa Rica</option>
+                                <option class="fw-bold" value="8">Tiendas Republica Dominicana</option>
+                            </select>
+                            <input type="text" id="fechaCk10" name="fechaCk10" class="d-none">
+                        </div>
+                        <div class="col-12 mt-3">
+                            <div class="form-check form-switch ms-2">
+                                <input class="form-check-input fs-5 " type="checkbox" role="switch" id="dolaresCk"
+                                    name="dolaresChk">
+                                <label class="form-check-label fs-5 fw-bold " for="dolaresCk">Valores en dólares</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!--GRAFICAS-->
+        <div class="mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="text-center fw-bold" id="tituloGraficasVentas"> </h4>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12 col-lg-8 d-flex flex-column" id="caja1">
+                            <div class="card " style="height:100%;">
+                                <div class="card-body row align-items-center">
+                                    <div class="row justify-content-evenly">
+                                        <?php
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7) {
+                                            echo '<div id="colHonDia" class="col-12 col-lg-6">
+                                                            <h5 class="mt-2 mb-1 text-center">Ventas del día</h5>
+                                                            <canvas id="HonDia"></canvas>
+                                                        </div>';
+                                        } else {
+                                            echo '<div id="colHonDia" class="col-12">
+                                                            <h5 class="mt-2 mb-4 text-center">Ventas del día</h5>
+                                                            <canvas id="HonDia" class="mt-3 mb-5"></canvas>
+                                                        </div>';
+                                            echo '<script>$("#HonDia").hide()</script>';
+                                        }
 
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Videos':
-            try {
-                $controller = new VideosController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7) {
+                                            echo '<div id="colHonMes" class="col-12 col-lg-6">
+                                                            <h5 class="mt-2 mb-1 text-center">Ventas del Mes</h5>
+                                                            <canvas id="HonMes1"></canvas>
+                                                        </div>';
+                                        } else {
+                                            echo '<div id="colHonMes" class="col-12">
+                                                            <h5 class="mt-5 mb-4 text-center">Ventas del Mes</h5>
+                                                            <canvas id="HonMes1" class="mt-3 mb-3"></canvas>
+                                                        </div>';
+                                            echo '<script>$("#HonMes1").hide()</script>';
+                                        }
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <div class="card mb-2 ">
+                                <div class="card-body">
+                                    <div class="form-check form-switch ms-2">
+                                        <input class="form-check-input fs-5 " type="checkbox" role="switch" id="fechaCk"
+                                            name="fechaCk">
+                                        <h6 class="form-check-label" for="fechaCk">Mostrar valores hasta <b><span>final
+                                                    de mes</span></b></h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card ">
+                                <div class="card-body  ">
+                                    <h6 class="text-center fw-bold">Comparativo con mes anterior</h6>
+                                    <h6 class="text-center mb-3">hasta el <span id="lblFechaCk1">día 7</span> del mes
+                                    </h6>
+                                    <div class="row justify-content-center ">
+                                        <?php
+                                        if ($mesGraficas2 == 12) {
+                                            echo '
+                                <div id="colHonMes2" class="col-12 col-lg-9">
+                                <div class="d-flex justify-content-evenly">
+                                <div  class="text-center">
+                                <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas1) . ' ' . $anoGraficas1 . '</label>
+                                <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(25, 170, 222,1);"></div>
+                                </div>
+                                <div   class="text-center">
+                                <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas2) . ' ' . $anoGraficas2 . '</label>
+                                <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(125, 58, 193,1);"></div>
+                                </div>
+                                </div>
+                                <div class="position-relative">
+                                <canvas id="HonMes2" height="230px" ></canvas>
+                                </div>
+                                <label for="productosCk d-none">Mostrar valores hasta <b>final de mes</b></label>
+                            </div>';
+                                        } else {
+                                            echo '
+                                <div id="colHonMes2" class="col-12 col-lg-9">
+                                <div class="d-flex justify-content-evenly">
+                                <div  class="text-center">
+                                <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas1) . ' ' . $anoGraficas1 . '</label>
+                                <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(25, 170, 222,1);"></div>
+                                </div>
+                                <div  class="text-center">
+                                <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas2) . ' ' . $anoGraficas1 . '</label>
+                                <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(125, 58, 193,1);"></div>
+                                </div>
+                                </div>
+                                <div class="position-relative">
+                                <canvas id="HonMes2" height="230px" ></canvas>
+                                </div>
+                                <label class="fs-6 d-none">Valores hasta: <b>' . (($fechacheck == "true") ? 'Final del mes' : 'Fecha Actual') . '</b></label>
+                            </div>';
+                                        }
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="row justify-content-center ">
+                                        <div class="col-7" id="var1">
+                                            <h6 class="text-center">Variación</h6>
+                                        </div>
+                                        <div class="col-5" id="cre1">
+                                            <h6 class="text-center">Crecimiento</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12 col-lg-8 d-flex flex-column">
+                            <div class="card mt-2" style="height:100%;">
+                                <div class="card-body justify-content-center">
+                                    <?php
+                                    echo '
+                                    <div class="d-flex justify-content-center">
+                                    <div id="" class="col-12 col-lg-4">
+                                    <h6 class="text-center fw-bold mt-1 mb-2">Comparativo Año actual vs Año Anterior</h6>
+                                    <div class="position-relative">
+                                    <canvas id="AnualGrafica" height="250px" ></canvas>
+                                    </div>
+                                    <div class="d-flex justify-content-around">
+                                    <div class="text-center">
+                                    <label class="responsive-font-example fw-bold">Año ' . $anoGraficas1 . '</label>
+                                    <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(25, 170, 222,1);"></div>
+                                    </div>
+                                    <div class="text-center">
+                                    <label class="responsive-font-example fw-bold">Año ' . $anoGraficas2 . '</label>
+                                    <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(125, 58, 193,1);"></div>
+                                    </div>
+                                    </div>
+                                    </div>
+                                    </div>';
+                                    ?>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4 d-flex flex-column">
+                            <div class="card mt-2" style="height:100%;">
+                                <div class="card-body">
+                                    <h6 class="text-center fw-bold">Comparativo con mismo mes del año anterior</h6>
+                                    <h6 class="text-center mb-3">hasta el <span id="lblFechaCk2">día 7</span> del mes
+                                    </h6>
+                                    <div class="row justify-content-center ">
+                                        <?php
+                                        echo '<div id="colHonMes3" class="col-12 col-lg-9">
+                                            <div class="d-flex justify-content-evenly">
+                                                <div class="text-center">
+                                                    <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas1) . ' ' . $anoGraficas1 . '</label>
+                                                    <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(25, 170, 222,1);"></div>
+                                                </div>
+                                                <div class="text-center">
+                                                    <label class="responsive-font-example fw-bold">' . obtenerNombreMes($mesGraficas1) . ' ' . $anoGraficas2 . '</label>
+                                                    <div class="" style="display:inline-block; width:30px; height:20px; background-color:rgba(125, 58, 193,1);"></div>
+                                                </div>
+                                            </div>
+                                            <div class="position-relative">
+                                                <canvas id="HonMes3" height="230px"></canvas>
+                                            </div>
+                                            <label class="fs-6 d-none">Valores hasta: <b>' . (($fechacheck == "true") ? 'Final del mes' : 'Fecha Actual') . '</b></label>
+                                        </div>';
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Cortes':
-            try {
-                $controller = new CortesController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
+                </div>
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12 col-lg-8 d-flex flex-column">
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <?php
+                                        // Aquí se imprime un div con un título de Variación Anual
+                                        print '<div id="varAnual1" class="col-12 col-md-6">';
+                                        print '<h5 class="mt-md-2 text-center">Variación Anual</h5>';
+                                        print '</div>';
 
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Users':
-            $codusu = $_GET['codusu'] ?? '';
-            $contra = $_GET['contra'] ?? '';
-            $nomusu = $_GET['nomusu'] ?? '';
-            $anoing = $_GET['anoing'] ?? '';
-            $numemp = $_GET['numemp'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $nivel = $_GET['nivel'] ?? '';
-            $prov1 = $_GET['prov1'] ?? '';
-            $prov2 = $_GET['prov2'] ?? '';
-            $peresp = $_GET['peresp'] ?? '';
-            try {
-                $controller = new UsersController($db);
-                $controller->processRequest($request, $codusu, $contra, $nomusu, $anoing, $numemp, $cia, $nivel, $prov1, $prov2, $peresp);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Opc':
-            $code2 = $_GET['code2'] ?? '';
-            $code = $_GET['code'] ?? '';
-            $desc = $_GET['desc'] ?? '';
-            $estad = $_GET['estad'] ?? '';
-            $modulo = $_GET['modulo'] ?? '';
-            $opcion = $_GET['opcion'] ?? '';
-            $abrv = $_GET['abrv'] ?? '';
-            try {
-                $controller = new OpcionesController($db);
-                $controller->processRequest($request, $code, $desc, $estad, $modulo, $opcion, $code2, $abrv);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Index':
-            $usuario = $_GET['user'] ?? '';
-            $fechaGraficas = $_GET['fechaGraficas'] ?? '';
-            $compFiltro = $_GET['compFiltro'] ?? '';
-            $dolarescheck = $_GET['dck'] ?? '';
-            $mesGraficas1 = $_GET['mesGraficas1'] ?? '';
-            $anoGraficas1 = $_GET['anoGraficas1'] ?? '';
-            $diagrafica = $_GET['diagrafica'] ?? '';
-            $mesGraficas2 = $_GET['mesGraficas2'] ?? '';
-            $anoGraficas2 = $_GET['anoGraficas2'] ?? '';
-            try {
-                $controller = new IndexController($db);
-                $controller->processRequest($request, $usuario, $fechaGraficas, $compFiltro, $dolarescheck, $mesGraficas1, $anoGraficas1, $diagrafica, $mesGraficas2, $anoGraficas2);
-            } catch (Throwable $e) {
+                                        // Aquí se imprime un div con un título de Crecimiento Anual
+                                        print '<div id="varAnual2" class="col-12 col-md-6">';
+                                        print '<h5 class="mt-2 text-center">Crecimiento Anual</h5>';
+                                        print '</div>';
+                                        ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4 d-flex flex-column">
+                            <div class="card mt-2">
+                                <div class="card-body p-4">
+                                    <div class="row justify-content-center ">
+                                        <!-- Aquí se imprime un div con un título de Variación -->
+                                        <div class="col-7 mt-2" id="var2">
+                                            <h6 class="text-center">Variación</h6>
+                                        </div>
+                                        <!-- Aquí se imprime un div con un título de Crecimiento -->
+                                        <div class="col-5 mt-2" id="cre2">
+                                            <h6 class="text-center">Crecimiento</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card mt-2 ">
+                        <div class="card-body">
+                            <!-- Aquí se imprime un título de Promedios por transacción -->
+                            <h5 class="text-center mb-4 pt-3">Promedios por transacción</h5>
+                            <!-- Este es un div donde se mostrarán los promedios -->
+                            <div id="promediosVal" class="row border">
 
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0001P':
-            $fechaFiltro = $_GET['fechaFiltro'] ?? '';
-            $compFiltro = $_GET['compFiltro'] ?? '';
-            //$compFiltro=str_replace('/',' ',$compFiltro);
-            $usuario = $_GET['usuario'] ?? '';
-            $case = $_GET['case'] ?? '';
-            $ck1 = $_GET['ck1'] ?? 'false';
-            $ck2 = $_GET['ck2'] ?? 'false';
-            $noFiltro = $_GET['noFiltro'] ?? '';
-            $noFiltro2 = $_GET['noFiltro2'] ?? '';
-            $mes = $_GET['mes'] ?? '';
-            $anio = $_GET['anio'] ?? '';
-            $fac = $_GET['fac'] ?? '';
-            $vend = $_GET['vend'] ?? '';
-            try {
-                $controller = new ZLO0001PController($db);
-                $controller->processRequest($request, $fechaFiltro, $compFiltro, $usuario, $case, $ck1, $ck2, $noFiltro, $noFiltro2, $mes, $anio, $fac, $vend);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0002P':
-            $orden = $_GET['orden'] ?? '';
-            $otros = $_GET['otros'] ?? '';
-            $filtro = $_GET['filtro'] ?? '';
-            $ano = $_GET['ano'] ?? '';
-            $mes = $_GET['mes'] ?? '';
-            try {
-                $controller = new ZLO0002PController($db);
-                $controller->processRequest($request, $orden, $otros, $filtro, $ano, $mes);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0003P':
-            $ano = $_GET['ano'] ?? '';
-            $mes = $_GET['mes'] ?? '';
-            $mes2 = $_GET['mes2'] ?? '';
-            $marca = $_GET['marca'] ?? '';
-            try {
-                $controller = new ZLO0003PController($db);
-                $controller->processRequest($request, $ano, $mes, $mes2, $marca);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0005P':
-            try {
-                $controller = new ZLO0005PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0009P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            try {
-                $controller = new ZLO0009PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0010P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            try {
-                $controller = new ZLO0010PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0011P':
-            $ano = $_GET['anopro'] ?? '';
-            $mes = $_GET['mespro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            try {
-                $controller = new ZLO0011PController($db);
-                $controller->processRequest($request, $ano, $mes, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0012P':
-            $agrup = $_GET['agrup'] ?? '';
-            $cond = $_GET['cond'] ?? '';
-            $filtro = $_GET['filtro'] ?? '';
-            $title = $_GET['title'] ?? '';
-            $estilo = $_GET['estilo'] ?? '';
-            $usuario = $_GET['user'] ?? '';
-            try {
-                $controller = new ZLO0012PController($db);
-                $controller->processRequest($request, $agrup, $cond, $filtro, $title, $estilo, $usuario);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0013P':
-            $marca = $_GET['marca'] ?? '';
-            $plan = $_GET['plan'] ?? '';
-            $inventarios = $_GET['inventarios'] ?? '';
-            $clasificacion = $_GET['clasificacion'] ?? '';
-            $orden = $_GET['orden'] ?? '';
-            $filtro = $_GET['filtro'] ?? '';
-            $repro = $_GET['repro'] ?? '';
-            $estado = $_GET['estado'] ?? '';
-            $btnor = $_GET['btnor'] ?? '';
-            $formato = $_GET['formato'] ?? '';
-            $ano = $_GET['ano'] ?? '';
-            $estilo = $_GET['estilo'] ?? '';
-            $searchVal = $_GET['searchVal'] ?? '';
-            try {
-                $controller = new ZLO0013PController($db);
-                $controller->processRequest($request, $marca, $plan, $estado, $inventarios, $clasificacion, $orden, $filtro, $repro, $btnor, $formato, $ano, $estilo, $searchVal);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0013PA':
-            $marca = $_GET['marca'] ?? '';
-            $plan = $_GET['plan'] ?? '';
-            $inventarios = $_GET['inventarios'] ?? '';
-            $clasificacion = $_GET['clasificacion'] ?? '';
-            $orden = $_GET['orden'] ?? '';
-            $filtro = $_GET['filtro'] ?? '';
-            $repro = $_GET['repro'] ?? '';
-            $estado = $_GET['estado'] ?? '';
-            $btnor = $_GET['btnor'] ?? '';
-            $formato = $_GET['formato'] ?? '';
-            $ano = $_GET['ano'] ?? '';
-            $estilo = $_GET['estilo'] ?? '';
-            $searchVal = $_GET['searchVal'] ?? '';
-            try {
-                $controller = new ZLO0013PAController($db);
-                $controller->processRequest($request, $marca, $plan, $estado, $inventarios, $clasificacion, $orden, $filtro, $repro, $btnor, $formato, $ano, $estilo, $searchVal);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0014P':
-            $agrup = $_GET['agrup'] ?? '';
-            $title = $_GET['title'] ?? '';
-            try {
-                $controller = new ZLO0014PController($db);
-                $controller->processRequest($request, $agrup, $title);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'EmailSender':
-            $pais = $_GET['pais'] ?? '';
-            $tipo = $_GET['tipo'] ?? '';
-            $clie = $_GET['clie'] ?? '';
-            $clieEmail = $_GET['clieEmail'] ?? '';
-            $texto = $_GET['texto'] ?? '';
-            $numcupon = $_GET['numcupon'] ?? '';
-            $moneda = $_GET['moneda'] ?? '';
-            $valor = $_GET['valor'] ?? '';
-            try {
-
-                $controller = new CorreosCuponController($db);
-                $controller->processRequest($request, $pais, $tipo, $clie, $clieEmail, $texto, $numcupon, $moneda, $valor);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0015P':
-            $tipo = $_GET['tipo'] ?? '';
-            $proveedor = $_GET['proveedor'] ?? '';
-            $mod = $_GET['apl'] ?? '';
-            $tipoas = $_GET['tip'] ?? '';
-            $usuario = $_GET['user'] ?? '';
-            $cod = $_GET['cod'] ?? '';
-            try {
-                $controller = new ZLO0015PController($db);
-                $controller->processRequest($request, $tipo, $proveedor, $mod, $tipoas, $usuario, $cod);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0016P':
-            $anoing = $_GET['anoing'] ?? '';
-            $numemp = $_GET['numemp'] ?? '';
-            $nomdoc = $_GET['nomdoc'] ?? '';
-            $urldoc = $_GET['urldoc'] ?? '';
-            $tipdoc = $_GET['tipdoc'] ?? '';
-            $coddep = $_GET['coddep'] ?? '';
-            $codsec = $_GET['secdep'] ?? '';
-            $cam1 = $_GET['CAM1'] ?? '';
-            $cam2 = $_GET['CAM2'] ?? '';
-            $cam3 = $_GET['CAM3'] ?? '';
-            $cam4 = $_GET['CAM4'] ?? '';
-            $cam5 = $_GET['CAM5'] ?? '';
-            $cam6 = $_GET['CAM6'] ?? '';
-            $cam7 = $_GET['CAM7'] ?? '';
-            $cam8 = $_GET['CAM8'] ?? '';
-            $cam9 = $_GET['CAM9'] ?? '';
-            $cam10 = $_GET['CAM10'] ?? '';
-            $fecha1 = $_GET['fecha1'] ?? '';
-            $fecha2 = $_GET['fecha2'] ?? '';
-            $fecha3 = $_GET['fecha3'] ?? '';
-            $fecha4 = $_GET['fecha4'] ?? '';
-
-            $cia = $_GET['cia'] ?? '';
-            $prov = $_GET['prv'] ?? '';
-            $numdoc = $_GET['doc'] ?? '';
-            $mod = $_GET['apl'] ?? '';
-            $tipoas = $_GET['tip'] ?? '';
-            $tienda = $_GET['tie'] ?? '';
-            $cod = $_GET['cod'] ?? '';
-            $usuario = $_GET['user'] ?? '';
-            $fecgra = $_GET['fecgra'] ?? '';
-            $horgra = $_GET['horgra'] ?? '';
-            try {
-                $controller = new ZLO0016PController($db);
-                $controller->processRequest($request, $anoing, $numemp, $nomdoc, $urldoc, $tipdoc, $coddep, $codsec, $cam1, $cam2, $cam3, $cam4, $cam5, $cam6, $cam7, $cam8, $cam9, $cam10, $fecha1, $fecha2, $fecha3, $fecha4, $cia, $prov, $numdoc, $mod, $tipoas, $tienda, $cod, $usuario, $fecgra, $horgra);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0017P':
-            $anio = $_GET['anio'] ?? '';
-            $paises = $_GET['paises'] ?? '';
-            $tiendas = $_GET['tiendas'] ?? '';
-            try {
-                $controller = new ZLO0017PController($db);
-                $controller->processRequest($request, $anio, $paises, $tiendas);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0018P':
-            $nomdoc = $_GET['nomdoc'] ?? '';
-            $urldoc = $_GET['urldoc'] ?? '';
-            $estado = $_GET['estado'] ?? '';
-            $prov1 = $_GET['prov1'] ?? '';
-            $fech1 = $_GET['fech1'] ?? '';
-            $fech2 = $_GET['fech2'] ?? '';
-            try {
-                $controller = new ZLO0018PController($db);
-                $controller->processRequest($request, $nomdoc, $urldoc, $estado, $prov1, $fech1, $fech2);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0019P':
-            $anio = $_GET['anio'] ?? '';
-            $tiendas = $_GET['tiendas'] ?? '';
-            try {
-                $controller = new ZLO0019PController($db);
-                $controller->processRequest($request, $anio, $tiendas);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0020P':
-            $fechaFiltro = $_GET['fechaFiltro'] ?? '';
-            $usuario = $_GET['usuario'] ?? '';
-            $case = $_GET['case'] ?? '';
-            $filtro = $_GET['filtro'] ?? '';
-            $mostrar = $_GET['mostrar'] ?? '';
-            try {
-                $controller = new ZLO0020PController($db);
-                $controller->processRequest($request, $fechaFiltro, $usuario, $case, $filtro, $mostrar);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0021P':
-            $numped = $_GET['numped'] ?? '';
-            $vxc = $_GET['vxc'] ?? '';
-            $sendclie = $_GET['sendclie'] ?? '';
-            try {
-                $controller = new ZLO0021PController($db);
-                $controller->processRequest($request, $numped, $vxc, $sendclie);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0022P':
-            $numped = $_GET['numped'] ?? '';
-            $vxc = $_GET['vxc'] ?? '';
-            $sendclie = $_GET['sendclie'] ?? '';
-            try {
-                $controller = new ZLO0022PController($db);
-                $controller->processRequest($request, $numped, $vxc, $sendclie);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0023P':
-            $ano = $_GET['anopro'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            try {
-                $controller = new ZLO0023PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0024P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            try {
-                $controller = new ZLO0024PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0025P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            try {
-                $controller = new ZLO0025PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0026P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $agrup = $_GET['agrup'] ?? '';
-            try {
-                $controller = new ZLO0026PController($db);
-                $controller->processRequest($request, $ano, $agrup, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0027P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            try {
-                $controller = new ZLO0027PController($db);
-                $controller->processRequest($request, $ano, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0028P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            try {
-                $controller = new ZLO0028PController($db);
-                $controller->processRequest($request, $ano, $cia);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0029P':
-            $ano = $_GET['anopro'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $linea = $_GET['linea'] ?? '';
-            try {
-                $controller = new ZLO0029PController($db);
-                $controller->processRequest($request, $ano, $cia, $linea);
-            } catch (Throwable $e) {
-
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0030P':
-            $codcli = $_GET['codcli'] ?? '';
-            $sendclie = $_GET['sendclie'] ?? '';
-            try {
-                $controller = new ZLO0030PController($db);
-                $controller->processRequest($request, $codcli, $sendclie);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0031P':
-            $codcli = $_GET['codcli'] ?? '';
-            $sendclie = $_GET['sendclie'] ?? '';
-            try {
-                $controller = new ZLO0031PController($db);
-                $controller->processRequest($request, $codcli, $sendclie);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0032P':
-            $numreq = $_GET['numreq'] ?? '';
-            $usua = $_GET['usua'] ?? '';
-            $fecha = $_GET['fecha'] ?? '';
-            $hora = $_GET['hora'] ?? '';
-            $fecgra = $_GET['fecgra'] ?? '';
-            $horgra = $_GET['horgra'] ?? '';
-            try {
-                $controller = new ZLO0032PController($db);
-                $controller->processRequest($request, $numreq, $usua, $fecha, $hora, $fecgra, $horgra);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0033P':
-            $numreq = $_GET['numreq'] ?? '';
-            $usua = $_GET['usua'] ?? '';
-            $fecha = $_GET['fecha'] ?? '';
-            $hora = $_GET['hora'] ?? '';
-            $fecgra = $_GET['fecgra'] ?? '';
-            $horgra = $_GET['horgra'] ?? '';
-            try {
-                $controller = new ZLO0033PController($db);
-                $controller->processRequest($request, $numreq, $usua, $fecha, $hora, $fecgra, $horgra);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0034P':
-            $ano = $_GET['ano'] ?? '';
-            $mes = $_GET['mes'] ?? '';
-            $usuario = $_GET['usuario'] ?? '';
-            $opc = $_GET['opc'] ?? '';
-            $cia = $_GET['cia'] ?? '';
-            $caso = $_GET['caso'] ?? '';
-            $eori = $_GET['eori'] ?? '';
-            $efin = $_GET['efin'] ?? '';
-            $nivel = $_GET['nivel'] ?? '';
-            $area = $_GET['area'] ?? '';
-            $servi = $_GET['servi'] ?? '';
-            $depa = $_GET['depa'] ?? '';
-            $sec = $_GET['sec'] ?? '';
-            $estad = $_GET['estad'] ?? '';
-            $descri = $_GET['descri'] ?? '';
-            $color = $_GET['color'] ?? '';
-            $descrp = $_GET['descrp'] ?? '';
-            $numero = $_GET['numero'] ?? '';
-            try {
-                $controller = new ZLO0034PController($db);
-                $controller->processRequest($request, $ano, $mes, $usuario, $opc, $cia, $caso, $eori, $efin, $nivel, $area, $servi, $depa, $sec, $estad, $descri, $color, $descrp, $numero);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0035P':
-            $d1ini = $_GET['d1ini'] ?? '';
-            $d1fin = $_GET['d1fin'] ?? '';
-            $d2ini = $_GET['d2ini'] ?? '';
-            $d2fin = $_GET['d2fin'] ?? '';
-            $usuario = $_GET['usuario'] ?? '';
-            $case = $_GET['case'] ?? '';
-            $cias = $_GET['cia'] ?? '';
-            try {
-                $controller = new ZLO0035PController($db);
-                $controller->processRequest($request, $d1ini, $d1fin, $d2ini, $d2fin, $usuario, $case, $cias);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0037P':
-            $numped = $_GET['numped'] ?? '';
-            $vxc = $_GET['vxc'] ?? '';
-            $sendclie = $_GET['sendclie'] ?? '';
-            try {
-                $controller = new ZLO0037PController($db);
-                $controller->processRequest($request, $numped, $vxc, $sendclie);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0038P':
-            try {
-                $agrup = $_GET['agrup'] ?? '';
-                $ano = $_GET['ano'] ?? '';
-                $mes = $_GET['mes'] ?? '';
-                $controller = new ZLO0038PController($db);
-                $controller->processRequest($request, $agrup, $ano, $mes);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0038PB':
-            try {
-                $agrup = $_GET['agrup'] ?? '';
-                $ano = $_GET['ano'] ?? '';
-                $mes = $_GET['mes'] ?? '';
-                $controller = new ZLO0038PBController($db);
-                $controller->processRequest($request, $agrup, $ano, $mes);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0039P':
-            try {
-                $controller = new ZLO0039PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0040P':
-            try {
-                $controller = new ZLO0040PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0046P':
-            try {
-                $controller = new ZLO0046PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0047P':
-            try {
-                $controller = new ZLO0047PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0048P':
-            try {
-                $controller = new ZLO0048PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0049P':
-            try {
-                $controller = new ZLO0049PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0050P':
-            try {
-                $controller = new ZLO0050PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0051P':
-            try {
-                $controller = new ZLO0051PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0052P':
-            try {
-                $controller = new ZLO0052PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0053P':
-            try {
-                $controller = new ZLO0053PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0054P':
-            try {
-                $controller = new ZLO0054PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0055P':
-            try {
-                $controller = new ZLO0055PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0056P':
-            try {
-                $controller = new ZLO0056PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0057P':
-            try {
-                $controller = new ZLO0057PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0058P':
-            try {
-                $controller = new ZLO0058PController($db);
-                $controller->processRequest($request);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'ZLO0059P':
-            try {
-                $id = $_GET['id'] ?? '';
-                $controller = new ZLO0059PController($db);
-                $controller->processRequest($request,$id);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        case 'Ubicaciones':
-            try {
-                $id = $_GET['id'] ?? '';
-                $controller = new UbicacionesController($db);
-                $controller->processRequest($request, $id);
-            } catch (Throwable $e) {
-                ErrorHandler::handleException($e);
-            }
-            break;
-        default:
-            print 'Otro programa';
-            break;
-    }
-
-} else {
-    echo 'Bienvenido a la API de LovablePHP';
-}
-
-?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Aquí terminan las gráficas -->
+    </div>
+    </div>
+    <div class="footer bg-blck flex-grow-1 d-flex justify-content-center">
+        <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
+    </div>
+    <script src="./assets/js/Layout/charts.js"></script>
+    <script src="./assets/js/Layout/chartjs-plugin-datalabels.js"></script>
+    <script src="./assets/js/Layout/html2canvas.min.js"></script>
+    <script src="./assets/js/Layout/jspdf.umd.min.js"></script>
+</body>
+</html>
