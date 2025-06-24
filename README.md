@@ -1,3 +1,2 @@
 # LovablePHP
-
-Lovable Admin PHP
+ Ambiente Produccion Proyecto WEB ADMINISTRATIVA para Lovable Honduras

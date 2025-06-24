@@ -1,0 +1,29 @@
+.positionRel {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+div.dt-buttons {
+  float: left;
+}
+
+@media (max-width: 1199px) {
+  .graficasPC {
+    display: none;
+  }
+
+  .graficasMovil {
+    display: flex;
+  }
+}
+
+@media (min-width: 1200px) {
+  .graficasPC {
+    display: block;
+  }
+
+  .graficasMovil {
+    display: none;
+  }
+}
