@@ -41,8 +41,8 @@
                 <thead class="sticky-top bg-white">
                     <tr>
                         <th class="d-none"></th>
-                        <th>Orden</th>
-                        <th>Año</th>
+                        <th>Orden <input type="text" id="input" class="form-control mt-2 column-search" placeholder="Buscar..." /></th>
+                        <th style="padding-left: 50px">Año</th>
                         <th>Semana</th>
                         <th>Fecha Orden Prod.</th>
                         <th>Marca</th>
@@ -86,6 +86,7 @@
         <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
     </div>
 
+    <script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
     <script>
         let table = null
         document.addEventListener("DOMContentLoaded", function () {
@@ -102,6 +103,13 @@
                 "processing": true,
                 "serverSide": true,
                 "deferRender": true,
+                
+                scrollY: getTableHeight(),
+                scrollX: true,
+                scrollCollapse: true,
+                fixedColumns: {
+                                left: 2
+                            },
                 "ajax": {
                     "url": "/API.LovablePHP/ZLO0048P/List",
                     "type": "POST",
@@ -131,8 +139,8 @@
                 "autoWidth": true,
                 "columnDefs": [
                     { "targets": 0, "orderable": false, "class": "d-none" },
-                    { "targets": 1, "orderable": false },
-                    { "targets": 2, "orderable": false },
+                    { "targets": 1, "orderable": false},
+                    { "targets": 2, "orderable": false},
                     { "targets": 3, "orderable": false },
                     { "targets": 4, "orderable": false },
                     { "targets": 5, "orderable": false },
@@ -164,7 +172,16 @@
                 "columns": [
                     { "data": "ROWNUMBER" },
                     { "data": "ORDEN" },
-                    { "data": "ANOPRO" },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            return `<div class="d-flex justify-content-around">
+                                        <div>
+                                        ${row.ANOPRO} 
+                                        </div>
+                                    </div>`;
+                        }
+                    },
                     { "data": "SEMPRO" },
                     {
                         "data": null, "render": function (data, type, row) {
@@ -266,19 +283,10 @@
                     $(row).css("height", "50px");
                 },
                 initComplete: function () {
-                    $("#table thead th").each(function (index) {
-                        var title = $(this).text();
-                        if (index == 1) {
-                            $(this).html(
-                                title +
-                                '<br><input type="text" class="form-control mt-2 column-search" placeholder="Buscar..." />'
-                            );
-                        }
-                    });
+                    
 
                     $("#table thead").on("input", ".column-search", function () {
-                        var columnIndex = $(this).parent().index();
-                        table.column(columnIndex).search(this.value).draw();
+                     
                     });
                 },
             });
@@ -307,7 +315,9 @@
                     });
             });
         });
-
+        $("#input").on("input", function(){
+            table.column(1).search(this.value).draw();
+        })
         function formatFecha(fechaStr) {
             if (fechaStr === '0' || fechaStr === ' ' || fechaStr === '') {
                 return ' ';
@@ -318,6 +328,17 @@
             let dia = fechaStr.substring(0, 2);
             return `${dia}/${mes}/${año}`;
         }
+        function getTableHeight() {
+        const tamanio = (window.innerHeight * 0.7 - 16  ) + "px";
+        return tamanio
+        
+        }
+        $(window).on('resize', function() {
+            var newHeight = getTableHeight();
+            $('.dataTables_scrollBody').css('max-height', newHeight);
+            $('.dataTables_scrollBody').css('height', newHeight);
+            table.draw(false);
+        });
 
     </script>
 </body>

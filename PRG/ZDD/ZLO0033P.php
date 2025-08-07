@@ -906,39 +906,74 @@
     function formatFecha(fecha, formato) {
       if (fecha == '' || fecha == null || fecha == 0) {
         return '';
-      } else {
-        let year = fecha.substring(0, 4);
-        let month = fecha.substring(4, 6);
-        let day = fecha.substring(6, 8);
-        switch (formato) {
-          case 1:
-            fecha = year + "-" + month + "-" + day;
-            break;
-          case 2:
-            fecha = day + "/" + month + "/" + year;
-            break;
-          default:
-            fecha = fecha.replace(/-/g, '');
-            break;
+      }
+      
+      // Convertir a string si no lo es
+      fecha = fecha.toString();
+      
+      // Validar que la fecha tenga el formato correcto
+      let year, month, day;
+      
+      // Si la fecha está en formato ISO (YYYY-MM-DD)
+      if (fecha.includes('-')) {
+        const parts = fecha.split('-');
+        if (parts.length === 3) {
+          year = parts[0];
+          month = parts[1];
+          day = parts[2];
+        } else {
+          return '';
         }
-        return fecha;
+      } 
+      // Si la fecha está en formato YYYYMMDD
+      else if (fecha.length === 8) {
+        year = fecha.substring(0, 4);
+        month = fecha.substring(4, 6);
+        day = fecha.substring(6, 8);
+      } 
+      // Si la fecha está en formato DD/MM/YYYY
+      else if (fecha.includes('/')) {
+        const parts = fecha.split('/');
+        if (parts.length === 3) {
+          day = parts[0];
+          month = parts[1];
+          year = parts[2];
+        } else {
+          return '';
+        }
+      } else {
+        return '';
+      }
+      
+      // Validar que los valores sean números válidos
+      if (isNaN(year) || isNaN(month) || isNaN(day)) {
+        return '';
+      }
+      
+      switch (formato) {
+        case 1:
+          return year + "-" + month + "-" + day;
+        case 2:
+          return day + "/" + month + "/" + year;
+        default:
+          return year + month + day;
       }
     }
 
     function showImg(imagen, fecgra, horgra, usurec, fecrecibido, horrecibido, estado) {
-      let fecha = formatFecha(fecgra.toString(), 2);
+      let fechaGra = formatFecha(fecgra.toString(), 2);
       let hora = formatHora(horgra);
       if (estado == '0') {
         divRecibido.classList.add('d-none');
       } else {
         divRecibido.classList.remove('d-none');
-        let fecha = formatFecha(fecrecibido.toString(), 2);
-        let hora = horrecibido.substring(0, 2) + ':' + horrecibido.substring(2, 4) + ':' + horrecibido.substring(4, 6);
+        let fechaRecibido = formatFecha(fecrecibido.toString(), 2);
+        let horaRecibido = horrecibido.substring(0, 2) + ':' + horrecibido.substring(2, 4) + ':' + horrecibido.substring(4, 6);
         usuaRec.innerHTML = usurec;
-        fechaRec.innerHTML = fecha;
-        horaRec.innerHTML = hora;
+        fechaRec.innerHTML = fechaRecibido;
+        horaRec.innerHTML = horaRecibido;
       }
-      fechaGra.innerHTML = fecha;
+      fechaGra.innerHTML = fechaGra;
       horaGra.innerHTML = hora;
       if (imagen.includes('pdf')) {
         if (/Mobi|Android/i.test(navigator.userAgent)) {

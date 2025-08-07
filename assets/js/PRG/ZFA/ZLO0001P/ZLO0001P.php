@@ -45,6 +45,9 @@
     }
 
     $(document).ready(function () {
+        const hoy = new Date().toISOString().slice(0, 10); // formato 'YYYY-MM-DD'
+        $("#fechapro").val(hoy);
+
         //LLENADO DE COMARC
 
         fetch(`/API.LovablePHP/ZLO0001P/ListComarc/?usuario=${usuario}`)
@@ -67,6 +70,12 @@
                 const [responseDiayMes, responseAnual, responsePromedios] = responses;
                 if (responseDiayMes.code == 200 && responseAnual.code == 200) {
                     for (let i = 0; i < responseDiayMes.data.length; i++) {
+                        let anual = responseAnual.data[i]
+
+                        let aAnio1 = anual !== undefined ? responseAnual.data[i]['ANO1'] : 0;
+                        let aAnio2 = anual !== undefined ? responseAnual.data[i]['ANO2'] : 0;
+                        let aVario = anual !== undefined ? responseAnual.data[i]['VARIA'] : "0";
+
                         let mon = '';
                         var filtro
                         if (case1 == 3) {
@@ -74,8 +83,9 @@
                         } else if (case1 == 4) {
                             mon = responseDiayMes.data[i]['MON'] + '.';
                         }
-                        var creciAnual = 0;
-                        (responseAnual.data[i]['ANO2'] != 0) ? creciAnual = (((responseAnual.data[i]['ANO1'] / responseAnual.data[i]['ANO2']) - 1) * 100) : creciAnual = 0;
+                        var creciAnual = (aAnio2 != 0) ? (((aAnio1 / aAnio2) - 1) * 100) : 0;
+                        
+                        
                         var creciPromedio = 0,
                             varPromedios = 0;
                         if (case1 != 2) {
@@ -216,19 +226,22 @@
                             }
 
                         }
-                        if (parseFloat(responseAnual.data[i]['VARIA']) <= 0) {
+              
+              
+                        if (parseFloat(aVario) <= 0) {
                             tdAnual = "<td class='text-end responsive-font-example d-none text-danger' id='tdanual3'><b>" +
-                                mon + responseAnual.data[i]['VARIA'].toLocaleString('es-419', {
+                                mon + aVario.toLocaleString('es-419', {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2
                                 }) + "</b></td>";
                         } else {
                             tdAnual = "<td class='text-end responsive-font-example d-none text-success' id='tdanual3'><b>" +
-                                mon + responseAnual.data[i]['VARIA'].toLocaleString('es-419', {
+                                mon + aVario.toLocaleString('es-419', {
                                     minimumFractionDigits: 2,
                                     maximumFractionDigits: 2
                                 }) + "</b></td>";
                         }
+              
                         if (parseFloat(creciAnual) <= 0) {
                             tdCreciAnual =
                                 "<td class='text-end responsive-font-example d-none text-danger' id='tdanual4'><b>" +
@@ -238,6 +251,7 @@
                                 "<td class='text-end responsive-font-example d-none text-success' id='tdanual4'><b>" +
                                 parseInt(creciAnual) + "%</b></td>";
                         }
+
                         $('#tr' + i + '').append("<td class='responsive-font-example d-none'><b>" + responseDiayMes.data[i][
                             'CODSEC'
                         ] + "</b></td>");
@@ -255,12 +269,12 @@
                         $('#tr' + i + '').append(venmes3varia);
                         $('#tr' + i + '').append(venmes3creci);
                         $('#tr' + i + '').append("<td class='text-end responsive-font-example d-none' id='tdanual1'><b>" +
-                            mon + responseAnual.data[i]['ANO1'].toLocaleString('es-419', {
+                            mon + aAnio1.toLocaleString('es-419', {
                                 minimumFractionDigits: 2,
                                 maximumFractionDigits: 2
                             }) + "</b></td>");
                         $('#tr' + i + '').append("<td class='text-end responsive-font-example d-none' id='tdanual2'><b>" +
-                            mon + responseAnual.data[i]['ANO2'].toLocaleString('es-419', {
+                            mon + aAnio2.toLocaleString('es-419', {
                                 minimumFractionDigits: 2,
                                 maximumFractionDigits: 2
                             }) + "</b></td>");

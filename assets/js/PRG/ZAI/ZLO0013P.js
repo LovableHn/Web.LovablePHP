@@ -896,6 +896,7 @@ function chargeTable(
     fixedColumns: {
       left: columnsFixed,
     },
+    
     scrollCollapse: true,
     pageLength: 1000,
     ajax: {
@@ -1741,10 +1742,6 @@ function toggleItem(id) {
     } else {
       element.textContent = element.textContent.replace("👁 OCULTO - ", "");
     }
-  }
-  let dataTable = document.querySelector("#myTablePlaneacion");
-  if (dataTable) {
-    dataTable.style.setProperty("width", "1000px", "important");
   }
 }
 

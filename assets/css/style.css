@@ -481,7 +481,6 @@ output {
 iframe {
   border: 0;
 }
-
 summary {
   display: list-item;
   cursor: pointer;
@@ -3354,7 +3353,7 @@ html:not([dir=rtl]) .form-check-inline .form-check-input ~ .invalid-feedback {
   --cui-btn-hover-border-color: #4735df;
   --cui-btn-focus-shadow-rgb: 75, 58, 223;
   --cui-btn-active-color: rgba(255, 255, 255, 0.87);
-  --cui-btn-active-bg: #5b4ce2;
+  --cui-btn-active-bg: #6456dd;
   --cui-btn-active-border-color: #4735df;
   --cui-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 21, 0.125);
   --cui-btn-disabled-color: rgba(255, 255, 255, 0.87);

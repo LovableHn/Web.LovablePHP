@@ -21,4 +21,60 @@
                 max-height: 680px !important;
             }
         }
+        
+        #photosModal .modal-dialog {
+            max-width: 85vh;
+            max-height: 80vh;
+        }
+
+        #photosModal .carousel-inner {
+            max-width: 85vh;
+            max-height: 80vh;
+            position: relative;
+        }
+
+        #photosModal .carousel-inner img {
+            width: auto;
+            height: auto;
+            max-width: 85vh;
+            max-height: 80vh;
+            object-fit: cover;
+        }
+
+        #photosModal .carousel-images {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        #photosModal .carousel-images button {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 110px !important;
+            max-height: 110px !important;
+            background-color: transparent;
+            border: none;
+        }
+
+        #photosModal .carousel-images button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            opacity: 0.5;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #photosModal .carousel-images button img.active{
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        #photosModal .carousel-images button:hover img {
+            transform: scale(1.2);
+            opacity: 1;
+        }
     </style>
