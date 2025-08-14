@@ -25,7 +25,7 @@
     </header>
     <div id="body-div" class="body flex-grow-3">
         <div class="iframe-container">
-            <iframe src="http://172.16.15.20/LovableDirectorio/" title="Lovable Directorio telefónico" scrolling="yes">
+            <iframe src="/LovableDirectorio/" title="Lovable Directorio telefónico" scrolling="yes">
             </iframe>
         </div>
     </div>

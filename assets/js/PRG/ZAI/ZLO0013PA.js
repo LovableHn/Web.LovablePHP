@@ -887,7 +887,7 @@ function chargeTable(
   searchVal
 ) {
   //INICIO
-  url = `http://172.16.15.20/API.LovablePHP/ZLO0013PA/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+  url = `/API.LovablePHP/ZLO0013PA/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
   console.log(url)
   table = $("#myTablePlaneacion").DataTable({
     language: {
@@ -1699,7 +1699,7 @@ function refreshTable(
   $("#lblOrder1").removeClass("btn-warning");
   $("#lblOrder2").removeClass("btn-warning");
   setTimeout(() => {
-    url = `http://172.16.15.20/API.LovablePHP/ZLO0013PA/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+    url = `/API.LovablePHP/ZLO0013PA/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
     table.ajax.url(url).load();
     if (formato == 20) {
       for (let i = 0; i < extraColumns.length; i++) {
@@ -2617,7 +2617,7 @@ function photosByStyle(button) {
     style: Estilo,
     color: Color,
   };
-  const url = "http://172.16.15.20:8000/api.lovablehn/v1/postgre/imagesByStyle";
+  const url = "https://portal.lovable.com.hn/api.lovablehn/v1/postgre/imagesByStyle";
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXIiOiJTaG9waWZ5In0sImlhdCI6MTczMjcxMzIyMSwiZXhwIjoxNzY0MjQ5MjIxfQ.6vVJFX-zd4C1jyKvpQ1Jyj-qx6VuiJxtZ9hnL6JNS4c";
   const carousel = $("#carouselInnerPhotos");

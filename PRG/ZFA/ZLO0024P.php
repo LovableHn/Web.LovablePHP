@@ -304,7 +304,7 @@
         window.addEventListener('DOMContentLoaded', (event) => {
             const cbbAgrup = document.getElementById('cbbAgrup');
             let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
-            const urlVal = "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
+            const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
             fetch(urlVal).then(response => response.json()).then(data => {
                 if (data.code == 200) {
                     cbbAgrup.innerHTML = '';

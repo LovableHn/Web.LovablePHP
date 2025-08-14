@@ -1206,7 +1206,7 @@
                 case 'pdf':
                     const box1 = document.getElementById('downloadFrame1');
                     let pdf = document.createElement('embed');
-                    pdf.src = `http://172.16.15.20${urldoc}`;
+                    pdf.src = `${urldoc}`;
                     pdf.style.width = '100%';
                     pdf.style.height = '85vh';
                     box1.appendChild(pdf);
@@ -1343,10 +1343,10 @@
                                         case 'png':
                                         case 'jpg':
                                         case 'jpeg':
-                                            file = `<img src="http://172.16.15.20${urldoc2}" style="width:100%;" alt="">`
+                                            file = `<img src="${urldoc2}" style="width:100%;" alt="">`
                                             break;
                                         case 'pdf':
-                                            file = `<embed src="http://172.16.15.20${urldoc2}" style="width: 100%; height: 85vh;">`
+                                            file = `<embed src="${urldoc2}" style="width: 100%; height: 85vh;">`
                                             break;
                                         default:
                                             file = `<h5>El formato del documento no tiene previsualización.</h5>`
@@ -1659,7 +1659,7 @@
                                     case 'pdf':
                                         const box2 = document.getElementById('downloadFrame2');
                                         let pdf = document.createElement('embed');
-                                        pdf.src = `http://172.16.15.20${urldoc2}`;
+                                        pdf.src = `${urldoc2}`;
                                         pdf.style.width = '100%';
                                         pdf.style.height = '85vh';
                                         box2.appendChild(pdf);

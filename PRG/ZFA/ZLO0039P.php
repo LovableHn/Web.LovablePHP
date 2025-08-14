@@ -818,7 +818,7 @@
                 monthBefore = 12;
                 yearUtil = currentYear - 1;
             }
-            fetch("http://172.16.15.20/API.LovablePHP/ZLO0039P/List1/", {
+            fetch("/API.LovablePHP/ZLO0039P/List1/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -916,7 +916,7 @@
             const currentYear = sendData.anoFiltro;
             const yearBefore = currentYear - 1;
 
-            fetch("http://172.16.15.20/API.LovablePHP/ZLO0039P/List2/", {
+            fetch("/API.LovablePHP/ZLO0039P/List2/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -1013,7 +1013,7 @@
             const currentYear = sendData.anoFiltro;
             const yearBefore = currentYear - 1;
 
-            fetch("http://172.16.15.20/API.LovablePHP/ZLO0039P/List3/", {
+            fetch("/API.LovablePHP/ZLO0039P/List3/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

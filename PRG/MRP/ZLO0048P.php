@@ -293,7 +293,7 @@
             const exportExcel = document.getElementById('exportExcel');
             exportExcel.addEventListener('click', (event) => {
                 document.getElementById('loaderExcel').classList.remove('d-none');
-                fetch('http://172.16.15.20/API.LovablePHP/ZLO0048P/Export')
+                fetch('/API.LovablePHP/ZLO0048P/Export')
                     .then(response => response.blob())
                     .then(blob => {
                         var tempUrl = window.URL.createObjectURL(blob);

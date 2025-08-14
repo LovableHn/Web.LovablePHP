@@ -17,13 +17,13 @@ let optionDepas = "";
 let optionAreas = "";
 document.addEventListener("DOMContentLoaded", function () {
   let urlFind =
-    "http://172.16.15.20/API.LovablePHP/ZLO0034P/FindUsua/?usuario=" + user;
+    "/API.LovablePHP/ZLO0034P/FindUsua/?usuario=" + user;
   fetch(urlFind)
     .then((response) => response.json())
     .then((data) => {
       if (data.code == 200) {
         let urlUsuarios =
-          "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListUsua/";
+          "/API.LovablePHP/ZLO0034P/ListUsua/";
         fetch(urlUsuarios)
           .then((response) => response.json())
           .then((data) => {
@@ -57,24 +57,24 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   urlHeader =
-    "http://172.16.15.20/API.LovablePHP/ZLO0034P/GetHeaders/?opc=0&usuario=" +
+    "/API.LovablePHP/ZLO0034P/GetHeaders/?opc=0&usuario=" +
     user;
   chargeHeader();
   btnColumns.addEventListener("change", function () {
     if (btnColumns.checked) {
       urlHeader =
-        "http://172.16.15.20/API.LovablePHP/ZLO0034P/GetHeaders/?opc=1&usuario=" +
+        "/API.LovablePHP/ZLO0034P/GetHeaders/?opc=1&usuario=" +
         user;
       chargeHeader();
     } else {
       urlHeader =
-        "http://172.16.15.20/API.LovablePHP/ZLO0034P/GetHeaders/?opc=0&usuario=" +
+        "/API.LovablePHP/ZLO0034P/GetHeaders/?opc=0&usuario=" +
         user;
       chargeHeader();
     }
   });
 
-  let urlAreas = "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListAreas/";
+  let urlAreas = "/API.LovablePHP/ZLO0034P/ListAreas/";
   fetch(urlAreas)
     .then((response) => response.json())
     .then((data) => {
@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
             cbbServi.innerHTML =
               '<option value="">Escoge un área primero</option>';
           } else {
-            let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+            let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
             fetch(urlServicios)
               .then((response) => response.json())
               .then((data) => {
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cbbServi.classList.add("text-muted");
       cbbServi.innerHTML = '<option value="">Escoge un área primero</option>';
     } else {
-      let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+      let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
       fetch(urlServicios)
         .then((response) => response.json())
         .then((data) => {
@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cbbServi2.classList.add("text-muted");
       cbbServi2.innerHTML = '<option value="">Escoge un área primero</option>';
     } else {
-      let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+      let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
       fetch(urlServicios)
         .then((response) => response.json())
         .then((data) => {
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<option value="">Escoge un área primero</option>';
     } else {
       const cbbServi2EditA = document.getElementById("cbbServi2EditA");
-      let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+      let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
       fetch(urlServicios)
         .then((response) => response.json())
         .then((data) => {
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  const urlDepas = "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListDepas/";
+  const urlDepas = "/API.LovablePHP/ZLO0034P/ListDepas/";
   fetch(urlDepas)
     .then((response) => response.json())
     .then((data) => {
@@ -273,7 +273,7 @@ document.addEventListener("DOMContentLoaded", function () {
       );
       if ($("#cbbDepa").val() != "") {
         const urlSeccion =
-          "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListSecc/?depa=" +
+          "/API.LovablePHP/ZLO0034P/ListSecc/?depa=" +
           $("#cbbDepa").val();
         fetch(urlSeccion)
           .then((response) => response.json())
@@ -373,7 +373,7 @@ function openAsigModal() {
   $("#cbbUsuasi").flexselect();
   let cia = 1;
   let caso = inputCaso.value;
-  let urlHeader = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
+  let urlHeader = `/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
   fetch(urlHeader)
     .then((response) => response.json())
     .then((data) => {
@@ -618,7 +618,7 @@ function changeState(el, target, source, sibling) {
       if (estadoFinal == "A") {
         stateTask(id, estadoFinal, fecha, hora);
       } else if (estadoFinal == "C") {
-        let urlFichaTecnica = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=1&caso=${id}`;
+        let urlFichaTecnica = `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=1&caso=${id}`;
         fetch(urlFichaTecnica)
           .then((response) => response.json())
           .then((data) => {
@@ -649,7 +649,7 @@ function changeState(el, target, source, sibling) {
       break;
     case "B":
       if (estadoFinal == "C") {
-        let urlFichaTecnica = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=1&caso=${id}`;
+        let urlFichaTecnica = `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=1&caso=${id}`;
         fetch(urlFichaTecnica)
           .then((response) => response.json())
           .then((data) => {
@@ -733,7 +733,7 @@ function chargeTasks() {
   if (btnColumns.checked) {
     opcion = 1;
   }
-  let urlTasks = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetTasks/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}`;
+  let urlTasks = `/API.LovablePHP/ZLO0034P/GetTasks/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}`;
   console.log(urlTasks);
   const columnTables = document.querySelectorAll(".columnTable");
   columnTables.forEach(function (div) {
@@ -830,7 +830,7 @@ function chargeTasks() {
 }
 
 function showDetalles(cia, caso) {
-  let urlHeader = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
+  let urlHeader = `/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
   fetch(urlHeader)
     .then((response) => response.json())
     .then((data) => {
@@ -933,7 +933,7 @@ function showDetalles(cia, caso) {
       }
     });
 
-  let urlFicha = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructions/?cia=${cia}&caso=${caso}`;
+  let urlFicha = `/API.LovablePHP/ZLO0034P/GetInstructions/?cia=${cia}&caso=${caso}`;
   fetch(urlFicha)
     .then((response) => response.json())
     .then((data) => {
@@ -952,7 +952,7 @@ function showDetalles(cia, caso) {
             isRevision.innerHTML = ``;
             break;
           case "F":
-            let urlFichaTecnica2 = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
+            let urlFichaTecnica2 = `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
             fetch(urlFichaTecnica2)
               .then((response) => response.json())
               .then((data) => {
@@ -1107,7 +1107,7 @@ function showDetalles(cia, caso) {
                                           </div>
                                         </div>
                                       </div>`;
-            let urlFichaTecnica = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
+            let urlFichaTecnica = `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
             fetch(urlFichaTecnica)
               .then((response) => response.json())
               .then((data) => {
@@ -1151,7 +1151,7 @@ function showDetalles(cia, caso) {
 }
 
 function btnBorrar(caso) {
-  const url = `http://172.16.15.20/API.LovablePHP/ZLO0034P/DeleteFile/?caso=${caso}`;
+  const url = `/API.LovablePHP/ZLO0034P/DeleteFile/?caso=${caso}`;
   fetch(url)
     .then((response) => response.json())
     .then((data) => {
@@ -1432,7 +1432,7 @@ function createCase() {
         FILE: "",
         EXTEN: "",
       };
-      let url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/CreateTask/";
+      let url = "/API.LovablePHP/ZLO0034P/CreateTask/";
       if (imagen) {
         dataSave.EXTEN = imagen.type.split("/")[1];
         blobToBase64(imagen, (base64) => {
@@ -1497,7 +1497,7 @@ function editCasoA() {
         FILE: "",
         EXTEN: "",
       };
-      let url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/EditarTask/";
+      let url = "/API.LovablePHP/ZLO0034P/EditarTask/";
       if (urlImage != "") {
         dataSave.ISNEW = "N";
         fetchDataU(url, dataSave);
@@ -1545,7 +1545,7 @@ function editCasoB()
       FECGRA: currentDate(),
       HORGRA: currentTime(),
     };
-    let url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/AsignTask/";
+    let url = "/API.LovablePHP/ZLO0034P/AsignTask/";
     fetch(url, {
       method: "POST",
       headers: {
@@ -1592,7 +1592,7 @@ function editarCasoA(caso) {
     );
     if ($("#cbbDepaEditA").val() != "") {
       const urlSeccion =
-        "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListSecc/?depa=" +
+        "/API.LovablePHP/ZLO0034P/ListSecc/?depa=" +
         $("#cbbDepaEditA").val();
       fetch(urlSeccion)
         .then((response) => response.json())
@@ -1621,7 +1621,7 @@ function editarCasoA(caso) {
   $("#cbbCiaEditA").append(optionCias);
   $("#cbbCiaEditA").flexselect();
   let cia = 1;
-  let urlHeader = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
+  let urlHeader = `/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
   fetch(urlHeader)
     .then((response) => response.json())
     .then((data) => {
@@ -1631,7 +1631,7 @@ function editarCasoA(caso) {
         console.log(responseData);
         cbbAreas2EditA.value = responseData.CODARE;
         const cbbServi2EditA = document.getElementById("cbbServi2EditA");
-        let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
+        let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
         fetch(urlServicios)
           .then((response) => response.json())
           .then((data) => {
@@ -1767,7 +1767,7 @@ function editarCasoB(caso) {
   $("#cbbUsuasiEditB").append(optionUsuarios);
   $("#cbbUsuasiEditB").flexselect();
   $("#lblEditarB").text(caso);
-  let urlFicha = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructions/?cia=1&caso=${caso}`;
+  let urlFicha = `/API.LovablePHP/ZLO0034P/GetInstructions/?cia=1&caso=${caso}`;
   fetch(urlFicha)
     .then((response) => response.json())
     .then((data) => {
@@ -1783,7 +1783,7 @@ function editarCasoB(caso) {
         });
       }
     });
-  let urlHeader = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindTask/?cia=1&caso=${caso}`;
+  let urlHeader = `/API.LovablePHP/ZLO0034P/FindTask/?cia=1&caso=${caso}`;
   fetch(urlHeader)
     .then((response) => response.json())
     .then((data) => {
@@ -2009,7 +2009,7 @@ function asignarCase() {
       FECGRA: currentDate(),
       HORGRA: currentTime(),
     };
-    let url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/AsignTask/";
+    let url = "/API.LovablePHP/ZLO0034P/AsignTask/";
     fetch(url, {
       method: "POST",
       headers: {
@@ -2101,7 +2101,7 @@ function saveDesFinal(caso, usuasi) {
       "Ingresar la descripción técnica final es obligatorio";
   } else {
     lblErrorDesFinal.innerHTML = "";
-    let url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/SaveDesfinal/";
+    let url = "/API.LovablePHP/ZLO0034P/SaveDesfinal/";
     const dataSave = {
       CASO: caso,
       USUASI: usuasi,
@@ -2183,7 +2183,7 @@ function stateTask(caso, estado, fecha, hora) {
     FECGRA: fecha,
     HORGRA: hora,
   };
-  let url = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ChangeStateTask/`;
+  let url = `/API.LovablePHP/ZLO0034P/ChangeStateTask/`;
   fetch(url, {
     method: "POST",
     headers: {
@@ -2255,7 +2255,7 @@ function openColorModal(caso) {
 
 function chargeColors() {
   const numero = $("#casoEtiqueta").val();
-  const urlColor = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindColor/?caso=${numero}`;
+  const urlColor = `/API.LovablePHP/ZLO0034P/FindColor/?caso=${numero}`;
   let tipo = "";
   fetch(urlColor)
     .then((response) => response.json())
@@ -2265,7 +2265,7 @@ function chargeColors() {
       }
     })
     .then(() => {
-      const url = "http://172.16.15.20/API.LovablePHP/ZLO0034P/GetColors";
+      const url = "/API.LovablePHP/ZLO0034P/GetColors";
       fetch(url)
         .then((response) => response.json())
         .then((data) => {
@@ -2298,14 +2298,14 @@ function chargeColors() {
             $(".checkColor").click(function () {
               const numero = $("#casoEtiqueta").val();
               const correl = $(this).val();
-              const urlDes = `http://172.16.15.20/API.LovablePHP/ZLO0034P/DesasignarColor/?caso=${numero}`;
+              const urlDes = `/API.LovablePHP/ZLO0034P/DesasignarColor/?caso=${numero}`;
               fetch(urlDes)
                 .then((response) => response.json())
                 .then((data) => {
                   if (data.code == 200) {
                     if ($(this).is(":checked")) {
                       $(".checkColor").not(this).prop("checked", false);
-                      const urlAsig = `http://172.16.15.20/API.LovablePHP/ZLO0034P/AsignarColor/?caso=${numero}&nivel=${correl}&usuario=${user}`;
+                      const urlAsig = `/API.LovablePHP/ZLO0034P/AsignarColor/?caso=${numero}&nivel=${correl}&usuario=${user}`;
                       fetch(urlAsig)
                         .then((response) => response.json())
                         .then((data) => {
@@ -2363,7 +2363,7 @@ function editColor(id, color) {
   saveButton.onclick = function () {
     // Lógica para guardar el valor del input
     var newValue = input.value;
-    const urlEdit = `http://172.16.15.20/API.LovablePHP/ZLO0034P/EditarColor/?nivel=${id}&descri=${newValue}&color=${color}&usuario=${user}`;
+    const urlEdit = `/API.LovablePHP/ZLO0034P/EditarColor/?nivel=${id}&descri=${newValue}&color=${color}&usuario=${user}`;
     fetch(urlEdit)
       .then((response) => response.json())
       .then((data) => {
@@ -2395,7 +2395,7 @@ function editColor(id, color) {
   cancelButton.innerHTML = '<i class="fa-solid fa-times"></i>';
   cancelButton.onclick = function () {
     const urlDel =
-      "http://172.16.15.20/API.LovablePHP/ZLO0034P/DeleteColor/?nivel=" +
+      "/API.LovablePHP/ZLO0034P/DeleteColor/?nivel=" +
       id +
       "";
     fetch(urlDel)
@@ -2457,7 +2457,7 @@ function cancelColor(form) {
 function saveColor(form) {
   const descripcion = document.getElementById("colorDesc").value;
   const color = document.getElementById("colorInput").value.substring(1);
-  const url = `http://172.16.15.20/API.LovablePHP/ZLO0034P/CreateColor/?descri=${descripcion}&color=${color}&usuario=${user}`;
+  const url = `/API.LovablePHP/ZLO0034P/CreateColor/?descri=${descripcion}&color=${color}&usuario=${user}`;
   fetch(url)
     .then((response) => response.json())
     .then((data) => {

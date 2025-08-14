@@ -347,7 +347,7 @@
             const mes = tds.eq(5).text();
             const numtra = $("#transa").val();
             const orden = tds.eq(0).text();
-            fetch('http://172.16.15.20/API.LovablePHP/ZLO0056P/Find', {
+            fetch('/API.LovablePHP/ZLO0056P/Find', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

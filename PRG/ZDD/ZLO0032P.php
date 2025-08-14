@@ -503,7 +503,7 @@
           if (req.IMAGEN != '') {
             if (req.IMAGEN.includes('pdf')) {
               let pdf = document.createElement('embed');
-              pdf.src = `http://172.16.15.20${req.IMAGEN}`;
+              pdf.src = `https://portal.lovable.com.hn${req.IMAGEN}`;
               pdf.style.width = '100%';
               pdf.style.height = '70vh';
               box1.innerHTML = ``;
@@ -516,7 +516,7 @@
               imgUrl.value = req.IMAGEN;
             } else {
               let img = document.createElement('img');
-              img.src = `http://172.16.15.20${req.IMAGEN}`;
+              img.src = `https://portal.lovable.com.hn${req.IMAGEN}`;
               img.style.width = '100%';
               img.style.height = '100%';
               box1.innerHTML = ``;
@@ -695,14 +695,14 @@
       horaGra.innerHTML = hora;
       if (imagen.includes('pdf')) {
         let pdf = document.createElement('embed');
-        pdf.src = `http://172.16.15.20${imagen}`;
+        pdf.src = `https://portal.lovable.com.hn${imagen}`;
         pdf.style.width = '100%';
         pdf.style.height = '70vh';
         box2.innerHTML = '';
         box2.appendChild(pdf);
       } else {
         let img = document.createElement('img');
-        img.src = `http://172.16.15.20${imagen}`;
+        img.src = `https://portal.lovable.com.hn${imagen}`;
         img.style.width = '100%';
         img.style.height = '70vh';
         box2.innerHTML = '';

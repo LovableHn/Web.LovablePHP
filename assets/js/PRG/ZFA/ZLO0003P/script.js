@@ -2,7 +2,7 @@
         $("#cbbMes").val(mesfiltro);
         $("#cbbMarca").val(anofiltro);
         $("#cbbAno").val(marcaFiltro);
-            const urlVal = "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
+            const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
             let columnasExcel = [1];
             let titleExcel = '_____________________|';
             fetch(urlVal).then(response => response.json()).then(data => {

@@ -31,10 +31,6 @@
         <span class="loader p-0 mb-5 me-4 "></span>
     </div>
     <?php
-    if (substr($_SERVER['REMOTE_ADDR'], 0, 4) !== '172.') {
-        http_response_code(403);
-        exit;
-    }
     date_default_timezone_set('America/Tegucigalpa');
     session_set_cookie_params(604800);
     session_start();

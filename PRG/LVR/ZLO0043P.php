@@ -322,7 +322,7 @@
         });
         const select = document.getElementById("selectTienda");
         function chargeTable() {
-            const url = "http://172.16.15.20/API.LovablePHP/Radio/ListNotCias";
+            const url = "/API.LovablePHP/Radio/ListNotCias";
             fetch(url)
                 .then(response => response.json())
                 .then(data => {

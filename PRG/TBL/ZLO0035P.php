@@ -72,7 +72,7 @@
 
     user = "<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>";
 
-    let urlFind = "http://172.16.15.20/API.LovablePHP/ZLO0034P/FindUsua/?usuario=" + user;
+    let urlFind = "/API.LovablePHP/ZLO0034P/FindUsua/?usuario=" + user;
     fetch(urlFind)
       .then(response => response.json())
       .then(data => {
@@ -81,7 +81,7 @@
           if (responseData[0].NIVUSR == 1) {
             $(".divUsuario").removeClass('d-none');
             nivel = 1;
-            let urlUsuarios = "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListUsua/";
+            let urlUsuarios = "/API.LovablePHP/ZLO0034P/ListUsua/";
             fetch(urlUsuarios)
               .then(response => response.json())
               .then(data => {
@@ -124,7 +124,7 @@
            setTimeout(countVisibleTasks, 100);
          });*/
       });
-    let urlAreas = "http://172.16.15.20/API.LovablePHP/ZLO0034P/ListAreas/";
+    let urlAreas = "/API.LovablePHP/ZLO0034P/ListAreas/";
     fetch(urlAreas)
       .then(response => response.json())
       .then(data => {
@@ -146,7 +146,7 @@
               cbbServi.classList.add('text-muted');
               cbbServi.innerHTML = '<option value="">Escoge un área primero</option>';
             } else {
-              let urlServicios = `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+              let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
               fetch(urlServicios)
                 .then(response => response.json())
                 .then(data => {
@@ -180,7 +180,7 @@
         cbbServi.innerHTML = '<option value="">Escoge un área primero</option>';
       } else {
         let urlServicios =
-          `http://172.16.15.20/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+          `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
         fetch(urlServicios)
           .then(response => response.json())
           .then(data => {
@@ -284,7 +284,7 @@
       usuario = "<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>";
     }
     let opcion = 0;
-    let urlTasks =`http://172.16.15.20/API.LovablePHP/ZLO0034P/GetTasks/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}`;
+    let urlTasks =`/API.LovablePHP/ZLO0034P/GetTasks/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}`;
     const columnTables = document.querySelectorAll('.columnTable');
     columnTables.forEach(function(div) {
       div.innerHTML = '';
@@ -468,7 +468,7 @@
   }
 
   function showDetalles(cia, caso) {
-    let urlHeader = `http://172.16.15.20/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
+    let urlHeader = `/API.LovablePHP/ZLO0034P/FindTask/?cia=${cia}&caso=${caso}`;
     fetch(urlHeader)
       .then((response) => response.json())
       .then((data) => {
@@ -570,7 +570,7 @@
         }
       });
 
-    let urlFicha = `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructions/?cia=${cia}&caso=${caso}`;
+    let urlFicha = `/API.LovablePHP/ZLO0034P/GetInstructions/?cia=${cia}&caso=${caso}`;
     fetch(urlFicha)
       .then((response) => response.json())
       .then((data) => {
@@ -590,7 +590,7 @@
               break;
             case "F":
               let urlFichaTecnica2 =
-                `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
+                `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
               fetch(urlFichaTecnica2)
                 .then((response) => response.json())
                 .then((data) => {
@@ -749,7 +749,7 @@
                                         </div>
                                       </div>`;
               let urlFichaTecnica =
-                `http://172.16.15.20/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
+                `/API.LovablePHP/ZLO0034P/GetInstructionsF/?cia=${cia}&caso=${caso}`;
               fetch(urlFichaTecnica)
                 .then((response) => response.json())
                 .then((data) => {

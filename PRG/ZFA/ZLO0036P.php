@@ -244,7 +244,7 @@
       });
       let optgroups = ``;
       let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
-      const urlVal = "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
+      const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
       fetch(urlVal).then(response => response.json()).then(data => {
         if (data.code == 200) {
           optgroups += `<optgroup><option class="fw-bold" value="0" disabled>País</option>`;
@@ -348,7 +348,7 @@
           endpoint = "List"
           $(".textSpan").text("Ventas");
           break;
-      }
+      }     
       cias = $("#cbbPais").val();
       urlTable =
         `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}`;

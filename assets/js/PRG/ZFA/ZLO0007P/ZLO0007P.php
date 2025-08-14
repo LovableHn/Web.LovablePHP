@@ -30,7 +30,7 @@
     const cbbAgrupP = document.getElementById('cbbPais');
     const countriesonscreen = [];
     let count = 0;
-    fetch(`http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=${usuario}`)
+    fetch(`/API.LovablePHP/Users/FindAgrupP/?codusu=${usuario}`)
       .then(response => response.json()).then(data => {
         if (data.code == 200) {
           cbbAgrupP.innerHTML = '';

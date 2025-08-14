@@ -108,7 +108,7 @@
         });
 
         function chargeTable() {
-            fetch('http://172.16.15.20/API.LovablePHP/ZLO0055P/List')
+            fetch('/API.LovablePHP/ZLO0055P/List')
                 .then(response => response.json())
                 .then(data => {
                     if (data.code == 200) {
@@ -126,7 +126,7 @@
                                 const deleteCell = newRow.insertCell(1);
                                 deleteCell.innerHTML = '<button class="btn btn-danger btn-sm text-white"><i class="fa-solid fa-trash"></i></button>';
                                 deleteCell.querySelector('button').addEventListener('click', function () {
-                                    fetch('http://172.16.15.20/API.LovablePHP/ZLO0055P/Delete', {
+                                    fetch('/API.LovablePHP/ZLO0055P/Delete', {
                                         method: 'POST',
                                         headers: {
                                             'Content-Type': 'application/json'
@@ -151,7 +151,7 @@
                                 const deleteCell = newRow.insertCell(1);
                                 deleteCell.innerHTML = '<button class="btn btn-danger btn-sm text-white"><i class="fa-solid fa-trash"></i></button>';
                                 deleteCell.querySelector('button').addEventListener('click', function () {
-                                    fetch('http://172.16.15.20/API.LovablePHP/ZLO0055P/Delete', {
+                                    fetch('/API.LovablePHP/ZLO0055P/Delete', {
                                         method: 'POST',
                                         headers: {
                                             'Content-Type': 'application/json'
@@ -204,7 +204,7 @@
 
 
             if (emailPara != '') {
-                fetch('http://172.16.15.20/API.LovablePHP/ZLO0055P/Add', {
+                fetch('/API.LovablePHP/ZLO0055P/Add', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -224,7 +224,7 @@
             }
 
             if (emailCopia != '') {
-                fetch('http://172.16.15.20/API.LovablePHP/ZLO0055P/Add', {
+                fetch('/API.LovablePHP/ZLO0055P/Add', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

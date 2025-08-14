@@ -94,7 +94,7 @@ if (strlen($mesfiltro) == 1) {
     var tiendasAno2 = [];
     var validator2 = true;
 
-    fetch(`http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=${usuario}`)
+    fetch(`/API.LovablePHP/Users/FindAgrupP/?codusu=${usuario}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
       .then((data) => {
         if (data.code == 200) {

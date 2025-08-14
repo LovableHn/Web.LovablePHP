@@ -34,7 +34,7 @@
     const cbbAgrup = document.getElementById("cbbAgrup");
     let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
     const urlVal =
-      "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" +
+      "/API.LovablePHP/Users/FindAgrupP/?codusu=" +
       usuario +
       "";
     fetch(urlVal)

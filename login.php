@@ -13,13 +13,15 @@
 
 <body>
   <?php
-  if (substr($_SERVER['REMOTE_ADDR'], 0, 4) !== '172.') {
+  /*
+  if (substr($_SERVER["REMOTE_ADDR"], 0, 4) !== '172.') {
     http_response_code(403);
     exit;
   } else {
     session_start();
-  }
+  }*/
   ?>
+  
   <div class="container-fluid  m-0">
     <div class="row no-gutter">
       <div class="col-md-6">

@@ -798,7 +798,7 @@
       $("#grafica2").addClass("d-none");
     }
 
-    const url = "http://172.16.15.20/API.LovablePHP/ZLO0005P/ListHis/";
+    const url = "/API.LovablePHP/ZLO0005P/ListHis/";
     const dataSend = {
       "cia": 1,
       "ano": $("#cbbAno").val(),

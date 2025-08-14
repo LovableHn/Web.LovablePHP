@@ -77,7 +77,7 @@ if (isset($_SESSION['clickPais']) && isset($_SESSION['clickCia'])) {
     }
 } else {
     $usuario = $_SESSION["CODUSU"];
-    $urlVal = "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" . $usuario;
+    $urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" . $usuario;
     $response = file_get_contents($urlVal);
     if ($response === FALSE) {
         die('Error occurred!');

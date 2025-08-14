@@ -33,7 +33,7 @@ $(document).ready(function () {
   });
   const usuaAccesos = $("#usuaAccesos");
   const usuaAccesosEdit = $("#usuaAccesosEdit");
-  const urlUsuario = "http://172.16.15.20/API.LovablePHP/Users/GET/";
+  const urlUsuario = "/API.LovablePHP/Users/GET/";
   fetch(urlUsuario)
     .then((response) => response.json())
     .then((data) => {
@@ -51,7 +51,7 @@ $(document).ready(function () {
   usuaAccesos.on("change", function () {
     var usuario = usuaAccesos.val();
     if (usuario != 0) {
-      const url = `http://172.16.15.20/API.LovablePHP/Users/FIND/?codusu=${usuario}`;
+      const url = `/API.LovablePHP/Users/FIND/?codusu=${usuario}`;
 
       fetch(url)
         .then((response) => response.json())
@@ -80,7 +80,7 @@ $(document).ready(function () {
   usuaAccesosEdit.on("change", function () {
     var usuario = usuaAccesosEdit.val();
     if (usuario != 0) {
-      const url = `http://172.16.15.20/API.LovablePHP/Users/FIND/?codusu=${usuario}`;
+      const url = `/API.LovablePHP/Users/FIND/?codusu=${usuario}`;
       fetch(url)
         .then((response) => response.json())
         .then((data) => {
@@ -1086,6 +1086,15 @@ function create() {
     icon.removeClass("fa-angles-up");
     icon.addClass("fa-angles-down");
   }
+  const menuCreditos = $("#menuCreditos");
+  if (menuCreditos.css("display") != "none") {
+    menuCreditos.animate({
+      height: "toggle",
+    });
+    let icon = $("#iconArrow16");
+    icon.removeClass("fa-angles-up");
+    icon.addClass("fa-angles-down");
+  }
   //
   const menuTablero = $("#menuTablero");
   if (menuTablero.css("display") != "none") {
@@ -1673,6 +1682,15 @@ function edit(codusu) {
           icon.removeClass("fa-angles-up");
           icon.addClass("fa-angles-down");
         }
+        const menuCreditosEdit = $("#menuCreditosEdit");
+        if (menuCreditosEdit.css("display") != "none") {
+          menuCreditosEdit.animate({
+            height: "toggle",
+          });
+          let icon = $("#iconArrow17");
+          icon.removeClass("fa-angles-up");
+          icon.addClass("fa-angles-down");
+        }
         //
         $("#AllckEdit").prop("checked", false);
         $(".checkAgrupEdit").prop("checked", false);
@@ -2122,6 +2140,39 @@ function animateMenu15() {
   }
   // Anima el menú de edición de digitalización
   $("#menuFacturasEdit").animate({
+    height: "toggle",
+  });
+}
+
+// Función para animar el menú 16
+function animateMenu16() {
+  let icon = $("#iconArrow16");
+  // Cambia la clase del ícono dependiendo de su estado actual
+  if (icon.hasClass("fa-angles-up")) {
+    icon.removeClass("fa-angles-up");
+    icon.addClass("fa-angles-down");
+  } else {
+    icon.removeClass("fa-angles-down");
+    icon.addClass("fa-angles-up");
+  }
+  // Anima el menú de edición de digitalización
+  $("#menuCreditos").animate({
+    height: "toggle",
+  });
+}
+// Función para animar el menú 17
+function animateMenu17() {
+  let icon = $("#iconArrow17");
+  // Cambia la clase del ícono dependiendo de su estado actual
+  if (icon.hasClass("fa-angles-up")) {
+    icon.removeClass("fa-angles-up");
+    icon.addClass("fa-angles-down");
+  } else {
+    icon.removeClass("fa-angles-down");
+    icon.addClass("fa-angles-up");
+  }
+  // Anima el menú de edición de digitalización
+  $("#menuCreditosEdit").animate({
     height: "toggle",
   });
 }

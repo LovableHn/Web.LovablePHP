@@ -199,7 +199,7 @@
       });
 
       isrepet.addEventListener('change', () => {
-        let urlRepe = "http://172.16.15.20/API.LovablePHP/ZLO0033P/ListRepe/";
+        let urlRepe = "/API.LovablePHP/ZLO0033P/ListRepe/";
         fetch(urlRepe)
           .then((response) => response.json())
           .then((data) => {
@@ -263,7 +263,7 @@
           }
         }
       });
-      let urlTiendas = "http://172.16.15.20/API.LovablePHP/ZLO0033P/ListTiendas/";
+      let urlTiendas = "/API.LovablePHP/ZLO0033P/ListTiendas/";
       fetch(urlTiendas)
         .then((response) => response.json())
         .then((data) => {
@@ -280,7 +280,7 @@
 
 
       let urlUsuarios =
-        "http://172.16.15.20/API.LovablePHP/ZLO0033P/ListUsua/";
+        "/API.LovablePHP/ZLO0033P/ListUsua/";
       fetch(urlUsuarios)
         .then((response) => response.json())
         .then((data) => {
@@ -727,7 +727,7 @@
           if (req.IMAGEN != '') {
             if (req.IMAGEN.includes('pdf')) {
               let pdf = document.createElement('embed');
-              pdf.src = `http://172.16.15.20${req.IMAGEN}`;
+              pdf.src = `${req.IMAGEN}`;
               pdf.style.width = '100%';
               pdf.style.height = '70vh';
               box1.innerHTML = '';
@@ -740,7 +740,7 @@
               imgUrl.value = req.IMAGEN;
             } else {
               let img = document.createElement('img');
-              img.src = `http://172.16.15.20${req.IMAGEN}`;
+              img.src = `${req.IMAGEN}`;
               img.style.width = '100%';
               img.style.height = '100%';
               box1.innerHTML = '';
@@ -977,10 +977,10 @@
       horaGra.innerHTML = hora;
       if (imagen.includes('pdf')) {
         if (/Mobi|Android/i.test(navigator.userAgent)) {
-          window.open(`http://172.16.15.20${imagen}`, '_blank');
+          window.open(`${imagen}`, '_blank');
         } else {
           let pdf = document.createElement('embed');
-          pdf.src = `http://172.16.15.20${imagen}#zoom=125`;
+          pdf.src = `${imagen}#zoom=125`;
           pdf.style.width = '100%';
           pdf.style.height = '85vh';
           box2.innerHTML = '';
@@ -988,7 +988,7 @@
         }
       } else {
         let img = document.createElement('img');
-        img.src = `http://172.16.15.20${imagen}`;
+        img.src = `${imagen}`;
         img.style.width = '100%';
         img.style.height = '85vh';
         box2.innerHTML = '';

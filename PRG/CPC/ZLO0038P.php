@@ -188,7 +188,7 @@
 
       let optgroups = ``;
       let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
-      const urlVal = "http://172.16.15.20/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
+      const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
       fetch(urlVal).then(response => response.json())
         .then(data => {
           if (data.code == 200) {
@@ -459,7 +459,7 @@
           valorMon = "DÓLARES";
           break;
       }
-      const urlTiendas = `http://172.16.15.20/API.LovablePHP/ZLO0038P/ListTiendas/?agrup=${agrup}`;
+      const urlTiendas = `/API.LovablePHP/ZLO0038P/ListTiendas/?agrup=${agrup}`;
       fetch(urlTiendas)
         .then(response => response.json())
         .then(data => {
@@ -528,7 +528,7 @@
                   </tbody>
                 </table>`);
         let response1 = [];
-        const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/ListFac1/?agrup=${agrup}&ano=${j}`;
+        const url = `/API.LovablePHP/ZLO0038P/ListFac1/?agrup=${agrup}&ano=${j}`;
         fetch(url)
           .then(response => response.json())
           .then(data => {
@@ -615,7 +615,7 @@
     }
     function chargeChartComp(agrup, ano) {
       let seriesData = [];
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/ListCompara2/?agrup=${agrup}&ano=${ano}`;
+      const url = `/API.LovablePHP/ZLO0038P/ListCompara2/?agrup=${agrup}&ano=${ano}`;
 
       fetch(url)
         .then(response => response.json())
@@ -786,7 +786,7 @@
     }
     function chargeChart1(agrup, ano) {
       let seriesData = [];
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/ListCompara1/?agrup=${agrup}&ano=${ano}`;
+      const url = `/API.LovablePHP/ZLO0038P/ListCompara1/?agrup=${agrup}&ano=${ano}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
@@ -960,7 +960,7 @@
       compras = []; retenciones = []; notaDebito = []; abonoCuentas = []; notaCredito = []; saldoCuentas = [];
       for (let k = ano; k >= (ano - 5); k--) {
         let response2 = [];
-        const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/ListFac2/?agrup=${agrup}&ano=${k}`;
+        const url = `/API.LovablePHP/ZLO0038P/ListFac2/?agrup=${agrup}&ano=${k}`;
         $("#tablesCuentas").append(`<div class="row">
                   <div class="col-12 col-lg-6">
                     <button type="button" onclick="exportExcel2('${agrup}','${k}')" class="btn btn-success text-light fs-6 text-center mb-3"
@@ -1323,7 +1323,7 @@
                             </td>
                             <td colspan="1" class="bg-white" ></td>`);
 
-          const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/FindMes/?agrup=${agrup}&ano=${ano}&mes=${mes}`;
+          const url = `/API.LovablePHP/ZLO0038P/FindMes/?agrup=${agrup}&ano=${ano}&mes=${mes}`;
           fetch(url)
             .then(response => response.json())
             .then(data => {
@@ -1373,7 +1373,7 @@
     }
     function chargeClients() {
       const agrup = $("#cbbAgrup").val();
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/GetClients/?agrup=${agrup}`;
+      const url = `/API.LovablePHP/ZLO0038P/GetClients/?agrup=${agrup}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
@@ -1400,7 +1400,7 @@
     }
     function deleteClients(tipo, numero) {
       const agrup = $("#cbbAgrup").val();
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/DeleteClients/?agrup=${agrup}&ano=${tipo}&mes=${numero}`;
+      const url = `/API.LovablePHP/ZLO0038P/DeleteClients/?agrup=${agrup}&ano=${tipo}&mes=${numero}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
@@ -1432,7 +1432,7 @@
         const tipo = value.split('-')[0];
         const numero = value.split('-')[1];
         const agrup = $("#cbbAgrup").val();
-        const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/CreateClients/?agrup=${agrup}&ano=${tipo}&mes=${numero}`;
+        const url = `/API.LovablePHP/ZLO0038P/CreateClients/?agrup=${agrup}&ano=${tipo}&mes=${numero}`;
         fetch(url)
           .then(response => response.json())
           .then(data => {
@@ -1475,7 +1475,7 @@
     }
     function chargeDocuments() {
       const agrup = $("#cbbAgrup").val();
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/GetDocuments/?agrup=${agrup}`;
+      const url = `/API.LovablePHP/ZLO0038P/GetDocuments/?agrup=${agrup}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
@@ -1504,7 +1504,7 @@
     function saveDocuments() {
       const agrup = $("#cbbAgrup").val();
       const tipo = $("#docuId").val().toUpperCase();
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/CreateDocuments/?agrup=${agrup}&ano=${tipo}`;
+      const url = `/API.LovablePHP/ZLO0038P/CreateDocuments/?agrup=${agrup}&ano=${tipo}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {
@@ -1532,7 +1532,7 @@
 
     function deleteDocuments(tipo) {
       const agrup = $("#cbbAgrup").val();
-      const url = `http://172.16.15.20/API.LovablePHP/ZLO0038P/DeleteDocuments/?agrup=${agrup}&ano=${tipo}`;
+      const url = `/API.LovablePHP/ZLO0038P/DeleteDocuments/?agrup=${agrup}&ano=${tipo}`;
       fetch(url)
         .then(response => response.json())
         .then(data => {

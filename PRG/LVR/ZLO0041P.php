@@ -28,7 +28,7 @@
     </div>
     </header>
     <div id="body-div" class="body flex-grow-3">
-        <iframe class="w-100 p-2 vh-100" scrolling="no" src="http://172.16.15.20/LovableRadio/revision/index.html"
+        <iframe class="w-100 p-2 vh-100" scrolling="no" src="/LovableRadio/revision/index.html"
             title="Lovable Radio">
 
         </iframe>

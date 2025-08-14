@@ -280,7 +280,7 @@
                         }
                     });
 
-                    const urlRelacion = "http://172.16.15.20/API.LovablePHP/ZLO0015P/GetRelacion/";
+                    const urlRelacion = "/API.LovablePHP/ZLO0015P/GetRelacion/";
                     const dataRel = {
                         "TIPDOC": tipoWeb,
                     }
@@ -1092,7 +1092,7 @@
                     'success'
                 ).then((result) => {
                     if (result.isConfirmed) {
-                       location.href = 'http://172.16.15.20/LovablePHP/PRG/ZDD/ZLO0015P2.php';
+                       location.href = '/LovablePHP/PRG/ZDD/ZLO0015P2.php';
                     }
                 }
                 )

@@ -799,7 +799,7 @@
             $('#tableCantidades').DataTable().destroy();
         }
         $("#tableCantidadesBody").empty();
-        fetch('http://172.16.15.20/API.LovablePHP/ZLO0012P/GetExist', {
+        fetch('/API.LovablePHP/ZLO0012P/GetExist', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ agrup: agrupacion, estilo: estilo, filtro: filter.val() })
@@ -864,7 +864,7 @@
                 $('#tableCantidades').DataTable().clear().destroy();
             }
 
-            fetch('http://172.16.15.20/API.LovablePHP/ZLO0012P/GetExist', {
+            fetch('/API.LovablePHP/ZLO0012P/GetExist', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ agrup: agrupacion, estilo: estilo, filtro: filter.val() })
@@ -934,7 +934,7 @@
             $('#tableCantidades').DataTable().destroy();
         }
         $("#tableCantidadesBody").empty();
-        fetch('http://172.16.15.20/API.LovablePHP/ZLO0012P/GetExistSize', {
+        fetch('/API.LovablePHP/ZLO0012P/GetExistSize', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1005,7 +1005,7 @@
                 $('#tableCantidades').DataTable().destroy();
             }
             $("#tableCantidadesBody").empty();
-            fetch('http://172.16.15.20/API.LovablePHP/ZLO0012P/GetExistSize', {
+            fetch('/API.LovablePHP/ZLO0012P/GetExistSize', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
