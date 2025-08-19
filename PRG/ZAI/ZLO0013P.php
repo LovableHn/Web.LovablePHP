@@ -532,9 +532,9 @@
       </div>
     </div>
     <div class="table-frame">
-      <table class="table table-sm " id="myTablePlaneacion">
+      <table  class="table table-sm " id="myTablePlaneacion">
         <thead>
-          <tr>
+          <tr style="position: sticky; z-index: 1021; top:0;">
             <th colspan="5" style="text-align: end;"><span>INDICACIONES:</span></th>
             <th colspan="4" style="text-align: start;"><span>1. Presione doble clic sobre la fila para ver sus
                 Ventas</span></th>
@@ -543,7 +543,7 @@
             <th colspan="4" style="text-align: start;"><span>3. Presione clic sobre el apartado para ser sus
                 detalles</span></th>
           </tr>
-          <tr class="sticky-top bg-white">
+          <tr class="sticky-top bg-white" style="top: 33px;">
             <th>N.</th>
             <th>MARCA</th>
             <th>ESTILO</th>
@@ -749,14 +749,14 @@
             <table class="table table-hover border fs-6">
               <thead>
                 <tr>
-                  <th style="width:6.5%;" class="text-center">Num. Preventa</th>
-                  <th style="width:6.5%;" class="text-end">Docenas apartadas</th>
-                  <th style="width:24.5%;" class="text-start">Vendedor</th>
-                  <th style="width:24.5%;" class="text-start">Cliente</th>
-                  <th style="width:8.5%;" class="text-start">Fecha Preventa</th>
-                  <th style="width:8.5%;" class="text-end">Días transcurridos</th>
-                  <th style="width:3.5%;" class="text-end">Moneda</th>
-                  <th style="width:9.5%;" class="text-end">Valor neto</th>
+                  <th class="text-center">Num. Preventa</th>
+                  <th class="text-end">Docenas apartadas</th>
+                  <th class="text-start">Vendedor</th>
+                  <th class="text-start">Cliente</th>
+                  <th class="text-start">Fecha Preventa</th>
+                  <th class="text-end">Días transcurridos</th>
+                  <th class="text-end">Moneda</th>
+                  <th class="text-end">Valor neto</th>
 
                 </tr>
               </thead>

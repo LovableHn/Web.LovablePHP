@@ -738,51 +738,47 @@ document.addEventListener("DOMContentLoaded", function () {
       default:
         break;
     }
-  }
-  document.querySelectorAll("a.toggle-vis").forEach((el) => {
+  }document.querySelectorAll("a.toggle-vis").forEach((el) => {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      $("#loaderScreen").fadeIn("fast", function () {});
+      $("#loaderScreen").fadeIn("fast");
+  
       setTimeout(() => {
-        let columnIdx = e.target.getAttribute("data-column");
-        let column = table.column(columnIdx);
-        column.visible(!column.visible());
-        let headerText = $(this).text().split(" - ")[1];
-        let headerText2 = $(this).text();
-        const index = columnsNoVisible.indexOf(columnIdx);
-        if (!column.visible() && index == -1) {
-          if (!columnsNoVisible.includes(columnIdx)) {
-            if (
-              headerText == "MARCA" ||
-              headerText == "ESTILO" ||
-              headerText == "COLOR" ||
-              headerText == "TALLA" ||
-              headerText == "T/INV"
-            ) {
-              columnsFixed--;
-            }
-            columnsNoVisible.push(columnIdx);
-          }
-        } else {
-          const index = columnsNoVisible.indexOf(columnIdx);
-          if (index > -1) {
-            if (
-              headerText2 == "MARCA" ||
-              headerText2 == "ESTILO" ||
-              headerText2 == "COLOR" ||
-              headerText2 == "TALLA" ||
-              headerText2 == "T/INV"
-            ) {
-              columnsFixed++;
-            }
-            columnsNoVisible.splice(index, 1);
-          }
+        const columnIdx = e.target.getAttribute("data-column");
+        const column = table.column(columnIdx);
+        const headerText = $(this).text().split(" - ")[1];
+        const headerText2 = $(this).text();
+  
+        // Obtener todas las celdas de la columna
+        const cells = table.cells(null, columnIdx).nodes();
+        const isCurrentlyVisible = !$(cells[0]).hasClass("d-none");
+  
+        // Lista de encabezados especiales
+        const columnasEspeciales = new Set(["MARCA", "ESTILO", "COLOR", "TALLA", "T/INV"]);
+        const esEspecial = columnasEspeciales.has(headerText) || columnasEspeciales.has(headerText2);
+  
+        // Actualizar lista de columnas ocultas y contador de columnas fijas
+        const idx = columnsNoVisible.indexOf(columnIdx);
+        if (!isCurrentlyVisible && idx === -1) {
+          if (esEspecial) columnsFixed--;
+          columnsNoVisible.push(columnIdx);
+        } else if (isCurrentlyVisible && idx > -1) {
+          if (esEspecial) columnsFixed++;
+          columnsNoVisible.splice(idx, 1);
         }
+        // Toggle celdas de la columna
+        $(cells).toggleClass("d-none");
+
+        // Toggle header exacto de la columna
+        $(column.header()).toggleClass("d-none");
+  
+        // Guardar configuración
         setCookie("columnsVisible", columnsNoVisible, 1);
-        $("#loaderScreen").fadeOut("fast", function () {});
+        $("#loaderScreen").fadeOut("fast");
       }, 200);
     });
   });
+  
   chargeTable(
     marca,
     plan,
@@ -887,7 +883,7 @@ function chargeTable(
   searchVal
 ) {
   //INICIO
-  url = `http://172.16.15.20/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+  url = `https://portal.lovable.com.hn/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
   table = $("#myTablePlaneacion").DataTable({
     language: {
       url: "https://cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json",
@@ -896,7 +892,7 @@ function chargeTable(
     fixedColumns: {
       left: columnsFixed,
     },
-    
+    autoWidth: false,
     scrollCollapse: true,
     pageLength: 1000,
     ajax: {
@@ -1604,6 +1600,7 @@ function chargeTable(
             var col = $("col", sheet);
             table.columns().every(function (index) {
               var column = this;
+              console.log('segundo')
               if (!column.visible()) {
                 var headerText = $(column.header()).text();
                 if (index > 13 && index < 36) {
@@ -1698,8 +1695,9 @@ function refreshTable(
   $("#lblOrder1").removeClass("btn-warning");
   $("#lblOrder2").removeClass("btn-warning");
   setTimeout(() => {
-    url = `http://172.16.15.20/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+    url = `/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
     table.ajax.url(url).load();
+    console.log('primero')
     if (formato == 20) {
       for (let i = 0; i < extraColumns.length; i++) {
         let columnIdx = extraColumns[i];
@@ -2601,13 +2599,17 @@ function chargeDetalles(numano, estilo) {
 function photosByStyle(button) {
   const row = button.closest("tr");
   const cells = row.querySelectorAll("td");
+  const Marca = cells[0].textContent.trim();
   const Estilo = cells[1].textContent.trim();
   const Color = cells[2].textContent.trim();
+  let letra = Estilo.match(/[a-zA-Z]/)?.[0] ?? "";
   const sendData = {
-    style: Estilo,
+    style: (Marca == "450" && (letra === "T" || letra === "B"))
+    ? Estilo.replace(/\D/g, "")
+    : Estilo,
     color: Color,
   };
-  const url = "http://172.16.15.20:8000/api.lovablehn/v1/postgre/imagesByStyle";
+  const url = "https://portal.lovable.com.hn/api.lovablehn/v1/postgre/imagesByStyle";
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXIiOiJTaG9waWZ5In0sImlhdCI6MTczMjcxMzIyMSwiZXhwIjoxNzY0MjQ5MjIxfQ.6vVJFX-zd4C1jyKvpQ1Jyj-qx6VuiJxtZ9hnL6JNS4c";
   const carousel = $("#carouselInnerPhotos");
