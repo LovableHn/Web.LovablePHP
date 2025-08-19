@@ -100,6 +100,9 @@
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="txtPass"
                                                 placeholder="Ingrese un contraseña">
+                                                <span id="errorPassword" style="color: red; display: none; padding: 2px">
+                                                La contraseña debe tener máximo 10 dígitos
+                                            </span>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label mt-3">Nombre de usuario<span
@@ -516,6 +519,39 @@
                                     </div>
                                 </div>
                             </div>
+                            
+                            <div class="col-12 text-center mt-2 mb-2">
+                                <div class="form-control bg-dark text-white mt-2">
+                                    <div class="row">
+                                        <div class="col-9 text-center">
+                                            <label class="form-control bg-dark text-white mt-2  border border-0 p-0">
+                                                Permisos especiales
+                                            </label>
+                                        </div>
+                                        <div class="col-3 text-end">
+                                            <button type="button" class="btn btn-secondary"
+                                                style="width:70px; margin-right:15px;" onclick="animateMenu16()"> <i
+                                                    id="iconArrow16"
+                                                    class="fa-solid fa-angles-down text-white"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div id='menuCreditos'>
+                                    <div class="row">
+                                        <div class="col-12 p-3">
+                                            <div class="d-flex justify-content-center">
+                                                <div class="form-check form-switch">
+                                                    <label class="form-check-label" for="switchCheckDefault">¿Deshabilitar valores para programa Comparativo de ventas por rango de fechas (ZLO0036P) para este usuario?</label>
+                                                    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                                                </div>
+                                            </div>
+                                        </div>                                        
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -570,7 +606,10 @@
                                             <label class="form-label">Contraseña<span
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control" id="txtPassEdit"
-                                                placeholder="Ingrese un contraseña">
+                                                placeholder="Ingrese un contraseña" maxlength="11">
+                                            <span id="errorPasswordEdit" style="color: red; display: none; padding: 2px">
+                                                La contraseña debe tener máximo 10 dígitos
+                                            </span>
                                         </div>
                                         <div class="col-12">
                                             <label class="form-label mt-3">Nombre de usuario<span
@@ -979,6 +1018,39 @@
                                             </select>
                                         </div>
                                         <div class="col-12" id="divProgramasEdit"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 text-center mt-2 mb-2">
+                                <div class="form-control bg-dark text-white mt-2">
+                                    <div class="row">
+                                        <div class="col-9 text-center">
+                                            <label class="form-control bg-dark text-white mt-2  border border-0 p-0">
+                                                Permisos Especiales
+                                            </label>
+                                        </div>
+                                        <div class="col-3 text-end">
+                                            <button type="button" class="btn btn-secondary"
+                                                style="width:70px; margin-right:15px;" onclick="animateMenu17()"> <i
+                                                    id="iconArrow17"
+                                                    class="fa-solid fa-angles-down text-white"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                            <div id='menuCreditosEdit' >
+                                    <div class="row">
+                                        <div class="col-12 p-3">
+                                            <div class="d-flex justify-content-center">
+                                                <div class="form-check form-switch">
+                                                    <label class="form-check-label" for="switchCheckDefault">¿Deshabilitar valores para programa Comparativo de ventas por rango de fechas (ZLO0036P) para este usuario?</label>
+                                                    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefaultEdit">
+                                                </div>
+                                            </div>
+                                        </div>                             
                                     </div>
                                 </div>
                             </div>

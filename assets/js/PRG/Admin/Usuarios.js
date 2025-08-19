@@ -22,7 +22,31 @@ var tableEmpleado = null;
 var tableProveedor = null;
 var tableEmpleadoEdit = null;
 var tableProveedorEdit = null;
+
 $(document).ready(function () {
+  
+  const inputCreate = document.getElementById("txtPass");
+  const errorCreate = document.getElementById("errorPassword");
+  inputCreate.addEventListener("input", () => {
+    if (inputCreate.value.length > 10) {
+      console.log(inputCreate.value)
+      inputCreate.value = inputCreate.value.slice(0, 10) + " "; 
+      errorCreate.style.display = "block";
+    } else {
+      errorCreate.style.display = "none"; 
+    }
+  });
+  const inputEdit = document.getElementById("txtPassEdit");
+  const errorEdit = document.getElementById("errorPasswordEdit");
+  inputEdit.addEventListener("input", () => {
+    if (inputEdit.value.length > 10) {
+      inputEdit.value = inputEdit.value.slice(0, 10) + " "; 
+      errorEdit.style.display = "block";
+    } else {
+      errorEdit.style.display = "none"; 
+    }
+  });
+
   var tooltipTriggerList = [].slice.call(
     document.querySelectorAll('[data-bs-toggle="tooltip"]')
   );
@@ -1199,8 +1223,9 @@ function closeEmpleados() {
 
 function saveUser() {
   var codusu = $("#txtUser").val();
-  var contra = $("#txtPass").val();
+  var contra = $("#txtPass").val().trim();
   var nomusu = $("#txtName").val();
+  var pcredito = $("#switchCheckDefault").prop("checked");
   if (codusu == "" || contra == "" || nomusu == "") {
     $("#lblError").text("**Debe llenar todos los campos**");
     return;
@@ -1273,6 +1298,7 @@ function saveUser() {
       PERCXP: percxp,
       PERFAC: perfac,
       PERCAS: percas,
+      PCREDITO: pcredito,
       PERCIN: percasin,
       PROGRAMAS: programasAsignados,
       USUGRA: usugra,
@@ -1349,6 +1375,8 @@ function edit(codusu) {
     .then((data) => {
       if (data.code == 200) {
         $("#txtUserEdit").text(data.data[0]["CODUSU"]);
+        $("#switchCheckDefaultEdit").prop("checked", data.data[0]["PCREDITO"]);
+
         $("#txtPassEdit").val(data.data[0]["CONTRA"]);
         $("#txtNameEdit").val(data.data[0]["NOMUSU"]);
         if (
@@ -1721,10 +1749,13 @@ function asignarPrgEdit(check) {
   }
 }
 
+
+
 function saveUserEdit() {
   var codusu = $("#txtUserEdit").text();
-  var contra = $("#txtPassEdit").val();
+  var contra = $("#txtPassEdit").val().trim();
   var nomusu = $("#txtNameEdit").val();
+  var pcredito = $("#switchCheckDefaultEdit").prop("checked");
   var empleIdEdit = $("#empleadoId2").val();
   if (codusu == "" || contra == "" || nomusu == "") {
     $("#lblErrorEdit").text("**Debe llenar todos los campos**");
@@ -1793,6 +1824,7 @@ function saveUserEdit() {
       PERCXP: percxp,
       PERFAC: perfac,
       PERCAS: percas,
+      PCREDITO: pcredito,
       PERCIN: percasin,
       PROGRAMAS: programasAsignadosEdit,
       USUGRA: usugra,
