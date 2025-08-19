@@ -183,8 +183,22 @@
             font-size: 14px !important;
         }
 
-        .total-row button {
+        .total-row  button {
             display: none;
+
+        }
+
+
+        .total-row .subclass button {
+            display: inline;       /* que se muestre como texto */
+            background: none;      /* sin fondo */
+            border: none;          /* sin borde */
+            padding: 0;            /* sin relleno extra */
+            margin: 0;
+            color: #9538ff;         /* texto morado */
+            font: inherit;         /* usa la misma tipografía que el resto del texto */
+            cursor: default;       /* no parece clickeable */
+            pointer-events: none;  /* evita que sea interactivo */
         }
 
         .gray-letters {
