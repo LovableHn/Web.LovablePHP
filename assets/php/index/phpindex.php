@@ -177,6 +177,11 @@ switch ($_SESSION['NIVEL']) {
         ])
             .then(responses => {
                 const [responseDia, responseMes, responseComp1, responseComp2, responseAnual, responsePromedios] = responses;
+                
+                $("#cbbMesgra").val(compFiltro);
+                $("#tituloGraficasVentas").empty();
+                $("#tituloGraficasVentas").append($("#cbbMesgra option:selected").text());
+                $("#fechagra").val(formatoFecha("<?php echo $fechaGraficas; ?>"));
 
                 var mon = "";
                 if (responsePromedios.code == 200) {
@@ -333,20 +338,8 @@ switch ($_SESSION['NIVEL']) {
                         if (isNaN(valDia)) {
                             valDia = 0;
                         }
-                        ciadiaArray.push(responseDia.data[i]['NOMCIA']);
+                        ciadiaArray.push(responseDia.data[i]['NOMCIA'].trim());
                         diaArray.push(parseFloat(valDia));
-                    }
-                }
-                if (responseMes.code == 200) {
-                    var ciaMesArray = [];
-                    var mesArray = [];
-                    for (let i = 0; i < responseMes.data.length; i++) {
-                        var valMes = parseFloat(responseMes.data[i]['MES1']);
-                        if (isNaN(valMes)) {
-                            valMes = 0;
-                        }
-                        ciaMesArray.push(responseMes.data[i]['NOMCIA']);
-                        mesArray.push(parseFloat(valMes));
                     }
                 }
 
@@ -487,10 +480,7 @@ switch ($_SESSION['NIVEL']) {
                 }
                 $('#dolaresCk').prop('checked', <?php echo $dolarescheck; ?>);
                 $('#fechaCk').prop('checked', <?php echo $fechacheck ?>);
-                $("#cbbMesgra").val(compFiltro);
-                $("#tituloGraficasVentas").empty();
-                $("#tituloGraficasVentas").append($("#cbbMesgra option:selected").text());
-                $("#fechagra").val(formatoFecha("<?php echo $fechaGraficas; ?>"));
+                
 
                 Chart.register(ChartDataLabels);
                 //GRAFICOS VENTAS
@@ -594,7 +584,19 @@ switch ($_SESSION['NIVEL']) {
                         }
                     });
                 }
-
+                
+                if (responseMes.code == 200) {
+                    var ciaMesArray = [];
+                    var mesArray = [];
+                    for (let i = 0; i < responseMes.data.length; i++) {
+                        var valMes = parseFloat(responseMes.data[i]['MES1']);
+                        if (isNaN(valMes)) {
+                            valMes = 0;
+                        }
+                        ciaMesArray.push(responseMes.data[i]['NOMCIA'].trim());
+                        mesArray.push(parseFloat(valMes));
+                    }
+                }
                 if (array_sum(mesArray) > 0) {
                     var ctx20 = document.getElementById('HonMes1').getContext('2d');
                     var myChart1 = new Chart(ctx20, {

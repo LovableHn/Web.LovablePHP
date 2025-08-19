@@ -87,7 +87,7 @@
                                 <div class="card-body row align-items-center">
                                     <div class="row justify-content-evenly">
                                         <?php
-                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7) {
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7|| $compFiltroP == 8) {
                                             echo '<div id="colHonDia" class="col-12 col-lg-6">
                                                             <h5 class="mt-2 mb-1 text-center">Ventas del día</h5>
                                                             <canvas id="HonDia"></canvas>
@@ -100,7 +100,7 @@
                                             echo '<script>$("#HonDia").hide()</script>';
                                         }
 
-                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7) {
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7|| $compFiltroP == 8) {
                                             echo '<div id="colHonMes" class="col-12 col-lg-6">
                                                             <h5 class="mt-2 mb-1 text-center">Ventas del Mes</h5>
                                                             <canvas id="HonMes1"></canvas>
