@@ -105,15 +105,15 @@
           <div class="col-12 mt-3">
             <div id="carouselExample" class="carousel slide">
               <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <figure class="highcharts-figure">
+                <div class="carousel-item active" >
+                  <figure class="highcharts-figure d-block w-75 mx-auto">
                     <div id="container" class="highcharts-dark text-white Math.rounded"
                       style="height:500px !important;">
                     </div>
                   </figure>
                 </div>
-                <div class="carousel-item">
-                  <figure class="highcharts-figure">
+                <div class="carousel-item" >
+                  <figure class="highcharts-figure d-block w-75 mx-auto">
                     <div id="container2" class="highcharts-dark text-white Math.rounded"
                       style="height:500px !important;">
                     </div>
@@ -148,7 +148,7 @@
                 </thead>
                 <tbody>
                 </tbody>
-                <tfoot>
+                <tfoot id="table-foot">
                   <tr>
                     <th>TOTALES</th>
                     <th></th>
@@ -175,8 +175,21 @@
   </div>
   <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
   <script>
+
+
+    let tienePermiso = true
     let table = null;
+    let optionSelected = 0
     let urlTable = "";
+    
+    function conseguirPermiso(){
+      fetch(`/API.LovablePHP/PruebasP/Permisos/?id=<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>`)
+      .then(response => response.json())
+      .then(data => {
+        tienePermiso = data.data
+      })
+    }
+    conseguirPermiso();
     const usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
     let chart1 = null;
     let chart2 = null;
@@ -187,6 +200,7 @@
     let data4 = [];
     let cias = 0;
     $(document).ready(() => {
+      
       const buttons = document.querySelectorAll('.btn-check');
       buttons.forEach(button => {
         button.addEventListener('click', () => {
@@ -329,9 +343,17 @@
             sendForm();
           });
         }
+        optionSelected = tab
         chargeTable(d1ini, d1fin, d2ini, d2fin, usuario, tab);
       });
+      
+      $(".carousel-control-next-icon, .carousel-control-prev-icon").css({
+        "filter": "invert(1)" // convierte el SVG a blanco
+      });
     });
+
+    
+
 
     function chargeTable(d1ini, d1fin, d2ini, d2fin, usuario, option) {
       let endpoint = "";
@@ -351,8 +373,8 @@
       }     
       cias = $("#cbbPais").val();
       urlTable =
-        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}`;
-      const columns = [{
+        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}&pvalor=${tienePermiso}`;
+        const columns = [{
         "data": "COMDES"
       },
       {
@@ -467,7 +489,7 @@
           title: 'ReporteVentas',
           messageTop: ' ',
           exportOptions: {
-            columns: (option == 1 || option == 2) ? [0, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]
+            columns: (option == 1 || option == 2) ? [0, 2, 3, 4, 5] : (tienePermiso) ? [0, 1, 2, 3, 4, 5]: [0, 5]
           },
           customize: function (xlsx) {
             var sheet = xlsx.xl.worksheets['sheet1.xml'];
@@ -653,6 +675,9 @@
         }
 
       });
+      table.on('draw', function () {
+        ajustarAPermiso();
+      });
       chargeChart(d1ini, d1fin, d2ini, d2fin, usuario, option)
     }
 
@@ -674,7 +699,7 @@
       }
       cias = $("#cbbPais").val();
       let urlTable =
-        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}`;
+        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}&pvalor=${tienePermiso}`;
 
       const columns = [{
         "data": "COMDES"
@@ -776,6 +801,7 @@
         ordering: false,
         processing: true,
         pageLength: 100,
+        autoWidth: true,
         ajax: {
           url: urlTable,
           type: "POST",
@@ -986,8 +1012,7 @@
           }, 500);
         }
       });
-      chargeChart(d1ini, d1fin, d2ini, d2fin, usuario, option)
-
+      chargeChart(d1ini, d1fin, d2ini, d2fin, usuario, option)      
 
     }
 
@@ -1004,7 +1029,9 @@
       setCookie("d2fin", d2fin, 1);
       setCookie("paises", $("#cbbPais").val(), 1);
       const option = document.querySelector('input[name="btnradio"]:checked').id;
-      rechargeTable(d1ini, d1fin, d2ini, d2fin, usuario, option.replace('btnradio', ''));
+      
+      optionSelected = option.replace('btnradio', '')
+      rechargeTable(d1ini, d1fin, d2ini, d2fin, usuario, optionSelected);
     }
 
     function formatFecha(inputDate) {
@@ -1033,9 +1060,10 @@
       }
       cias = $("#cbbPais").val();
       urlTable =
-        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}`;
+        `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}&pvalor=${tienePermiso}`;
+        
       fetch(urlTable)
-        .then(response => response.json())
+        . then(response => response.json())
         .then(data => {
           if (data.code == 200) {
             labelsData = [];
@@ -1043,7 +1071,6 @@
             data2 = [];
             data3 = [];
             data4 = [];
-
             if (data && Array.isArray(data.data)) {
               data.data.forEach(element => {
                 if (element.VENDEDOR === '0' && element.ID !== '1') {
@@ -1173,6 +1200,7 @@
               }
               ]
             });
+
             chart2 = Highcharts.chart('container2', {
               chart: {
                 type: 'line',
@@ -1287,7 +1315,67 @@
           }
         });
     }
-  </script>
+    function ajustarAPermiso () {
+      const cellAjustar = [1, 2, 3, 4];
+      const tabsAjustar = ["3", "4"];
+      const esPermitido = tabsAjustar.includes(optionSelected);
+
+      // ---------- Carousel ----------
+      ajustarCarousel(esPermitido);
+
+      // ---------- Tabla ----------
+      ajustarTabla(cellAjustar, esPermitido);
+    }
+
+// Función para controlar el carousel según permiso
+function ajustarCarousel(esPermitido) {
+    const carousel = $("#carouselExample")[0];// Evita errores si no existe
+
+    const items = carousel.querySelectorAll(".carousel-item");
+
+    // Mostrar solo el segundo slide (índice 1)
+    items.forEach((item, index) => {
+        item.style.display = (index === 1) ? "" : "none";
+        item.classList.toggle("active", index === 1);
+    });
+    carousel.querySelectorAll(".carousel-control-prev, .carousel-control-next")
+        .forEach(btn => btn.style.display = "none"); 
+
+    if (!esPermitido || tienePermiso) {
+        // Mostrar todos los slides
+        items.forEach(item => {
+            item.style.display = "";
+            item.classList.remove("active");
+        });
+        items[0].classList.add("active"); // Primer slide activo
+        carousel.querySelectorAll(".carousel-control-prev, .carousel-control-next")
+            .forEach(btn => btn.style.display = "");
+    } 
+}
+
+// Función para ocultar/mostrar columnas de la tabla
+function ajustarTabla(columnas, esPermitido) {
+    columnas.forEach(cell => {
+        const cells = table.cells(null, cell).nodes();
+        const column = table.column(cell);
+
+        if (!esPermitido || tienePermiso) {
+            $(column.header()).removeClass("d-none");
+            $(cells).removeClass("d-none");
+            $("#table-foot").show();
+        } else {
+            $(column.header()).addClass("d-none");
+            $(cells).addClass("d-none");
+            $("#table-foot").hide();
+        }
+    });
+    
+        if (!esPermitido || tienePermiso) {
+          document.getElementById("table-data").style.width = "100%";
+        } 
+        else {document.getElementById("table-data").style.width = "55%";
+        }
+} </script>
 </body>
 
 </html>
