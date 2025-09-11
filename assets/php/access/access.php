@@ -17,8 +17,9 @@ $name = $_POST['user'];
 $ps = $_POST['password'];
 
 // Construir la URL para la petición a la API
-$url = "https://portal.lovable.com.hn/API.LovablePHP/Access/GetAccess/?user=".trim($name)."&ps=".trim($ps)."";
+$url = $_SERVER["HTTP_ORIGIN"] ."/API.LovablePHP/Access/GetAccess/?user=".trim($name)."&ps=".trim($ps)."";
 echo $url;
+
 // Inicializar cURL
 $ch = curl_init();
 $registros = array();
