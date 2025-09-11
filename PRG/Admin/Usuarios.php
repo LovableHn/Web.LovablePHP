@@ -98,8 +98,13 @@
                                         <div class="col-12 col-lg-6">
                                             <label for="txtUser" class="form-label">Contraseña<span
                                                     class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="txtPass"
-                                                placeholder="Ingrese un contraseña">
+                                            <div class="input-group">
+                                                <input type="password" class="form-control" id="txtPass"
+                                                    placeholder="Ingrese un contraseña">
+                                                <button type="button" class="btn btn-light input-group-text" onclick="togglePass(this)">
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </button>
+                                            </div>
                                                 <span id="errorPassword" style="color: red; display: none; padding: 2px">
                                                 La contraseña debe tener máximo 10 dígitos
                                             </span>
@@ -605,7 +610,7 @@
                                         <div class="col-12 col-lg-6">
                                             <label class="form-label">Contraseña<span
                                                     class="text-danger">*</span></label>
-                                            <input type="text" class="form-control" id="txtPassEdit"
+                                            <input type="password" class="form-control" id="txtPassEdit"
                                                 placeholder="Ingrese un contraseña" maxlength="11">
                                             <span id="errorPasswordEdit" style="color: red; display: none; padding: 2px">
                                                 La contraseña debe tener máximo 10 dígitos
