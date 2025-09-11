@@ -9,7 +9,6 @@
     var compfiltro = ("<?php echo $arrayConversion; ?>").split(",")
       .filter(item => item)
       .map(item => Number(item));
-    console.log(compfiltro);
     let recharge = 0;
     if (compfiltro.length == 0) {
       compfiltro.push(999);

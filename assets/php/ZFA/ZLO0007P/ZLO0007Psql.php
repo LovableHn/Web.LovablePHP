@@ -77,13 +77,34 @@ if (isset($_SESSION['clickPais']) && isset($_SESSION['clickCia'])) {
     }
 } else {
     $usuario = $_SESSION["CODUSU"];
-    $urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" . $usuario;
-    $response = file_get_contents($urlVal);
-    if ($response === FALSE) {
-        die('Error occurred!');
+    $urlVal =  $_SERVER["REQUEST_SCHEME"]."://". $_SERVER["SERVER_NAME"] . "/API.LovablePHP/Users/FindAgrupP/?codusu=" . $usuario;
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $urlVal);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    
+    $response = curl_exec($ch);
+    if ($e = curl_error($ch)) {
+        echo "Error en cURL: " . $e;
+        
+        $responseArray = null;
+    } else {
+        // Decodificar la respuesta JSON
+        $responseArray = json_decode($response, true);
+        
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            echo "Error al decodificar JSON: "  . json_last_error_msg();
+            $responseArray = null;
+        }
     }
-    $responseArray = json_decode($response, true);
-    $data = $responseArray['data'];
+    curl_close($ch); // Cerrar conexión
+    
+    // Verificar si existe data
+    if ($responseArray && isset($responseArray['data'])) {
+        $data = $responseArray['data'];
+    } else {
+        echo "No se encontró 'data' en la respuesta.";
+    }
+    $data = [];
     $counter = 0;
     for ($k = 0; $k < count($data); $k++) {
         if ($data[$k]['CODIGO'] == 11) {
