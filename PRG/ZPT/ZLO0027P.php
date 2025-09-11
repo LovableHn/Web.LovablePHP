@@ -42,13 +42,6 @@
                                                 <div class="col-12 col-lg-3">
                                                     <label class="mt-2">Agrupación:</label>
                                                     <select class="form-select mt-1 fw-bold" id="cbbAgrup">
-                                                        <option value="11">Tiendas Honduras (Lov. Ecommerce)</option>
-                                                        <option value="9">Tiendas Honduras (Mod. Íntima)</option>
-                                                        <option value="10">Tiendas Guatemala</option>
-                                                        <option value="12">Tiendas El Salvador</option>
-                                                        <option value="13">Tiendas Costa Rica</option>
-                                                        <option value="16">Tiendas Nicaragua</option>
-                                                        <option value="15">Tiendas Republica Dominicana</option>
                                                     </select>
                                                 </div>
                                                 <div class="col-12 col-lg-3">
@@ -305,12 +298,40 @@
         let line2MIN06M5 = [];
         let chart1 = null;
         let chart2 = null;
+        function ajaxRequest(url) {
+            return $.ajax({
+                url: url,
+                method: "GET",
+                dataType: "json"
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', (event) => {
             let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
-            const cbbTienda = document.getElementById('cbbTienda');
             const cbbAgrup = document.getElementById('cbbAgrup');
-            let tiendasOptions = '';
-            fetch(`/API.LovablePHP/Users/FindTbyAgrup/?codusu=${usuario}&cia=${cbbAgrup.value}`)
+
+            fetch(`/API.LOVABLEPHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)       
+            .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
+            .then((data) => {
+                const codigosAceptados = ["10","11","12","13","14","15"];
+
+                if (data.code == 200) {
+                    var options = "";
+                    data.data.forEach(item => {
+                        if(codigosAceptados.includes(item['CODIGO']))
+                        {
+                            options += "<option value='" + item['CODIGO'] + "'>" + item['DESCRI'] + "</option>";
+                        }
+                    });
+                    cbbAgrup.innerHTML += options;  
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(options, "text/html");
+
+                    const firstOption = doc.querySelector("option");
+                    cbbAgrup.value = firstOption.value;
+                }
+            }).finally(() => {
+                fetch(`/API.LovablePHP/Users/FindTbyAgrup/?codusu=${usuario}&cia=${cbbAgrup.value}`)
                 .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
                 .then((data) => {
                     if (data.code == 200) {
@@ -325,11 +346,14 @@
                     cbbTienda.innerHTML = tiendasOptions;
                     const cbbAno = document.getElementById('cbbAno');
 
-                    cbbAgrup.addEventListener('change', (event) => {
+                    cbbAgrup.addEventListener('change',  (event) => {
                         chargeTable2();
-                        setTimeout(() => {
+                        setTimeout(async () => {
                             let urlTiendas = ' /API.LovablePHP/Users/FindTbyAgrup/?codusu=' + usuario + '&cia=' + cbbAgrup.value
-                            let responseTiendas = ajaxRequest(urlTiendas);
+                            let responseTiendas = await ajaxRequest(urlTiendas).done(function(response){
+                                return response
+                            });
+                            const a = responseTiendas
                             let tiendasOptions = '';
                             if (responseTiendas.code == 200) {
                                 for (let i = 0; i < responseTiendas.data.length; i++) {
@@ -409,7 +433,6 @@
                         }
                     });
 
-
                     chargeTable();
                     chargeTable2();
                 })
@@ -418,6 +441,12 @@
 
 
         });
+            })
+
+
+            const cbbTienda = document.getElementById('cbbTienda');
+            let tiendasOptions = '';
+            
         async function chargeTable() {
             lineMIN06M1 = []; lineMIN06M2 = []; lineMIN06M3 = []; lineMIN06M4 = []; lineMIN06M5 = [];
             let valAno = parseInt(cbbAno.value);
