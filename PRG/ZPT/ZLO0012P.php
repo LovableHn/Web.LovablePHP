@@ -35,11 +35,15 @@
                 <div class="position-relative">
                     <form id="formFiltros" action="../../assets/php/ZPT/ZLO0012P/filtrosLogica.php" method="POST">
                         <div class="row mb-2">
-                            <div class="col-sm-12 col-md-6 mt-2">
+                            <div class="col-sm-12 col-md-3 mt-2">
                                 <label>Visualizar por:</label>
                                 <select class="form-select  mt-1" id="cbbAgrupacion" name="cbbAgrupacion">
 
                                 </select>
+                            </div>
+                            <div class="col-sm-12 col-md-3 mt-2">
+                                <label for="marcaFiltro">Filtrar por marca:</label>
+                                <input type="text" class="form-control  mt-1" id="marcaFiltro">
                             </div>
                             <div class="col-sm-12 col-md-6 mt-2">
                                 <label>Filtrar por:</label>
@@ -88,8 +92,7 @@
                     </form>
                 </div>
                 <hr>
-                <div class="table-container mt-3 position-relative" style="width:100%;">
-                    <div id="loaderTable" class="d-none">
+                <div id="loaderTable" class="d-none">
                         <button class="btn btn-success position-absolute top-50 start-50 translate-middle p-4"
                             style="z-index: 9999;" type="button" disabled>
                             <i class="fa-solid fa-file-excel fa-flip text-white" style="font-size:70px;"></i>
@@ -98,8 +101,10 @@
                             style="z-index: 9998;"></div>
                     </div>
                     <div>
-                        <label class="ms-2 fw-bold  mb-3">**Presione doble clic para ver detalles por estilo color y
-                            talla**</label>
+                        <p class="ms-2 fw-bold mb-3">**Presione doble clic para ver detalles por estilo color y
+                            talla**</p>
+                <div class="table-container mt-3 position-relative" style="width:100%;">
+                  
                         <table id="myTableSeguimiento" class="table stripe table-hover " style="width:100%">
                             <thead>
                                 <tr class="sticky-top bg-white" style="font-size: 14px;">

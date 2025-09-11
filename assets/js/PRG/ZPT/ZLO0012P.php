@@ -285,7 +285,7 @@
                             },
                             {
                                 "data": "MARCA",
-                                "searchable": false,
+                                "searchable": true,
                                 className: "text-start"
                             },
                             {
@@ -482,6 +482,12 @@
                         const tooltipList = [...tooltipTriggerList].map(
                             (tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl)
                         );
+                    });
+
+                    // Listener para filtrar por marca
+                    document.getElementById('marcaFiltro').addEventListener('input', function () {
+                        var marcaValue = this.value
+                        table.column(17).search(marcaValue).draw();
                     });
                 } else {
                     var table = $('#myTableSeguimiento').DataTable({
