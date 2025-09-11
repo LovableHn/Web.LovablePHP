@@ -1,0 +1,40 @@
+:root { --kanban-col-min: 280px; }
+
+/* Scroll horizontal para las columnas del tablero */
+#tableHeader,
+#bodyHeader {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Ancho mínimo de columnas solo en pantallas pequeñas/medianas */
+@media (max-width: 992px) {
+  #tableHeader > div,
+  #bodyHeader > .columnTable {
+    min-width: var(--kanban-col-min);
+  }
+  #bodyHeader > .columnTable { height: auto; }
+}
+
+/* Ajustes para tarjetas e inputs en móviles */
+@media (max-width: 576px) {
+  .breadcrumb { font-size: 12px; }
+  .card .card-header,
+  .card .card-footer { font-size: 12px; }
+  .card .card-body { height: auto !important; min-height: 60px; }
+
+  /* Input de búsqueda superior a ancho completo */
+  .top-search-group { flex-direction: column; }
+  #inputDescrp { width: 100% !important; }
+  #descriButton { width: 100%; margin-top: 8px; }
+  #descriButton button { width: 100%; margin-right: 0 !important; }
+
+  /* Alturas del contenedor principal para evitar recortes en móvil */
+  #body-div .bg-white { height: auto !important; }
+  #bodyHeader { height: auto !important; }
+}
+
+

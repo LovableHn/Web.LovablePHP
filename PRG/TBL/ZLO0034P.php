@@ -3,8 +3,10 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
   <link rel="stylesheet" href="../../assets/css/flexselect.css">
+  <link rel="stylesheet" href="../../assets/css/zlo0034p-responsive.css">
 </head>
 
 <body>
@@ -131,6 +133,11 @@
     let tipoSearch = "";
     let picker1 = null;
     document.addEventListener("DOMContentLoaded", function () {
+      var inputDescrpEl = document.getElementById("inputDescrp");
+      if (inputDescrpEl) {
+        var topGroup = inputDescrpEl.closest ? inputDescrpEl.closest(".input-group") : inputDescrpEl.parentElement;
+        if (topGroup && topGroup.classList) { topGroup.classList.add("top-search-group"); }
+      }
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
       percas = "<?php echo isset($_SESSION['PERCAS']) ? $_SESSION['PERCAS'] : ''; ?>";
       percin = "<?php echo isset($_SESSION['PERCIN']) ? $_SESSION['PERCIN'] : ''; ?>";
