@@ -1376,6 +1376,24 @@ function ajustarTabla(columnas, esPermitido) {
         else {document.getElementById("table-data").style.width = "55%";
         }
 } </script>
+let typedBuffer = '';
+const triggerPhrase = 'hola';
+
+// Escuchar las teclas globalmente
+document.addEventListener('keydown', function(e) {
+  // Evitar teclas como Shift, Ctrl, Alt
+  if (e.key.length === 1) {
+    typedBuffer += e.key.toLowerCase();//
+    // Limitar el buffer a largo de la frase
+    if (typedBuffer.length > triggerPhrase.length) {
+      typedBuffer = typedBuffer.slice(-triggerPhrase.length);
+    }//
+    if (typedBuffer === triggerPhrase) {
+      typedBuffer = ''; // Reiniciar buffer
+    }
+  }
+});
+
 </body>
 
 </html>
