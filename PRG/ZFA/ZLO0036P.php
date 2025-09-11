@@ -1325,6 +1325,8 @@
 
       // ---------- Tabla ----------
       ajustarTabla(cellAjustar, esPermitido);
+
+      table.columns.adjust()
     }
 
 // Función para controlar el carousel según permiso
@@ -1355,27 +1357,41 @@ function ajustarCarousel(esPermitido) {
 
 // Función para ocultar/mostrar columnas de la tabla
 function ajustarTabla(columnas, esPermitido) {
-    columnas.forEach(cell => {
+    columnas.forEach(cell => {  
         const cells = table.cells(null, cell).nodes();
         const column = table.column(cell);
 
         if (!esPermitido || tienePermiso) {
-            $(column.header()).removeClass("d-none");
-            $(cells).removeClass("d-none");
-            $("#table-foot").show();
+            $(column.header()).css("display","");
+            $(cells).css("display","");
+            $("#table-foot").css("display","");
         } else {
-            $(column.header()).addClass("d-none");
-            $(cells).addClass("d-none");
-            $("#table-foot").hide();
+            $(column.header()).css("display","none");
+            $(cells).css("display","none");
+            $("#table-foot").css("display","none");
         }
-    });
-    
-        if (!esPermitido || tienePermiso) {
-          document.getElementById("table-data").style.width = "100%";
-        } 
-        else {document.getElementById("table-data").style.width = "55%";
-        }
-} </script>
+    });       
+    const allCells = [0, 1, 2, 3, 4,5];
+    if (!esPermitido || tienePermiso) {
+      document.getElementById("table-data").style.width = "100%";
+      allCells.forEach(cell => {
+        const cells = table.cells(null, cell).nodes();
+        const column = table.column(cell);
+        $(cells).css("display","none");
+        $(column.header()).css("display","none");
+        
+        setTimeout(() => {
+          $(cells).css("display","");
+          $(column.header()).css("display","");
+        }, 10);
+      });
+    }
+    else{
+      document.getElementById("table-data").style.width = "55%";
+    }
+} 
+
+
 let typedBuffer = '';
 const triggerPhrase = 'hola';
 
@@ -1394,6 +1410,7 @@ document.addEventListener('keydown', function(e) {
   }
 });
 
+</script>
 </body>
 
 </html>
