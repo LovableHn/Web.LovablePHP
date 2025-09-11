@@ -98,7 +98,7 @@
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel">Materiales</h1>
 
-                    <button type="button" class="btn-close" onclick="$('#modalMaterial').modal('hide')"></button>
+                    <button type="button" class="btn-close" data-bs-target="#modalForm" data-bs-toggle="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -950,7 +950,7 @@
             </div>
                  <div class="col-sm-4 mb-4">
                 <div class="card">
-                    <div class="card-body">
+                    <div class="card-body" style="background-color:rgb(214, 214, 214);">
                         <div id="${id}" class="carousel slide" data-bs-ride="carousel">
                         ${carouselIndicators}
                         ${urls}
