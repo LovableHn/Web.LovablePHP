@@ -60,8 +60,7 @@
         @media screen and (min-width: 1600px) {
         .table-container {
             width: 100%;
-            height:740px;
-            overflow-x: auto;
+            height:100%;
             position: relative;
             z-index: 1;
             top: 0;

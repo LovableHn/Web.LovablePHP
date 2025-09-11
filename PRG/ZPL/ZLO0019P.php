@@ -53,8 +53,8 @@
         </nav>
     </div>
     </header>
-    <div id="body-div" class="body ">
-        <div class="card m-0 p-0" id="body-page">
+    <div id="body-div" class="body " >
+        <div class="card m-0 p-0" style="max-height: 78vh;" id="body-page">
             <div class="card-body  m-0 p-0 overflow-auto table-container" id="tableDiv">
 
             </div>
@@ -127,7 +127,7 @@
                                 selectTiendas.innerHTML += '<option class="fw-bold" value="48,53,61,62">Tiendas El Salvador</option>';
                                 count++;
                             } else if (element.DESCRI.includes("costa rica")) {
-                                selectTiendas.innerHTML += '<option class="fw-bold" value="60,80,54">Tiendas Costa Rica</option>';
+                                selectTiendas.innerHTML += '<option class="fw-bold" value="60,80,54,67">Tiendas Costa Rica</option>';
                                 count++;
                             } else if (element.DESCRI.includes("nicaragua")) {
                                 selectTiendas.innerHTML += '<option class="fw-bold" value="83,87">Tiendas Nicaragua</option>';
@@ -149,7 +149,7 @@
                         } else if (firstCountry.includes("salvador")) {
                             defaultArray = "48,53,61,62";
                         } else if (firstCountry.includes("costa rica")) {
-                            defaultArray = "60,80,54";
+                            defaultArray = "60,80,54,67";
                         } else if (firstCountry.includes("nicaragua")) {
                             defaultArray = "83,87";
                         } else if (firstCountry.includes("republica dominicana")) {
@@ -215,7 +215,6 @@
                 $("#exportExcel").on('click', function () {
                     document.getElementById('loaderExcel').classList.remove('d-none');
                     var url = "/API.LovablePHP/ZLO0019P/Export/?anio=" + yearSelected + "&tiendas=" + ciasSelected + "";
-                    console.log(url);
                     fetch(url)
                         .then(response => response.blob())
                         .then(blob => {
@@ -292,6 +291,7 @@
                         if (dataRes.code == 200) {
                             let data = dataRes.data;
                             for (let i = 0; i < data.length; i++) {
+
                                 tienda = {
                                     CODCIA: data[i].CODCIA,
                                     COMDES: data[i].COMDES,
@@ -299,6 +299,7 @@
                                 };
                                 tiendasArray.push(tienda);
                             }
+                            console.log(tiendasArray)
                             for (let i = 1; i <= 12; i++) {
                                 for (let j = 0; j < tiendasArray.length; j++) {
                                     if (tiendasArray[j].ESTADO == 1 || tiendasArray[j].ESTADO == 0) {
@@ -399,7 +400,21 @@
                                 //ROW9
                                 datosRow9[dato.MESPRO][dato.CODCIA] = parseInt(dato.ACUNOR);
                             });
+                            
+                            // Función para ordenar las claves según el orden de tiendasArray
+                            function ordenarClaves(datosRow) {
+                                let clavesOrdenadas = [];
+                                tiendasArray.forEach(tienda => {
+                                    if (tienda.CODCIA != '0') {
+                                        clavesOrdenadas.push(tienda.CODCIA);
+                                    }
+                                });
+                                clavesOrdenadas.push('0'); // Siempre terminar con 0 (total)
+                                return clavesOrdenadas;
+                            }
+                            
                             var rowIndex = 1;
+                            console.log(datosRow1)
                             for (let k = 0; k < arrayRegistros.length; k++) {
 
                                 rowtd += '<tr class="border border-dark" style="background-color: ' + backgroundColor[k] +
@@ -408,10 +423,12 @@
                                 rowtd +=
                                     '<td class="text-center align-middle fontS border border-dark sticky-col" style="background-color: ' +
                                     backgroundColor[k] + '">' + arrayRegistros[k] + '</td>';
+                                
                                 switch (rowIndex) {
                                     case 1:
                                         Object.keys(datosRow1).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow1[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -442,13 +459,13 @@
                                                     totalMes += parseInt(datosRow1[mes][codcia] || '0');
                                                     totalRow += parseInt(datosRow1[mes][codcia] || '0');
                                                 }
-
                                             });
                                         });
                                         break;
                                     case 2:
                                         Object.keys(datosRow2).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow2[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -484,7 +501,8 @@
                                         break;
                                     case 3:
                                         Object.keys(datosRow3).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow3[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -522,7 +540,8 @@
                                         break;
                                     case 4:
                                         Object.keys(datosRow4).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow4[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -560,7 +579,8 @@
                                         break;
                                     case 5:
                                         Object.keys(datosRow5).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow5[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -598,7 +618,8 @@
                                         break;
                                     case 6:
                                         Object.keys(datosRow6).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow6[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -634,7 +655,8 @@
                                         break;
                                     case 7:
                                         Object.keys(datosRow7).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow7[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -673,7 +695,8 @@
                                         break;
                                     case 8:
                                         Object.keys(datosRow8).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow8[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -712,7 +735,8 @@
                                         break;
                                     case 9:
                                         Object.keys(datosRow9).forEach(mes => {
-                                            ciasSelected.forEach(codcia => {
+                                            let clavesOrdenadas = ordenarClaves(datosRow9[mes]);
+                                            clavesOrdenadas.forEach(codcia => {
                                                 let bgColorC = "";
                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -883,6 +907,18 @@
                                         //ROW12
                                         datosRow12[dato.MESPRO][dato.CODCIA] = parseFloat(dato.TACUNO);
                                     });
+                                    
+                                    // Función para ordenar las claves según el orden de tiendasArray
+                                    function ordenarClaves(datosRow) {
+                                        let clavesOrdenadas = [];
+                                        tiendasArray.forEach(tienda => {
+                                            if (tienda.CODCIA != '0') {
+                                                clavesOrdenadas.push(tienda.CODCIA);
+                                            }
+                                        });
+                                        clavesOrdenadas.push('0'); // Siempre terminar con 0 (total)
+                                        return clavesOrdenadas;
+                                    }
 
                                     var rowIndex = 1;
                                     for (let k = 0; k < arrayTransacciones.length; k++) {
@@ -896,7 +932,8 @@
                                         switch (rowIndex) {
                                             case 1:
                                                 Object.keys(datosRow1).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow1[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -935,7 +972,8 @@
                                                 break;
                                             case 2:
                                                 Object.keys(datosRow2).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow2[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -973,7 +1011,8 @@
                                                 break;
                                             case 3:
                                                 Object.keys(datosRow3).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow3[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1011,7 +1050,8 @@
                                                 break;
                                             case 4:
                                                 Object.keys(datosRow4).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow4[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1050,7 +1090,8 @@
                                                 break;
                                             case 5:
                                                 Object.keys(datosRow5).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow5[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1088,7 +1129,8 @@
                                                 break;
                                             case 6:
                                                 Object.keys(datosRow6).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow6[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1128,7 +1170,8 @@
                                             case 7:
                                                 var currentMes = 0;
                                                 Object.keys(datosRow7).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow7[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1175,7 +1218,8 @@
                                             case 8:
                                                 var currentMes = 0;
                                                 Object.keys(datosRow8).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow8[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1222,7 +1266,8 @@
                                             case 9:
                                                 var currentMes = 0;
                                                 Object.keys(datosRow9).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow9[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1268,7 +1313,8 @@
                                                 break;
                                             case 10:
                                                 Object.keys(datosRow10).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow10[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1308,7 +1354,8 @@
                                                 break;
                                             case 11:
                                                 Object.keys(datosRow11).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow11[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1348,7 +1395,8 @@
                                                 break;
                                             case 12:
                                                 Object.keys(datosRow12).forEach(mes => {
-                                                    ciasSelected.forEach(codcia => {
+                                                    let clavesOrdenadas = ordenarClaves(datosRow12[mes]);
+                                                    clavesOrdenadas.forEach(codcia => {
                                                         let bgColorC = "";
                                                         if (tiendasCerradas.includes(codcia.toString())) {
                                                             bgColorC = "bg-secondary bg-gradient text-white";
@@ -1485,6 +1533,18 @@
                                                 datosRow5[dato.MESPRO][dato.CODCIA] = (parseFloat(dato.TRANOR) / parseFloat(dato
                                                     .TOTTRA)) * 100;
                                             });
+                                            
+                                            // Función para ordenar las claves según el orden de tiendasArray
+                                            function ordenarClaves(datosRow) {
+                                                let clavesOrdenadas = [];
+                                                tiendasArray.forEach(tienda => {
+                                                    if (tienda.CODCIA != '0') {
+                                                        clavesOrdenadas.push(tienda.CODCIA);
+                                                    }
+                                                });
+                                                clavesOrdenadas.push('0'); // Siempre terminar con 0 (total)
+                                                return clavesOrdenadas;
+                                            }
 
                                             var rowIndex = 1;
                                             for (let k = 0; k < arrayPorTransacciones.length; k++) {
@@ -1498,7 +1558,8 @@
                                                     case 1:
                                                         var currentMes = 0;
                                                         Object.keys(datosRow1).forEach(mes => {
-                                                            ciasSelected.forEach(codcia => {
+                                                            let clavesOrdenadas = ordenarClaves(datosRow1[mes]);
+                                                            clavesOrdenadas.forEach(codcia => {
                                                                 let bgColorC = "";
                                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -1546,7 +1607,8 @@
                                                     case 2:
                                                         var currentMes = 0;
                                                         Object.keys(datosRow2).forEach(mes => {
-                                                            ciasSelected.forEach(codcia => {
+                                                            let clavesOrdenadas = ordenarClaves(datosRow2[mes]);
+                                                            clavesOrdenadas.forEach(codcia => {
                                                                 let bgColorC = "";
                                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -1593,7 +1655,8 @@
                                                     case 3:
                                                         var currentMes = 0;
                                                         Object.keys(datosRow3).forEach(mes => {
-                                                            ciasSelected.forEach(codcia => {
+                                                            let clavesOrdenadas = ordenarClaves(datosRow3[mes]);
+                                                            clavesOrdenadas.forEach(codcia => {
                                                                 let bgColorC = "";
                                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -1640,7 +1703,8 @@
                                                     case 4:
                                                         var currentMes = 0;
                                                         Object.keys(datosRow4).forEach(mes => {
-                                                            ciasSelected.forEach(codcia => {
+                                                            let clavesOrdenadas = ordenarClaves(datosRow4[mes]);
+                                                            clavesOrdenadas.forEach(codcia => {
                                                                 let bgColorC = "";
                                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                                     bgColorC = "bg-secondary bg-gradient text-white";
@@ -1690,7 +1754,8 @@
                                                     case 5:
                                                         var currentMes = 0;
                                                         Object.keys(datosRow5).forEach(mes => {
-                                                            ciasSelected.forEach(codcia => {
+                                                            let clavesOrdenadas = ordenarClaves(datosRow5[mes]);
+                                                            clavesOrdenadas.forEach(codcia => {
                                                                 let bgColorC = "";
                                                                 if (tiendasCerradas.includes(codcia.toString())) {
                                                                     bgColorC = "bg-secondary bg-gradient text-white";
