@@ -551,11 +551,25 @@
               responseData.forEach(element => {
                 let total = 0;
                 let promedio = 0;
-                total = parseFloat(element.ENE) + parseFloat(element.FEB) + parseFloat(element.MAR) + parseFloat(
-                  element.ABR) + parseFloat(element.MAY) + parseFloat(element.JUN) + parseFloat(element.JUL) +
-                  parseFloat(element.AGO) + parseFloat(element.SEP) + parseFloat(element.OCT) + parseFloat(element
-                    .NOV) + parseFloat(element.DIC);
-                promedio = total / mesprom;
+                let mesesConValor = 0;
+                
+                // Array de meses para iterar
+                const meses = [
+                  parseFloat(element.ENE), parseFloat(element.FEB), parseFloat(element.MAR), parseFloat(element.ABR),
+                  parseFloat(element.MAY), parseFloat(element.JUN), parseFloat(element.JUL), parseFloat(element.AGO),
+                  parseFloat(element.SEP), parseFloat(element.OCT), parseFloat(element.NOV), parseFloat(element.DIC)
+                ];
+                console.log(meses);
+                // Calcular total y contar meses con valores
+                meses.forEach(mes => {
+                  if (mes > 0) {
+                    total += mes;
+                    mesesConValor++;
+                  }
+                });
+                
+                // Calcular promedio solo con meses que tengan valores
+                promedio = mesesConValor > 0 ? total / mesesConValor : 0;
                 totales[0] += parseFloat(element.ENE);
                 totales[1] += parseFloat(element.FEB);
                 totales[2] += parseFloat(element.MAR);
@@ -587,7 +601,15 @@
                     <td class="border border-dark bgOrangeSoft text-darkblue fnumber">${(promedio == 0) ? "" : parseFloat(promedio).toLocaleString('es-419', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                   </tr>`);
               });
-              totales[13] = totales[12] / mesprom;
+              
+              // Calcular promedio de totales basado en meses con valores
+              let mesesConValorTotales = 0;
+              for (let i = 0; i < 12; i++) {
+                if (totales[i] > 0) {
+                  mesesConValorTotales++;
+                }
+              }
+              totales[13] = mesesConValorTotales > 0 ? totales[12] / mesesConValorTotales : 0;
               table1.append(`<tr>
                     <td class="sticky-col border border-dark bgGreen text-darkblue fw-bold">TOTALES</td>
                     <td class="border border-dark bgGreenSoft text-darkblue fnumber">${(totales[0] == 0) ? "" : parseFloat(totales[0]).toLocaleString('es-419', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
