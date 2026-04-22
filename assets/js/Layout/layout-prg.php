@@ -6,6 +6,51 @@
         var anoing = '<?php echo isset($_SESSION['ANOING']) ? $_SESSION['ANOING'] : ''; ?>';
         var numemp = '<?php echo isset($_SESSION['NUMEMP']) ? $_SESSION['NUMEMP'] : ''; ?>';
 
+        // ── Routing: /LovablePHP/ZLOxxxxP  →  /LovablePHP/PRG/xxx/ZLOxxxxP.php ──
+        (function handleShortRoute() {
+            const path = window.location.pathname;
+            const shortRoute = /^\/(?:dev\/)?LovablePHP\/(ZLO[\w-]+?)(?:\.php)?$/i.exec(path);
+            if (!shortRoute) return;
+
+            const progName = shortRoute[1].toUpperCase();
+
+
+            // Páginas derivadas (ej. ZLO0013P-DETALLE)
+            const derivedRoute = /^(ZLO[\w]+?)-([\w]+)$/i.exec(progName);
+            if (derivedRoute) {
+                const parentProg = derivedRoute[1].toUpperCase();
+                fetch(`/API.LovablePHP/Opc/LayoutP/?code=${usuario}`)
+                    .then((r) => r.json())
+                    .then((data) => {
+                        if (data.code === 200) {
+                            const parent = data.data.find((p) => p.CATNOM.toUpperCase() === parentProg);
+                            const modulo = parent ? parent.DETC91 : "ZAI";
+                            window.location.replace(`/${isDev}LovablePHP/PRG/${modulo}/${progName}.php`);
+                        }
+                    })
+                    .catch(() => {
+                        window.location.replace(`/${isDev}LovablePHP/PRG/ZAI/${progName}.php`);
+                    });
+                return;
+            }
+
+            // Ruta normal: busca módulo en API y redirige
+            fetch(`/API.LovablePHP/Opc/LayoutP/?code=${usuario}`)
+                .then((r) => r.json())
+                .then((data) => {
+                    if (data.code === 200) {
+                        const prog = data.data.find((p) => p.CATNOM.toUpperCase() === progName);
+                        if (prog) {
+                            window.location.replace(`/${isDev}LovablePHP/PRG/${prog.DETC91}/${prog.CATNOM}.php`);
+                        } else {
+                            console.warn(`[Router] Programa "${progName}" no encontrado en el menú del usuario.`);
+                        }
+                    }
+                })
+                .catch((err) => console.error("[Router] Error al resolver ruta corta:", err));
+        })();
+        // ──────────────────────────────────────────────────────────────────────
+
         // Ocultar spinner tras 1 s
         const spinner = document.querySelector(".spinner-wrapper");
         setTimeout(() => (spinner.style.display = "none"), 1000);
@@ -82,8 +127,18 @@
 
         const currentUrl = window.location.href;
         const urlParts = currentUrl.split("/");
-        const module = urlParts[5];
-        const program = urlParts[6].substring(0, 8);
+
+        // ── Parsing robusto de URL ──────────────────────────────────────────
+        // Funciona con o sin prefijo de dev y con cualquier hostname/puerto.
+        // Busca el segmento "PRG" en la ruta y toma los dos siguientes.
+        const pathname = window.location.pathname;
+        const pathSegments = pathname.split("/").filter(Boolean);
+        const prgIdx = pathSegments.findIndex(s => s.toUpperCase() === "PRG");
+        const module  = prgIdx >= 0 ? pathSegments[prgIdx + 1] ?? "" : "";
+        const program = prgIdx >= 0
+            ? (pathSegments[prgIdx + 2] ?? "").replace(/\.php$/i, "").substring(0, 8).toUpperCase()
+            : "";
+        // ────────────────────────────────────────────────────────────────────
 
         // Módulos
         fetch(`/API.LovablePHP/Opc/LayoutM/?code=${usuario}`)
@@ -91,13 +146,13 @@
             .then((data) => {
                 if (data.code === 200) {
                     const menu = document.getElementById("menu-display");
+
                     data.data.forEach(({ APLDES, DETC91 }) => {
                         //aria-expanded="true"
                         menu.insertAdjacentHTML(
                             "beforeend",
                             `
-            <li class="nav-group me-2 ms-2 mt-1 ${module === DETC91 ? "show" : ""
-                            }" >
+            <li class="nav-group me-2 ms-2 mt-1 ${module.toUpperCase() === DETC91.toUpperCase() ? "show" : ""}" >
               <a class="nav-link nav-group-toggle"
                  style="font-size:13px; white-space:normal;" href="#">
                 <i class="fa-solid fa-folder me-2 ms-2"></i>${APLDES}
@@ -126,7 +181,8 @@
                                     countData.data.forEach((sm) => {
                                         let isActive = false;
                                         sm.PROGRAMAS.forEach((p) => {
-                                            if (program === p) {
+                                            // Comparación case-insensitive
+                                            if (program === p.toUpperCase()) {
                                                 isActive = true;
                                             }
                                         });
@@ -135,8 +191,7 @@
                                                 document.getElementById(sm.DETC91).insertAdjacentHTML(
                                                     "beforeend",
                                                     `
-                          <li class="nav-group ${isActive ? "show" : ""
-                                                    }" aria-expanded="false">
+                          <li class="nav-group ${isActive ? "show" : ""}" aria-expanded="false">
                             <a class="nav-link nav-group-toggle"
                                style="font-size:13px; white-space:normal;" href="#">
                               <i class="fa-solid fa-folder me-2 ms-2"></i>
@@ -177,26 +232,29 @@
                                                 .split(" ")
                                                 .map((w, i) => ((i + 1) % 3 === 0 ? w + "<br>" : w + " "))
                                                 .join("");
+
                                         programas.forEach((p) => {
                                             const container = document.getElementById(
                                                 `${p.DETC91}-${p.CATSEC}`
                                             );
                                             try {
+                                                // Comparación case-insensitive
+                                                const isCurrentProg = program !== "" &&
+                                                    program === p.CATNOM.toUpperCase().substring(0, 8);
+
                                                 container.insertAdjacentHTML(
                                                     "beforeend",
                                                     `
-                    <li class="nav-item">
-                      <a class="nav-link ${program === p.CATNOM ? "active" : ""
-                                                    } " style="font-size:13px; white-space:normal;"
-                         href="/${isDev}LovablePHP/PRG/${p.DETC91}/${p.CATNOM
-                                                    }.php">
-                        <span class="nav-icon"></span>
-                        <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
-                        ${descProg(p.CATDE1).toUpperCase()}
-                      </a>
-                    </li>
-                  `
+                                                    <li class="nav-item">
+                                                    <a class="nav-link ${isCurrentProg ? "active" : ""} " style="font-size:13px; white-space:normal;"
+                                                        href="/${isDev}LovablePHP/PRG/${p.DETC91}/${p.CATNOM}.php">
+                                                        <span class="nav-icon"></span>
+                                                        <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
+                                                        ${descProg(p.CATDE1).toUpperCase()}
+                                                    </a>
+                                                    </li>`
                                                 );
+
                                                 const hidden = container.querySelector("#hiddenli");
                                                 if (hidden) hidden.remove();
                                             } catch (error) {
@@ -214,9 +272,9 @@
                                                 const ico = nav.querySelector(
                                                     ".fa-folder, .fa-folder-open"
                                                 );
-                                                ico.classList.replace("fa-folder", "fa-folder-open");
+                                                if (ico) ico.classList.replace("fa-folder", "fa-folder-open");
                                             }
-                                        }, 2000);
+                                        }, 200);
                                         nav.addEventListener("click", function () {
                                             setTimeout(() => {
                                                 document.querySelectorAll(".nav-group").forEach((n) => {
@@ -230,11 +288,24 @@
                                                     const i = this.querySelector(
                                                         ".fa-folder, .fa-folder-open"
                                                     );
-                                                    i.classList.replace("fa-folder", "fa-folder-open");
+                                                    if (i) i.classList.replace("fa-folder", "fa-folder-open");
                                                 }
                                             }, 300);
                                         });
                                     });
+
+                                    // ── Scroll automático al item activo ──
+                                    setTimeout(() => {
+                                        const activeLink = document.querySelector(
+                                            ".sidebar-nav .nav-link.active"
+                                        );
+                                        if (activeLink) {
+                                            activeLink.scrollIntoView({
+                                                block: "center",
+                                                behavior: "smooth"
+                                            });
+                                        }
+                                    }, 400);
                                 });
                         }, 1000);
                     });
