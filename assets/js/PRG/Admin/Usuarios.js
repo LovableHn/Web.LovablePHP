@@ -12,6 +12,7 @@ var agrupacionesAsignadasEdit = [];
 
 var departamentosUsuario = [0];
 var departamentosUsuarioEdit = [0];
+var todosDepartamentos = []; // Variable global para almacenar todos los departamentos
 var tiposDocs = [];
 var tiposDocsEdit = [];
 
@@ -24,26 +25,26 @@ var tableEmpleadoEdit = null;
 var tableProveedorEdit = null;
 
 $(document).ready(function () {
-  
+
   const inputCreate = document.getElementById("txtPass");
   const errorCreate = document.getElementById("errorPassword");
   inputCreate.addEventListener("input", () => {
     if (inputCreate.value.length > 10) {
       console.log(inputCreate.value)
-      inputCreate.value = inputCreate.value.slice(0, 10) + " "; 
+      inputCreate.value = inputCreate.value.slice(0, 10) + " ";
       errorCreate.style.display = "block";
     } else {
-      errorCreate.style.display = "none"; 
+      errorCreate.style.display = "none";
     }
   });
   const inputEdit = document.getElementById("txtPassEdit");
   const errorEdit = document.getElementById("errorPasswordEdit");
   inputEdit.addEventListener("input", () => {
     if (inputEdit.value.length > 10) {
-      inputEdit.value = inputEdit.value.slice(0, 10) + " "; 
+      inputEdit.value = inputEdit.value.slice(0, 10) + " ";
       errorEdit.style.display = "block";
     } else {
-      errorEdit.style.display = "none"; 
+      errorEdit.style.display = "none";
     }
   });
 
@@ -282,7 +283,7 @@ $(document).ready(function () {
     var title = $(this).text();
     $(this).html(
       title +
-        '<br /><input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
+      '<br /><input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
     );
   });
   tableProveedor = $("#tbProveedores").DataTable({
@@ -340,7 +341,7 @@ $(document).ready(function () {
     var title = $(this).text();
     $(this).html(
       title +
-        '<br /><input type="text"  oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
+      '<br /><input type="text"  oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
     );
   });
   tableEmpleado = $("#tbEmpleados").DataTable({
@@ -418,7 +419,7 @@ $(document).ready(function () {
     var title = $(this).text();
     $(this).html(
       title +
-        '<br /><input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
+      '<br /><input type="text" oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
     );
   });
   tableProveedorEdit = $("#tbProveedoresEdit").DataTable({
@@ -476,7 +477,7 @@ $(document).ready(function () {
     var title = $(this).text();
     $(this).html(
       title +
-        '<br /><input type="text"  oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
+      '<br /><input type="text"  oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
     );
   });
   tableEmpleadoEdit = $("#tbEmpleadosEdit").DataTable({
@@ -586,40 +587,10 @@ $(document).ready(function () {
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
     .then((data) => {
       if (data.code == 200) {
-        const departamentos = $("#cbbDepartamentos");
-        const departamentosEdit = $("#cbbDepartamentosEdit");
-        departamentos.empty();
-        departamentos.append(
-          `<option value="0-0" class="text-muted" selected></option>`
-        );
-        for (let i = 0; i < data.data.length; i++) {
-          departamentos.append(
-            `<option value="` +
-              data.data[i].SECDEP +
-              `-` +
-              data.data[i].SECCOD +
-              `">` +
-              data.data[i].SECDES +
-              `</option>`
-          );
-        }
-        departamentosEdit.empty();
-        departamentosEdit.append(
-          `<option value="0-0" class="text-muted" selected></option>`
-        );
-        for (let i = 0; i < data.data.length; i++) {
-          departamentosEdit.append(
-            `<option value="` +
-              data.data[i].SECDEP +
-              `-` +
-              data.data[i].SECCOD +
-              `">` +
-              data.data[i].SECDES +
-              `</option>`
-          );
-        }
-        $("#cbbDepartamentos").flexselect();
-        $("#cbbDepartamentosEdit").flexselect();
+        // Guardar todos los departamentos en variable global
+        todosDepartamentos = data.data;
+        // Llamar a la función para cargar los departamentos filtrados
+        filtrarDepartamentos();
       }
     });
 
@@ -640,17 +611,17 @@ $(document).ready(function () {
         for (let i = 0; i < data.data.length; i++) {
           tipos.append(
             `<option value="` +
-              data.data[i].TIPDOC +
-              `">` +
-              data.data[i].DESCRP +
-              `</option>`
+            data.data[i].TIPDOC +
+            `">` +
+            data.data[i].DESCRP +
+            `</option>`
           );
           tiposEdit.append(
             `<option value="` +
-              data.data[i].TIPDOC +
-              `">` +
-              data.data[i].DESCRP +
-              `</option>`
+            data.data[i].TIPDOC +
+            `">` +
+            data.data[i].DESCRP +
+            `</option>`
           );
         }
       }
@@ -659,6 +630,7 @@ $(document).ready(function () {
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
     .then((data) => {
       if (data.code == 200) {
+        console.log("[AGRUPACIONES] Fetch ListAgrup exitoso. Total agrupaciones:", data.data.length, "| Datos:", data.data);
         const agrupacion = $("#tbAgrupacion");
         const agrupacionesEdit = $("#tbAgrupacionEdit");
         agrupacion.empty();
@@ -691,28 +663,33 @@ $(document).ready(function () {
         }
         agrupacion.append(rowTr);
         agrupacionesEdit.append(rowTrEdit);
+        console.log("[AGRUPACIONES] todasAgrupaciones cargadas:", todasAgrupaciones);
       }
     });
 
-  $(".checkAgrup").on("click", function () {
+  // NOTA: Los checkboxes .checkAgrup se generan dinámicamente por el fetch de arriba.
+  // Usamos event delegation en el tbody para que el evento funcione en elementos dinámicos.
+  $("#tbAgrupacion").on("click", ".checkAgrup", function () {
     var codigo = $(this).val();
     if ($(this).is(":checked")) {
       agrupacionesAsignadas.push(codigo);
     } else {
       agrupacionesAsignadas.splice(agrupacionesAsignadas.indexOf(codigo), 1);
     }
+    console.log("[AGRUPACIONES - CREAR] Click en checkbox. Código:", codigo, "| Checked:", $(this).is(":checked"), "| agrupacionesAsignadas actual:", [...agrupacionesAsignadas]);
   });
   $("#Allck").on("click", function () {
     if ($(this).is(":checked")) {
       $(".checkAgrup").prop("checked", true);
-      agrupacionesAsignadas = todasAgrupaciones;
+      agrupacionesAsignadas = [...todasAgrupaciones];
     } else {
       $(".checkAgrup").prop("checked", false);
       agrupacionesAsignadas = [];
     }
+    console.log("[AGRUPACIONES - CREAR] Seleccionar todos. Checked:", $(this).is(":checked"), "| agrupacionesAsignadas:", [...agrupacionesAsignadas]);
   });
 
-  $(".checkAgrupEdit").on("click", function () {
+  $("#tbAgrupacionEdit").on("click", ".checkAgrupEdit", function () {
     var codigo = $(this).val();
     if ($(this).is(":checked")) {
       agrupacionesAsignadasEdit.push(codigo);
@@ -722,17 +699,87 @@ $(document).ready(function () {
         1
       );
     }
+    console.log("[AGRUPACIONES - EDITAR] Click en checkbox. Código:", codigo, "| Checked:", $(this).is(":checked"), "| agrupacionesAsignadasEdit actual:", [...agrupacionesAsignadasEdit]);
   });
   $("#AllckEdit").on("click", function () {
     if ($(this).is(":checked")) {
       $(".checkAgrupEdit").prop("checked", true);
-      agrupacionesAsignadasEdit = todasAgrupaciones;
+      agrupacionesAsignadasEdit = [...todasAgrupaciones];
     } else {
       $(".checkAgrupEdit").prop("checked", false);
       agrupacionesAsignadasEdit = [];
     }
+    console.log("[AGRUPACIONES - EDITAR] Seleccionar todos. Checked:", $(this).is(":checked"), "| agrupacionesAsignadasEdit:", [...agrupacionesAsignadasEdit]);
   });
 });
+
+// Función auxiliar para obtener la descripción de un departamento desde todosDepartamentos
+function obtenerDescripcionDepartamento(depa, cod) {
+  const departamento = todosDepartamentos.find(
+    (dep) => dep.SECDEP == depa && dep.SECCOD == cod
+  );
+  return departamento ? departamento.SECDES : "";
+}
+
+// Función para filtrar y cargar departamentos según el estado del checkbox
+function filtrarDepartamentos() {
+  if (todosDepartamentos.length === 0) {
+    return; // Si aún no se han cargado los departamentos, no hacer nada
+  }
+
+  // Verificar estado de los checkboxes
+  const mostrarTodos = $("#chkMostrarTodosDepas").is(":checked");
+  const mostrarTodosEdit = $("#chkMostrarTodosDepasEdit").is(":checked");
+
+  // Filtrar departamentos según el checkbox
+  const departamentosFiltrados = mostrarTodos
+    ? todosDepartamentos
+    : todosDepartamentos.filter((dep) => dep.ESTADO === "A");
+
+  const departamentosFiltradosEdit = mostrarTodosEdit
+    ? todosDepartamentos
+    : todosDepartamentos.filter((dep) => dep.ESTADO === "A");
+
+  // Actualizar select de creación
+  const departamentos = $("#cbbDepartamentos");
+  departamentos.empty();
+  departamentos.append(
+    `<option value="0-0" class="text-muted" selected></option>`
+  );
+  for (let i = 0; i < departamentosFiltrados.length; i++) {
+    departamentos.append(
+      `<option value="` +
+      departamentosFiltrados[i].SECDEP +
+      `-` +
+      departamentosFiltrados[i].SECCOD +
+      `">` +
+      departamentosFiltrados[i].SECDES +
+      `</option>`
+    );
+  }
+
+  // Actualizar select de edición
+  const departamentosEdit = $("#cbbDepartamentosEdit");
+  departamentosEdit.empty();
+  departamentosEdit.append(
+    `<option value="0-0" class="text-muted" selected></option>`
+  );
+  for (let i = 0; i < departamentosFiltradosEdit.length; i++) {
+    departamentosEdit.append(
+      `<option value="` +
+      departamentosFiltradosEdit[i].SECDEP +
+      `-` +
+      departamentosFiltradosEdit[i].SECCOD +
+      `">` +
+      departamentosFiltradosEdit[i].SECDES +
+      `</option>`
+    );
+  }
+
+  // Reinicializar flexselect
+  $("#cbbDepartamentos").flexselect();
+  $("#cbbDepartamentosEdit").flexselect();
+}
 
 function addRow() {
   const departamentos = $("#cbbDepartamentos");
@@ -745,10 +792,11 @@ function addRow() {
     var cod = splitDepa[1];
     if (!departamentosUsuario.includes(depa + "-" + cod)) {
       departamentosUsuario.push(depa + "-" + cod);
+      var desc = obtenerDescripcionDepartamento(depa, cod);
       var row =
         `<tr>
                             <td class="p-0 p-1 m-0">` +
-        $("#cbbDepartamentos option:selected").text() +
+        desc +
         `</td>
                             <td class="text-center p-0 p-1 m-0">
                                 <input type="text" class="d-none" value="` +
@@ -795,10 +843,11 @@ function addRowEdit() {
     var cod = splitDepa[1];
     if (!departamentosUsuarioEdit.includes(depa + "-" + cod)) {
       departamentosUsuarioEdit.push(depa + "-" + cod);
+      var desc = obtenerDescripcionDepartamento(depa, cod);
       var row =
         `<tr>
                                 <td class="p-0 p-1 m-0">` +
-        $("#cbbDepartamentosEdit option:selected").text() +
+        desc +
         `</td>
                                 <td class="text-center p-0 p-1 m-0">
                                     <input type="text" class="d-none" value="` +
@@ -1040,6 +1089,8 @@ function create() {
   $("#permisosTBL").prop("checked", false);
   $("#permisosTBLIN").prop("checked", false);
   $("#permisosCXP").prop("checked", false);
+  $("#permisosFAC").prop("checked", false);
+  $("#permisosREQ").prop("checked", false);
   $("#txtModulo").val("0");
   $("#txtOpcion").val("0");
   $("#divProgramas").empty();
@@ -1198,9 +1249,7 @@ function sendEmpleados(row) {
   var splitDepa = dep.split("-");
   var depa = splitDepa[0];
   var cod = splitDepa[1];
-  var desc = $(
-    "#cbbDepartamentos option[value='" + depa + "-" + cod + "']"
-  ).text();
+  var desc = obtenerDescripcionDepartamento(depa, cod);
   departamentosUsuario[0] = depa + "-" + cod;
   $("#depaFixed").text(desc);
   $("#divDepartamentos").removeClass("d-none");
@@ -1282,6 +1331,12 @@ function saveUser() {
     } else {
       perfac = "N";
     }
+    let perreq = "";
+    if ($("#permisosREQ").is(":checked")) {
+      perreq = "S";
+    } else {
+      perreq = "N";
+    }
     var usugra = '<?php echo $_SESSION["CODUSU"];?>';
     var fecgra = '<?php echo date("Y-m-d");?>'.replace(/-/g, "");
     var data = {
@@ -1297,6 +1352,7 @@ function saveUser() {
       PERESP: peresp,
       PERCXP: percxp,
       PERFAC: perfac,
+      PERREQ: perreq,
       PERCAS: percas,
       PCREDITO: pcredito,
       PERCIN: percasin,
@@ -1308,6 +1364,8 @@ function saveUser() {
       AGRUPA: agrupacionesAsignadas,
       CIAS: ciasAsignados,
     };
+    console.log("[SAVE USER - CREAR] Datos a enviar al backend:", JSON.stringify(data, null, 2));
+    console.log("[SAVE USER - CREAR] AGRUPA (agrupaciones seleccionadas):", agrupacionesAsignadas, "| Total:", agrupacionesAsignadas.length);
     fetch(`/API.LovablePHP/Users/CREATE/`, {
       method: "POST",
       headers: {
@@ -1478,6 +1536,18 @@ function edit(codusu) {
         } else {
           $("#permisosFACEdit").prop("checked", false);
         }
+        var permisosREQ = data.data[0]["PERREQ"];
+        function numberToBools(num) {
+          return {
+            a: Boolean(num & 4),
+            b: Boolean(num & 2),
+            c: Boolean(num & 1)
+          };
+        }
+        const { a, b, c } = numberToBools(permisosREQ);
+        $("#permisosREQdigEdit").prop("checked", a);
+        $("#permisosREQediEdit").prop("checked", b);
+        $("#permisosREQeliEdit").prop("checked", c);
         programasAsignadosEdit = data.data[0]["PROGRAMAS"];
         departamentosUsuarioEdit = data.data[0]["AREAS"];
         agrupacionesAsignadasEdit = data.data[0]["AGRUPA"];
@@ -1496,12 +1566,11 @@ function edit(codusu) {
         if (departamentosUsuarioEdit.length > 0) {
           $("#divDepartamentosEdit").removeClass("d-none");
           for (let i = 0; i < departamentosUsuarioEdit.length; i++) {
+
             var splitDepa = departamentosUsuarioEdit[i].split("-");
             var depa = splitDepa[0];
             var cod = splitDepa[1];
-            var desc = $(
-              "#cbbDepartamentosEdit option[value='" + depa + "-" + cod + "']"
-            ).text();
+            var desc = obtenerDescripcionDepartamento(depa, cod);
             var row =
               `<tr>
                             <td class="p-0 p-2 m-0">` +
@@ -1808,6 +1877,16 @@ function saveUserEdit() {
     } else {
       perfac = "N";
     }
+
+    let permisosREQdigEdit = $("#permisosREQdigEdit").is(":checked");
+    let permisosREQediEdit = $("#permisosREQediEdit").is(":checked");
+    let permisosREQeliEdit = $("#permisosREQeliEdit").is(":checked");
+
+    function getCombinacion(a, b, c) {
+      return (a << 2) | (b << 1) | c;
+    }
+    let perreq = getCombinacion(permisosREQdigEdit, permisosREQediEdit, permisosREQeliEdit).toString();
+    console.log(perreq);
     var usugra = '<?php echo $_SESSION["CODUSU"];?>';
     var fecgra = '<?php echo date("Y-m-d");?>'.replace(/-/g, "");
     var data = {
@@ -1823,6 +1902,7 @@ function saveUserEdit() {
       PERESP: peresp,
       PERCXP: percxp,
       PERFAC: perfac,
+      PERREQ: perreq,
       PERCAS: percas,
       PCREDITO: pcredito,
       PERCIN: percasin,
@@ -1834,6 +1914,8 @@ function saveUserEdit() {
       AGRUPA: agrupacionesAsignadasEdit,
       CIAS: ciasAsignadosEdit,
     };
+    console.log("[SAVE USER - EDITAR] Datos a enviar al backend:", JSON.stringify(data, null, 2));
+    console.log("[SAVE USER - EDITAR] AGRUPA (agrupaciones seleccionadas):", agrupacionesAsignadasEdit, "| Total:", agrupacionesAsignadasEdit.length);
     fetch(`/API.LovablePHP/Users/EDIT/`, {
       method: "POST",
       headers: {
@@ -1920,9 +2002,7 @@ function sendEmpleadosEdit(row) {
   var splitDepa = dep.split("-");
   var depa = splitDepa[0];
   var cod = splitDepa[1];
-  var descDepa = $(
-    "#cbbDepartamentosEdit option[value='" + depa + "-" + cod + "']"
-  ).text();
+  var descDepa = obtenerDescripcionDepartamento(depa, cod);
   departamentosUsuarioEdit[0] = depa + "-" + cod;
   $("#depaFixedEdit").text(descDepa);
   $("#divDepartamentosEdit").removeClass("d-none");

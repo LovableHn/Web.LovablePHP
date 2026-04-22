@@ -11,7 +11,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     ?>
     <div class="container-fluid">
         <nav aria-label="breadcrumb">
@@ -145,6 +145,14 @@
                                                     <button type="button" class="btn btn-success" style="width:100%"
                                                         onclick="addRow()">
                                                         <i class="fa-solid fa-square-plus text-white"></i> </button>
+                                                </div>
+                                                <div class="col-12 mt-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="chkMostrarTodosDepas" onchange="filtrarDepartamentos()">
+                                                        <label class="form-check-label" for="chkMostrarTodosDepas">
+                                                            Mostrar todos los departamentos
+                                                        </label>
+                                                    </div>
                                                 </div>
                                                 <div class="col-12 d-none" id="divDepartamentos">
                                                     <div class="table-responsive mt-3">
@@ -427,11 +435,40 @@
                                         <div class="col-12">
                                             <div class="form-control border border-success d-flex mt-4">
                                                 <label class="form-check-label mt-2 me-3">Permiso para <span
-                                                        class="text-success fw-bold">digitalizar</span> facturas o
-                                                    requisiciones</label>
+                                                        class="text-success fw-bold">digitalizar</span> facturas</label>
                                                 <div class="form-check form-switch fs-5 mt-1">
                                                     <input class="form-check-input mt-2 text-success" id="permisosFAC"
                                                         type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-success fw-bold">digitalizar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success" id="permisosREQdig" 
+                                                    type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-success fw-bold">editar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success"
+                                                        id="permisosREQedi" type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-danger fw-bold">eliminar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success"
+                                                        id="permisosREQeli" type="checkbox" role="switch">
                                                 </div>
                                             </div>
                                         </div>
@@ -567,7 +604,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="modalEdit" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    <div class="modal fade" id="modalEdit" data-bs-backdrop="static"tabindex="-1"
         aria-labelledby="staticBackdropLabel">
         <div class="modal-dialog modal-dialog-scrollable modal-lg ">
             <div class="modal-content">
@@ -653,6 +690,14 @@
                                                     <button type="button" class="btn btn-success" style="width:100%"
                                                         onclick="addRowEdit()">
                                                         <i class="fa-solid fa-square-plus text-white"></i> </button>
+                                                </div>
+                                                <div class="col-12 mt-2">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox" id="chkMostrarTodosDepasEdit" onchange="filtrarDepartamentos()">
+                                                        <label class="form-check-label" for="chkMostrarTodosDepasEdit">
+                                                            Mostrar todos los departamentos
+                                                        </label>
+                                                    </div>
                                                 </div>
                                                 <div class="col-12 d-none" id="divDepartamentosEdit">
                                                     <div class="table-responsive mt-3">
@@ -930,11 +975,40 @@
                                         <div class="col-12">
                                             <div class="form-control border border-success d-flex mt-4">
                                                 <label class="form-check-label mt-2 me-3">Permiso para <span
-                                                        class="text-success fw-bold">digitalizar</span> facturas o
-                                                    requisiciones</label>
+                                                        class="text-success fw-bold">digitalizar</span> facturas</label>
                                                 <div class="form-check form-switch fs-5 mt-1">
                                                     <input class="form-check-input mt-2 text-success"
                                                         id="permisosFACEdit" type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-success fw-bold">digitalizar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success"
+                                                        id="permisosREQdigEdit" type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-success fw-bold">editar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success"
+                                                        id="permisosREQediEdit" type="checkbox" role="switch">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="form-control border border-success d-flex mt-4">
+                                                <label class="form-check-label mt-2 me-3">Permiso para <span
+                                                        class="text-danger fw-bold">eliminar</span> requisiciones</label>
+                                                <div class="form-check form-switch fs-5 mt-1">
+                                                    <input class="form-check-input mt-2 text-success"
+                                                        id="permisosREQeliEdit" type="checkbox" role="switch">
                                                 </div>
                                             </div>
                                         </div>
