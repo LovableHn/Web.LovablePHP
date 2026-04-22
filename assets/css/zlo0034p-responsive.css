@@ -1,5 +1,9 @@
 :root { --kanban-col-min: 280px; }
-
+.col-5th {
+  width: 20%;
+  flex: 0 0 20%;
+  max-width: 20%;
+}
 /* Scroll horizontal para las columnas del tablero */
 #tableHeader,
 #bodyHeader {
@@ -36,5 +40,7 @@
   #body-div .bg-white { height: auto !important; }
   #bodyHeader { height: auto !important; }
 }
+
+
 
 
