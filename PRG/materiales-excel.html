@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargando Archivo Excel</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, rgba(2, 2, 2, 1) 0%, rgba(175, 85, 85, 1) 100%);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        .spinner.hidden {
+            display: none;
+        }
+
+        .download-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: #45a049;
+        }
+
+        .download-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 id="title">Preparando el archivo...</h1>
+        <div class="spinner" id="spinner"></div>
+        <p id="message">Por favor espere mientras se genera el archivo Excel.</p>
+    </div>
+    <script>
+        // Obtener parámetros de la URL actual
+        const urlParams = new URLSearchParams(window.location.search);
+        const usuario = urlParams.get('usuario');
+        const programa = urlParams.get('programa');
+
+        if (!usuario || !programa) {
+            document.getElementById('title').textContent = 'Error';
+            document.getElementById('spinner').classList.add('hidden');
+            document.getElementById('message').textContent = 'Faltan parámetros usuario o programa en la URL';
+            throw new Error('Faltan parámetros usuario o programa');
+        }
+
+        // Construir URL para iniciar la generación del archivo
+        const generateUrl = `https://portal.lovable.com.hn/lovableAdmin/api/materiales/excel-ubicacion/${usuario}/${programa}?download=true`;
+
+        let fileName = null;
+        let checkInterval = null;
+
+        // Función para verificar si el archivo está disponible
+        function verificarArchivo(fileName) {
+            const verifyUrl = `http://172.16.15.20:3000/api/excel/verificar-archivo/${fileName}`;
+
+            return fetch(verifyUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data && data.data.available) {
+                        // El archivo está disponible, obtener la ubicación
+                        const location = "https://portal.lovable.com.hn/Api-LovableAdmin/public/excel/" + fileName;
+                        if (location) {
+                            return location;
+                        }
+                    }
+                    return null;
+                })
+                .catch(error => {
+                    console.error('Error al verificar archivo:', error);
+                    return null;
+                });
+        }
+
+        // Función para crear el botón de descarga
+        function crearBotonDescarga(fileLocation) {
+            const spinner = document.getElementById('spinner');
+            const message = document.getElementById('message');
+            const title = document.getElementById('title');
+
+            spinner.classList.add('hidden');
+            title.textContent = 'Archivo listo para descargar';
+            message.textContent = 'El archivo Excel ha sido generado exitosamente.';
+
+            // Crear botón de descarga
+            const downloadBtnOld = document.querySelector('.download-btn');
+            if (downloadBtnOld) {
+                downloadBtnOld.remove();
+            }
+
+            const downloadBtn = document.createElement('button');
+            downloadBtn.className = 'download-btn';
+            downloadBtn.textContent = 'Descargar Excel';
+            downloadBtn.onclick = function () {
+                // Descargar el archivo desde la ubicación proporcionada
+                const link = document.createElement('a');
+                console.log(fileLocation);
+                link.href = fileLocation;
+                link.download = fileName || 'ubicacion-materiales.xlsx';
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Actualizar mensaje después de la descarga    
+                title.textContent = 'Archivo descargado';
+                message.textContent = 'Puede cerrar la pantalla';
+                downloadBtn.disabled = true;
+                downloadBtn.textContent = 'Descargado';
+                setTimeout(() => {
+                    crearBotonDescarga(fileLocation);
+                }, 5000);
+            };
+
+            document.querySelector('.container').appendChild(downloadBtn);
+        }
+
+        // Iniciar la generación del archivo
+        fetch(generateUrl)
+            .then(response => response.json())
+            .then(data => {
+                // Verificar que la respuesta indique que el archivo se está generando
+                if (data.success) {
+                    // Obtener el fileName de la respuesta
+                    fileName = data.data.fileName
+
+                    if (!fileName) {
+                        throw new Error('No se recibió el nombre del archivo');
+                    }
+
+                    document.getElementById('title').textContent = 'Generando archivo...';
+                    document.getElementById('message').textContent = 'El archivo se está generando.';
+
+                    // Esperar 1 minuto antes de empezar a verificar
+                    setTimeout(() => {
+                        document.getElementById('message').textContent = 'Verificando disponibilidad del archivo...';
+
+                        // Función para intentar verificar
+                        function intentarVerificar() {
+                            verificarArchivo(fileName).then(fileLocation => {
+                                if (fileLocation) {
+                                    if (checkInterval) {
+                                        clearInterval(checkInterval);
+                                    }
+                                    crearBotonDescarga(fileLocation);
+                                } else {
+                                    // Actualizar mensaje mientras sigue verificando
+                                    setTimeout(() => {
+                                        document.getElementById('message').textContent = 'El archivo aún se está generando';
+                                    }, 5000);
+                                }
+                            });
+                        }
+
+                        // Verificar inmediatamente
+                        intentarVerificar();
+
+                        // Si no está disponible, hacer polling cada 5 segundos
+                        checkInterval = setInterval(intentarVerificar, 5000); // Verificar cada 5 segundos
+                    }, 30000); // Esperar 30 segundos (30000ms)
+                } else {
+                    throw new Error('No se pudo iniciar la generación del archivo');
+                }
+            })
+            .catch(error => {
+                document.getElementById('title').textContent = 'Error';
+                document.getElementById('spinner').classList.add('hidden');
+                document.getElementById('message').textContent = 'Error al generar el archivo: ' + error.message;
+                console.error('Error:', error);
+            });
+    </script>
+</body>
+
+</html>
