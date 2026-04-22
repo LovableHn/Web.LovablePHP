@@ -1,4 +1,66 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ── Routing: /LovablePHP/ZLOxxxxP  →  /LovablePHP/PRG/xxx/ZLOxxxxP.php ──
+  (function handleShortRoute() {
+    const path = window.location.pathname; // e.g. "/LovablePHP/ZLO0013P"
+    const shortRoute = /^\/(?:dev\/)?LovablePHP\/(ZLO\w+?)(?:\.php)?$/i.exec(path);
+    if (!shortRoute) return; // no es ruta corta, nada que hacer
+
+    const progName = shortRoute[1].toUpperCase();
+
+
+    // Caso especial: páginas derivadas (ej. ZLO0013P-Detalle)
+    const derivedRoute = /^(ZLO\w+?)-(\w+)$/i.exec(progName);
+    if (derivedRoute) {
+      // Intentamos resolver el módulo padre usando la API
+      const parentProg = derivedRoute[1].toUpperCase();
+      fetch(`/API.LovablePHP/Opc/LayoutP/?code=${usuario}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.code === 200) {
+            const parent = data.data.find(
+              (p) => p.CATNOM.toUpperCase() === parentProg
+            );
+            const modulo = parent ? parent.DETC91 : "ZAI"; // fallback
+            const devPrefix = isDev ? "dev/" : "";
+            window.location.replace(
+              `/${devPrefix}LovablePHP/PRG/${modulo}/${progName}.php`
+            );
+          }
+        })
+        .catch(() => {
+          // fallback sin módulo conocido
+          const devPrefix = isDev ? "dev/" : "";
+          window.location.replace(
+            `/${devPrefix}LovablePHP/PRG/ZAI/${progName}.php`
+          );
+        });
+      return;
+    }
+
+    // Ruta normal: busca el módulo en la API y redirige
+    fetch(`/API.LovablePHP/Opc/LayoutP/?code=${usuario}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.code === 200) {
+          const prog = data.data.find(
+            (p) => p.CATNOM.toUpperCase() === progName
+          );
+          if (prog) {
+            const devPrefix = isDev ? "dev/" : "";
+            window.location.replace(
+              `/${devPrefix}LovablePHP/PRG/${prog.DETC91}/${prog.CATNOM}.php`
+            );
+          } else {
+            console.warn(`[Router] Programa "${progName}" no encontrado en el menú del usuario.`);
+          }
+        }
+      })
+      .catch((err) =>
+        console.error("[Router] Error al resolver ruta corta:", err)
+      );
+  })();
+  // ─────────────────────────────────────────────────────────────────────────
+
   // Ocultar spinner tras 1 s
   const spinner = document.querySelector(".spinner-wrapper");
   setTimeout(() => (spinner.style.display = "none"), 1000);
@@ -73,6 +135,17 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .catch(console.error);
 
+  // ── Parsing robusto de URL ──────────────────────────────────────────
+  // Busca el segmento "PRG" en la ruta y toma los dos siguientes.
+  const pathname = window.location.pathname;
+  const pathSegments = pathname.split("/").filter(Boolean);
+  const prgIdx = pathSegments.findIndex(s => s.toUpperCase() === "PRG");
+  const currentModule  = prgIdx >= 0 ? (pathSegments[prgIdx + 1] || "").toUpperCase() : "";
+  const currentProgram = prgIdx >= 0
+      ? (pathSegments[prgIdx + 2] || "").replace(/\.php$/i, "").substring(0, 8).toUpperCase()
+      : "";
+  // ────────────────────────────────────────────────────────────────────
+
   // Módulos
   fetch(`/API.LovablePHP/Opc/LayoutM/?code=${usuario}`)
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
@@ -80,10 +153,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (data.code === 200) {
         const menu = document.getElementById("menu-display");
         data.data.forEach(({ APLDES, DETC91 }) => {
+          const isActiveModule = currentModule === DETC91.toUpperCase();
           menu.insertAdjacentHTML(
             "beforeend",
             `
-            <li class="nav-group me-2 ms-2 mt-1">
+            <li class="nav-group me-2 ms-2 mt-1 ${isActiveModule ? "show" : ""}">
               <a class="nav-link nav-group-toggle"
                  style="font-size:13px; white-space:normal;" href="#">
                 <i class="fa-solid fa-folder me-2 ms-2"></i>${APLDES}
@@ -110,12 +184,21 @@ document.addEventListener("DOMContentLoaded", () => {
             .then((data) => {
               if (data.code === 200) {
                 countData.data.forEach((sm) => {
+                  // Verificar si algún programa de este submódulo es el actual
+                  let isActive = false;
+                  if (sm.PROGRAMAS) {
+                    sm.PROGRAMAS.forEach((p) => {
+                      if (currentProgram === p.toUpperCase()) {
+                        isActive = true;
+                      }
+                    });
+                  }
                   data.data.forEach((s) => {
                     if (sm.CATSEC === s.CATSE1) {
                       document.getElementById(sm.DETC91).insertAdjacentHTML(
                         "beforeend",
                         `
-                          <li class="nav-group" aria-expanded="false">
+                          <li class="nav-group ${isActive ? "show" : ""}" aria-expanded="false">
                             <a class="nav-link nav-group-toggle"
                                style="font-size:13px; white-space:normal;" href="#">
                               <i class="fa-solid fa-folder me-2 ms-2"></i>
@@ -161,14 +244,15 @@ document.addEventListener("DOMContentLoaded", () => {
                       `${p.DETC91}-${p.CATSEC}`
                     );
                     try {
+                      const isCurrentProg = currentProgram !== "" &&
+                          currentProgram === p.CATNOM.toUpperCase().substring(0, 8);
+
                       container.insertAdjacentHTML(
                         "beforeend",
                         `
                     <li class="nav-item">
-                      <a class="nav-link" style="font-size:13px; white-space:normal;"
-                         href="/${isDev}LovablePHP/PRG/${p.DETC91}/${
-                          p.CATNOM
-                        }.php">
+                      <a class="nav-link ${isCurrentProg ? "active" : ""}" style="font-size:13px; white-space:normal;"
+                         href="/${isDev}LovablePHP/PRG/${p.DETC91}/${p.CATNOM}.php">
                         <span class="nav-icon"></span>
                         <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
                         ${descProg(p.CATDE1).toUpperCase()}
@@ -193,9 +277,9 @@ document.addEventListener("DOMContentLoaded", () => {
                       const ico = nav.querySelector(
                         ".fa-folder, .fa-folder-open"
                       );
-                      ico.classList.replace("fa-folder", "fa-folder-open");
+                      if (ico) ico.classList.replace("fa-folder", "fa-folder-open");
                     }
-                  }, 2000);
+                  }, 200);
                   nav.addEventListener("click", function () {
                     setTimeout(() => {
                       document.querySelectorAll(".nav-group").forEach((n) => {
@@ -209,11 +293,24 @@ document.addEventListener("DOMContentLoaded", () => {
                         const i = this.querySelector(
                           ".fa-folder, .fa-folder-open"
                         );
-                        i.classList.replace("fa-folder", "fa-folder-open");
+                        if (i) i.classList.replace("fa-folder", "fa-folder-open");
                       }
                     }, 300);
                   });
                 });
+
+                // ── Scroll automático al item activo ──
+                setTimeout(() => {
+                  const activeLink = document.querySelector(
+                    ".sidebar-nav .nav-link.active"
+                  );
+                  if (activeLink) {
+                    activeLink.scrollIntoView({
+                      block: "center",
+                      behavior: "smooth"
+                    });
+                  }
+                }, 400);
               });
           }, 1000);
         });
