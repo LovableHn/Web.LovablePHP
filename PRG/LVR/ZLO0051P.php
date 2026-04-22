@@ -126,7 +126,7 @@
                             option.text = element.NOMCIA;
                             cbbCia.appendChild(option);
                         });
-                         $("#cbbCia").flexselect();
+                        $("#cbbCia").flexselect();
                     }
                 })
             tableList = $('#tableList').DataTable({
@@ -253,14 +253,13 @@
                 const cia = $("#cbbCia").val();
                 const usuaSol = $("#txtUsuaSol").val();
                 const asunto = $("#txtAsunto").val();
-                const usuario = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-                const fecha = $("#txtfecha").val().replaceAll("-", "");                
+                const fecha = $("#txtfecha").val().replaceAll("-", "");
                 if (cia == null || usuaSol == "" || asunto == "" || fecha == "") {
                     console.log(cia, usuaSol, asunto, fecha);
                     $("#txtAlert").text("Todos los campos son requeridos.");
                     return;
                 }
-                else{
+                else {
                     $("#txtAlert").text("");
                 }
                 fetch('/API.LovablePHP/ZLO0051P/Codigo', {
@@ -294,7 +293,7 @@
                         }
                     })
             })
-           
+
         })
         function formatFecha2(fechaStr) {
             if (fechaStr === '0' || fechaStr === ' ' || fechaStr === '') {
@@ -327,7 +326,7 @@
             $("#cbbCia_flexselect").val('');
             $("#txtUsuaSol").val('');
             $("#txtUsuaSol_flexselect").val('');
-            $("#txtAsunto").val('');    
+            $("#txtAsunto").val('');
             $("#txtfecha").val('');
             $("#spnDescrp").text('300');
             $('#tokenModal').modal('show')

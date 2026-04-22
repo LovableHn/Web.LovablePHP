@@ -139,7 +139,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="modalUsuarios" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    <div class="modal fade" id="modalUsuarios" data-bs-backdrop="static" tabindex="-1"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -173,6 +173,40 @@
                     <button type="button" class="btn btn-secondary text-white" data-bs-dismiss="modal">Cerrar</button>
                     <button type="button" class="btn btn-primary" id="btnSaveUser">Guardar</button>
                 </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de confirmación para eliminar usuario -->
+    <div class="modal fade" id="modalConfirmDeleteUser" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="confirmDeleteUserLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="confirmDeleteUserLabel"><i class="fa-solid fa-triangle-exclamation me-2"></i>Confirmar eliminación</h1>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="deleteUserLinea" value="">
+                    <input type="hidden" id="deleteUserNombre" value="">
+                    <p class="mb-0">¿Está seguro que desea eliminar al usuario <strong id="deleteUserNombreDisplay"></strong>?</p>
+                    <p class="text-muted small mt-2 mb-0">Esta acción no se puede deshacer.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary text-white" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmDeleteUser"><i class="fa-solid fa-trash-can me-1"></i>Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast para confirmación de eliminación -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastDeleteSuccess" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fa-solid fa-check-circle me-2"></i>Usuario eliminado correctamente.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
         </div>
     </div>
@@ -333,6 +367,7 @@
                             })
                         }).then(response => response.json())
                             .then(data => {
+                                console.log(data);
                                 if (data.code == 200) {
                                     $("#modalUsuarios").modal('hide');
                                     $("#txtLineaOri").val('0');
@@ -539,7 +574,20 @@
                 });
         }
         function delUser(linea, nombre) {
+            // Guardar datos del usuario a eliminar
+            $('#deleteUserLinea').val(linea);
+            $('#deleteUserNombre').val(nombre);
+            $('#deleteUserNombreDisplay').text(nombre);
+            // Mostrar modal de confirmación
+            $('#modalConfirmDeleteUser').modal('show');
+        }
+        
+        // Confirmar eliminación del usuario
+        $('#btnConfirmDeleteUser').click(function() {
+            const linea = $('#deleteUserLinea').val();
+            const nombre = $('#deleteUserNombre').val();
             const codare = $("#cbbArea").val();
+            
             fetch('/API.LovablePHP/ZLO0046P/DelUser', {
                 method: 'POST',
                 headers: {
@@ -552,8 +600,13 @@
                 })
             }).then(response => response.json())
                 .then(data => {
+                    $('#modalConfirmDeleteUser').modal('hide');
                     if (data.code == 200) {
                         chargeUsers();
+                        // Mostrar toast de éxito
+                        const toastEl = document.getElementById('toastDeleteSuccess');
+                        const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+                        toast.show();
                     } else {
                         Swal.fire({
                             icon: 'error',
@@ -563,7 +616,7 @@
                         });
                     }
                 });
-        }
+        });
 
     </script>
 </body>

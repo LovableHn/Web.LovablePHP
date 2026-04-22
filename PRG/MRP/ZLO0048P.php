@@ -41,12 +41,14 @@
                 <thead class="sticky-top bg-white">
                     <tr>
                         <th class="d-none"></th>
-                        <th>Orden <input type="text" id="input" class="form-control mt-2 column-search" placeholder="Buscar..." /></th>
+                        <th>Orden <input type="text" id="input" class="form-control mt-2 column-search"
+                                placeholder="Buscar..." /></th>
                         <th style="padding-left: 50px">Año</th>
                         <th>Semana</th>
                         <th>Fecha Orden Prod.</th>
                         <th>Marca</th>
                         <th>Estilo</th>
+                        <th>Reorder</th>
                         <th>Color</th>
                         <th>Talla</th>
                         <th>Docenas</th>
@@ -65,7 +67,7 @@
                         <th>Total Material</th>
                         <th>Costo Unitario</th>
                         <th>Costo Total</th>
-                        <th>Existencia</th>
+                        <th class="d-none">Existencia</th>
                         <th>Fecha Ult. Ingreso</th>
                         <th>Transito</th>
                         <th>Cantidad Ordenes</th>
@@ -73,6 +75,7 @@
                         <th>Fecha Prim. Entrega</th>
                         <th>País</th>
                         <th>Cod. Catalogo</th>
+                        <th>Prelocalizado</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -88,7 +91,8 @@
 
     <script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
     <script>
-        let table = null
+        let table = null;
+        let sql = '';
         document.addEventListener("DOMContentLoaded", function () {
             table = $('#table').DataTable({
                 language: {
@@ -103,13 +107,13 @@
                 "processing": true,
                 "serverSide": true,
                 "deferRender": true,
-                
+
                 scrollY: getTableHeight(),
                 scrollX: true,
                 scrollCollapse: true,
                 fixedColumns: {
-                                left: 2
-                            },
+                    left: 2
+                },
                 "ajax": {
                     "url": "/API.LovablePHP/ZLO0048P/List",
                     "type": "POST",
@@ -123,6 +127,13 @@
                             "columns": d.columns,
                             "order": d.order
                         });
+                    },
+                    "dataSrc": function (json) {
+                        console.log(json);
+                        if (json && json.SQL) {
+                            sql = json.SQL;
+                        }
+                        return json.data !== undefined ? json.data : json;
                     },
                     "beforeSend": function () {
                         $("#loaderScreen").fadeIn("fast", function () { });
@@ -139,8 +150,8 @@
                 "autoWidth": true,
                 "columnDefs": [
                     { "targets": 0, "orderable": false, "class": "d-none" },
-                    { "targets": 1, "orderable": false},
-                    { "targets": 2, "orderable": false},
+                    { "targets": 1, "orderable": false },
+                    { "targets": 2, "orderable": false },
                     { "targets": 3, "orderable": false },
                     { "targets": 4, "orderable": false },
                     { "targets": 5, "orderable": false },
@@ -168,6 +179,7 @@
                     { "targets": 27, "orderable": false },
                     { "targets": 28, "orderable": false },
                     { "targets": 29, "orderable": false },
+                    { "targets": 30, "orderable": false },
                 ],
                 "columns": [
                     { "data": "ROWNUMBER" },
@@ -190,6 +202,7 @@
                     },
                     { "data": "MARCA" },
                     { "data": "ESTILO" },
+                    { "data": "CANREO" },
                     { "data": "COLOR" },
                     { "data": "TALLA" },
                     { "data": "DOCENA" },
@@ -249,7 +262,8 @@
                     {
                         "data": null, "render": function (data, type, row) {
                             return parseFloat(row.EXISTE).toLocaleString('en-US', { minimumFractionDigits: 2 });
-                        }
+                        },
+                        "class": "d-none"
                     },
                     {
                         "data": null, "render": function (data, type, row) {
@@ -277,45 +291,86 @@
                         }
                     },
                     { "data": "PAISPR" },
-                    { "data": "CODCAT" }
+                    { "data": "CODCAT" },
+                    { "data": "PRELOCAL" }
                 ],
                 "rowCallback": function (row, data, index) {
                     $(row).css("height", "50px");
                 },
                 initComplete: function () {
-                    
+
 
                     $("#table thead").on("input", ".column-search", function () {
-                     
+                        console.log("input");
                     });
                 },
             });
             const exportExcel = document.getElementById('exportExcel');
             exportExcel.addEventListener('click', (event) => {
-                document.getElementById('loaderExcel').classList.remove('d-none');
-                fetch('/API.LovablePHP/ZLO0048P/Export')
-                    .then(response => response.blob())
-                    .then(blob => {
-                        var tempUrl = window.URL.createObjectURL(blob);
-                        var a = document.createElement('a');
-                        a.href = tempUrl;
-                        a.download =
-                            'ExplosionMateriales.xlsx';
+                const loaderExcel = document.getElementById('loaderExcel');
+                loaderExcel.classList.remove('d-none');
+
+                // Headers del Excel (mismo orden que las columnas de la tabla)
+                const headers = [
+                    'Orden', 'Año', 'Semana', 'Fecha Orden Prod.', 'Marca', 'Estilo', 'Reorder', 'Color', 'Talla', 'Docenas',
+                    'Núm. Material', 'Ancho', 'Color', 'Unidad', 'Proveedor', 'Clasificación', 'Tipo Mat.', 'Descripcion',
+                    'Consumo Material', 'Total Material', 'Costo Unitario', 'Costo Total', 'Existencia', 'Fecha Ult. Ingreso',
+                    'Transito', 'Cantidad Ordenes', 'Fecha Ult. Orden', 'Fecha Prim. Entrega', 'País', 'Cod. Catalogo', 'Prelocal'
+                ];
+
+                if (!sql) {
+                    loaderExcel.classList.add('d-none');
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({ icon: 'warning', title: 'Aviso', text: 'Realice una búsqueda primero para generar el Excel.' });
+                    } else {
+                        alert('Realice una búsqueda primero para generar el Excel.');
+                    }
+                    return;
+                }
+                const dataToExport = { headers: headers, query: sql };
+                console.log(dataToExport);
+                return;
+                fetch('https://portal.lovable.com.hn/lovableAdmin/api/excel', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                    },
+                    body: JSON.stringify(dataToExport)
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Error en la respuesta del servidor: ' + response.status);
+                        }
+                        return response.arrayBuffer();
+                    })
+                    .then(buffer => {
+                        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                        const url = window.URL.createObjectURL(blob);
+                        const ahora = new Date();
+                        const fechaFormato = ahora.getFullYear() + String(ahora.getMonth() + 1).padStart(2, '0') + String(ahora.getDate()).padStart(2, '0');
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `ZLO0048P-explosion-materiales-${fechaFormato}.xlsx`;
                         document.body.appendChild(a);
                         a.click();
-                        window.URL.revokeObjectURL(tempUrl);
                         a.remove();
-                        document.getElementById('loaderExcel').classList.add(
-                            'd-none');
+                        window.URL.revokeObjectURL(url);
                     })
-                    .catch(error => {
-                        console.error('Hubo un problema con la petición Fetch:', error);
-                        document.getElementById('loaderExcel').classList.add(
-                            'd-none');
+                    .catch(err => {
+                        console.error('Error al exportar a Excel:', err);
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({ icon: 'error', title: 'Error', text: err.message || 'No se pudo generar el Excel' });
+                        } else {
+                            alert('Error: ' + (err.message || 'No se pudo generar el Excel'));
+                        }
+                    })
+                    .finally(() => {
+                        loaderExcel.classList.add('d-none');
                     });
             });
         });
-        $("#input").on("input", function(){
+        $("#input").on("input", function () {
             table.column(1).search(this.value).draw();
         })
         function formatFecha(fechaStr) {
@@ -329,11 +384,11 @@
             return `${dia}/${mes}/${año}`;
         }
         function getTableHeight() {
-        const tamanio = (window.innerHeight * 0.7 - 16  ) + "px";
-        return tamanio
-        
+            const tamanio = (window.innerHeight * 0.7 - 16) + "px";
+            return tamanio
+
         }
-        $(window).on('resize', function() {
+        $(window).on('resize', function () {
             var newHeight = getTableHeight();
             $('.dataTables_scrollBody').css('max-height', newHeight);
             $('.dataTables_scrollBody').css('height', newHeight);

@@ -1191,6 +1191,29 @@
             }
         }
         function findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo) {
+            console.log(nomcard,"nomcard", 
+            usugra,"usugra",
+            fecgra,"fecgra", 
+            horgra,"horgra", 
+            extdoc,"extdoc", 
+            urldoc,"urldoc", 
+            tipdoc,"tipdoc", 
+            descrp,"descrp", 
+            fecha,"fecha", 
+            cam0,"cam0", 
+            cam1,"cam1", 
+            cam2,"cam2", 
+            cam3,"cam3", 
+            cam4,"cam4", 
+            cam5,"cam5", 
+            cam6,"cam6", 
+            cam7,"cam7", 
+            cam8,"cam8", 
+            cam9,"cam9", 
+            coddep,"coddep", 
+            codsec,"codsec", 
+            apr,"apr", 
+            modulo,"modulo");
             document.body.classList.add('no-scroll');
             //FACTURA
             $("#downloadFrame1").empty();
@@ -1635,8 +1658,11 @@
                         if (cam0) queryParams.push("CAM1=" + cam0);
                         if (cam1) queryParams.push("CAM2=" + cam1);
                         if (cam4) queryParams.push("CAM4=" + parseInt(cam4));
+                        if (modulo) queryParams.push("apl=" + modulo);
+
                         $("#numord").text(cam4);
                         var urlList = baseUrl + "?" + queryParams.join("&");
+                        console.log(urlList);
                         $("#downloadFrame2").empty();
                         fetch(urlList, {
                             method: 'GET',

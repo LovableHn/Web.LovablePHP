@@ -7,55 +7,151 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>Lovable</title>
-    <link href="./assets/img/favicon.ico" rel="icon" type="image/x-icon">
-    <link href="./assets/vendors/simplebar/css/simplebar.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/vendors/simplebar.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/style.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/prism.min.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/jquery.dataTable.min.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/root.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/layout/style.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <link href="./assets/css/font/style.css?v=<?php echo time(); ?>" rel="stylesheet">
-    <script src="./assets/js/jquery.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/vendors/@coreui/coreui/js/coreui.bundle.min.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/vendors/simplebar/js/simplebar.min.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/vendors/@coreui/utils/js/coreui-utils.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/js/jquery.dataTables.min.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/js/fontawesome.min.js?v=<?php echo time(); ?>"></script>
-    <script src="./assets/js/bootstrap.min.js?v=<?php echo time(); ?>"></script>
+    <?php
+    date_default_timezone_set('America/Tegucigalpa');
+    if (session_status() === PHP_SESSION_NONE) {
+        session_set_cookie_params(604800);
+        session_start();
+    }
+    $_SESSION['DEV'] = "";
+
+    $baseUrl = '/' . $_SESSION['DEV'] . 'LovablePHP/';
+    include __DIR__ . '/assets/php/conn.php';
+
+    $url = $_SERVER["REQUEST_URI"];
+    $isSpecialPrg = (strpos($url, 'ZLO0015P') !== false || strpos($url, 'ZLO0016P') !== false);
+
+    if (!isset($_SESSION["NOMUSU"]) || $_SESSION["NOMUSU"] == "" || isset($_SESSION['VALIDATE'])) {
+        if ($isSpecialPrg) {
+            if (isset($_GET['user'])) {
+                $codusu = $_GET['user'];
+            } else {
+                $codusu = '';
+            }
+            if ($codusu != "") {
+                $_SESSION['CODUSU'] = $codusu;
+                $_SESSION["PERREQ"] = "N";
+                $connIBM = conexionIBM();
+                $sqlValidate = "select * from LBPRDDAT/LO2294 where USUARI='" . $codusu . "' LIMIT 1";
+                $resultVal = odbc_exec($connIBM, $sqlValidate);
+                if (odbc_num_rows($resultVal) != 0) {
+                    $sqlGet = "SELECT T1.*, COALESCE(T2.PERREQ, 'N') AS PERREQ FROM LBPRDDAT/LO2207 T1 
+               LEFT JOIN LBDESDAT/LO2529 T2 
+               ON T1.CODUSU = T2.CODUSU WHERE T1.CODUSU='" . $codusu . "'";
+                    $result = odbc_exec($connIBM, $sqlGet);
+                    while ($row = odbc_fetch_array($result)) {
+                        $_SESSION['VALIDATE'] = 1;
+                        $_SESSION["NOMUSU"] = utf8_encode(trim($row['NOMUSU']));
+                        $_SESSION["NIVEL"] = $row['NIVEL'];
+                        $_SESSION["ANOING"] = $row['ANOING'];
+                        $_SESSION["NUMEMP"] = $row['NUMEMP'];
+                        $_SESSION["PERESP"] = $row['PERESP'];
+                    }
+                    $sqlHist = "SELECT COUNT(*) CONT FROM LBDESDAT/LO2207B WHERE CODUSU='" . $codusu . "'";
+                    $resultHist = odbc_exec($connIBM, $sqlHist);
+                    $contador = 0;
+                    while ($row = odbc_fetch_array($resultHist)) {
+                        $contador = utf8_encode(trim($row['CONT']));
+                    }
+                    $currentTime = date('H:i:s');
+                    $currentDate = date('Ymd');
+                    if ($contador == 0) {
+                        $sqlHist = "INSERT INTO LBDESDAT/LO2207B (CODUSU,FECGRA,HORGRA) VALUES ('" . $codusu . "',$currentDate,'$currentTime')";
+                        $resultHist = odbc_exec($connIBM, $sqlHist);
+                    } else {
+                        $sqlHist = "UPDATE LBDESDAT/LO2207B SET FECGRA=$currentDate,HORGRA='$currentTime' WHERE CODUSU='" . $codusu . "'";
+                        $resultHist = odbc_exec($connIBM, $sqlHist);
+                    }
+                } else {
+                    header('Location: ' . $baseUrl . 'login.php');
+                    exit;
+                }
+            } else {
+                header('Location: ' . $baseUrl . 'login.php');
+                exit;
+            }
+        } else {
+            header('Location: ' . $baseUrl . 'login.php');
+            exit;
+        }
+    }
+    if (isset($_GET['logout'])) {
+        session_destroy();
+        header('Location: ' . $baseUrl . 'login.php');
+        exit;
+    }
+    $connIBM = conexionIBM();
+    ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/img/favicon.ico" rel="icon" type="image/x-icon">
+    <link href="<?php echo $baseUrl; ?>assets/vendors/simplebar/css/simplebar.css?v=<?php echo time(); ?>"
+        rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/vendors/simplebar.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/style.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/prism.min.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/jquery.dataTable.min.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/root.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/layout/style.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/font/style.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/fixedColumns.dataTables.min.css?v=<?php echo time(); ?>"
+        rel="stylesheet">
+    <link href="<?php echo $baseUrl; ?>assets/css/flexselect.css?v=<?php echo time(); ?>" rel="stylesheet">
+
+    <script src="<?php echo $baseUrl; ?>assets/js/jquery.js?v=<?php echo time(); ?>"></script>
+    <script
+        src="<?php echo $baseUrl; ?>assets/vendors/@coreui/coreui/js/coreui.bundle.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/vendors/simplebar/js/simplebar.min.js?v=<?php echo time(); ?>"></script>
+    <script
+        src="<?php echo $baseUrl; ?>assets/vendors/@coreui/utils/js/coreui-utils.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/jquery.dataTables.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/sweetalert.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/fontawesome.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/bootstrap.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/charts.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/chartjs-plugin-datalabels.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/html2canvas.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/jspdf.umd.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/highcharts.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/exporting.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/export-data.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/offline-exporting.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/accessibility.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/moment.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/jszip.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/pdfmake.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/vfs_fonts.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/dataTables.buttons.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/buttons.html5.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/Layout/buttons.print.min.js?v=<?php echo time(); ?>"></script>
+    <script
+        src="<?php echo $baseUrl; ?>assets/js/Layout/dataTables.fixedColumns.min.js?v=<?php echo time(); ?>"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/jquery.flexselect.js"></script>
+    <script src="<?php echo $baseUrl; ?>assets/js/liquidmetal.js"></script>
+
 </head>
 
 <body>
     <div class="spinner-wrapper">
-        <img src="./assets/img/lovableLoader.png" alt="loader" style="width:250px;">
+        <img src="<?php echo $baseUrl; ?>assets/img/lovableLoader.png" alt="loader" style="width:250px;">
         <span class="loader p-0 mb-5 me-4 "></span>
     </div>
-    <?php
-    date_default_timezone_set('America/Tegucigalpa');
-    session_set_cookie_params(604800);
-    session_start();
-    $_SESSION['DEV'] = "";
-    include 'assets/php/conn.php';
-    if (!isset($_SESSION["NOMUSU"]) || $_SESSION["NOMUSU"] == "" || isset($_SESSION['VALIDATE'])) {
-        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/login.php');
-    }
-    if (isset($_GET['logout'])) {
-        session_destroy();
-        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/login.php');
-    }
-    $connIBM = conexionIBM();
-    ?>
+
     <div class="sidebar bg-blck sidebar-fixed" id="sidebar">
         <div class="sidebar-brand d-none d-md-flex p-4"><a
-                href="/<?php echo $_SESSION['DEV'] ?>LovablePHP/<?php echo $_SESSION['INDEX']; ?>">
-                <img src="./assets/img/lovableLogoDark.jpg" class="img-fluid" alt="Lovable Logo"></a>
+                href="<?php echo $baseUrl; ?><?php echo isset($_SESSION['INDEX']) ? $_SESSION['INDEX'] : ''; ?>">
+                <img src="<?php echo $baseUrl; ?>assets/img/lovableLogoDark.jpg" class="img-fluid"
+                    alt="Lovable Logo"></a>
         </div>
         <ul class="sidebar-nav bg-blck2 mt-3" data-coreui="navigation" data-simplebar="">
-            <li class="nav-item mt-3"><a class="nav-link active" href="<?php echo $_SESSION['INDEX']; ?>">
+            <li class="nav-item mt-3"><a class="nav-link"
+                    href="<?php echo $baseUrl; ?><?php echo isset($_SESSION['INDEX']) ? $_SESSION['INDEX'] : ''; ?>">
                     <svg class="nav-icon">
-                        <use xlink:href="./assets/vendors/@coreui/icons/svg/free.svg#cil-home"></use>
+                        <use xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-home">
+                        </use>
                     </svg>
-                    Página principal</a>
+                    Página principall</a>
             </li>
             <hr>
             <div id="menu-display">
@@ -69,10 +165,11 @@
                 <button class="header-toggler px-md-0 me-md-3" type="button"
                     onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
                     <svg class="icon icon-lg">
-                        <use xlink:href="./assets/vendors/@coreui/icons/svg/free.svg#cil-menu"></use>
+                        <use xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-menu">
+                        </use>
                     </svg>
-                </button><a class="header-brand d-md-none" href="/<?php echo $_SESSION['DEV'] ?>LovablePHP/">
-                    <img src="./assets/img/lovableLogo.png" width="205px" alt="Lovable Logo">
+                </button><a class="header-brand d-md-none" href="<?php echo $baseUrl; ?>">
+                    <img src="<?php echo $baseUrl; ?>assets/img/lovableLogo.png" width="205px" alt="Lovable Logo">
                 </a>
                 <ul class="header-nav d-none d-md-flex">
                 </ul>
@@ -105,22 +202,27 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-light ms-2" onclick="logOut()" style="height:50px;"
-                        data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Salir">
-                        <svg class="icon me-2">
-                            <use xlink:href="./assets/vendors/@coreui/icons/svg/free.svg#cil-account-logout"></use>
-                        </svg>
-                    </button>
+                    <div class="">
+
+                        <button type="button" class="btn btn-light ms-2" onclick="logOut()" style="height:50px;"
+                            data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Salir">
+                            <svg class="icon me-2">
+                                <use
+                                    xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-account-logout">
+                                </use>
+                            </svg>
+                        </button>
+                    </div>
                 </ul>
             </div>
             <div class="header-divider"></div>
             <script>
-                var usuario = '<?php echo $_SESSION['CODUSU']; ?>';
-                var isDev = '<?php echo $_SESSION['DEV']; ?>';
+                var usuario = '<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ""; ?>';
+                var isDev = '<?php echo isset($_SESSION['DEV']) ? $_SESSION['DEV'] : ""; ?>';
                 var anoing = '<?php echo isset($_SESSION['ANOING']) ? $_SESSION['ANOING'] : ''; ?>';
                 var numemp = '<?php echo isset($_SESSION['NUMEMP']) ? $_SESSION['NUMEMP'] : ''; ?>';
                 function logOut() {
-                    window.location.assign('/<?php echo $_SESSION['DEV'] ?>LovablePHP/index.php?logout=1');
+                    window.location.assign('<?php echo $baseUrl; ?>index.php?logout=1');
                 }
                 function combineNumbers(num1, num2) {
                     let combined = num1 + num2;
@@ -130,8 +232,40 @@
                     }
                     return parseInt(combined);
                 }
+
+                /* ===== Selector de tema del sidebar ===== */
+                function toggleSidebarTheme() {
+                    var sidebar = document.getElementById('sidebar');
+                    var btn = document.getElementById('sidebarThemeBtn');
+
+                    if (sidebar.getAttribute('data-sidebar-theme') === 'blue') {
+                        sidebar.removeAttribute('data-sidebar-theme');
+                        btn.classList.remove('theme-blue');
+                        btn.classList.add('theme-red');
+                        localStorage.setItem('sidebarTheme', 'red');
+                    } else {
+                        sidebar.setAttribute('data-sidebar-theme', 'blue');
+                        btn.classList.remove('theme-red');
+                        btn.classList.add('theme-blue');
+                        localStorage.setItem('sidebarTheme', 'blue');
+                    }
+                }
+
+                /* Restaurar preferencia guardada */
+                (function () {
+                    var saved = localStorage.getItem('sidebarTheme');
+                    if (saved === 'blue') {
+                        var sidebar = document.getElementById('sidebar');
+                        var btn = document.getElementById('sidebarThemeBtn');
+                        if (sidebar && btn) {
+                            sidebar.setAttribute('data-sidebar-theme', 'blue');
+                            btn.classList.remove('theme-red');
+                            btn.classList.add('theme-blue');
+                        }
+                    }
+                })();
             </script>
-            <script src="./assets/js/Layout/script.js?v=<?php echo time(); ?>"></script>
+            <script src="<?php echo $baseUrl; ?>assets/js/Layout/script.js?v=<?php echo time(); ?>"></script>
 </body>
 
 </html>

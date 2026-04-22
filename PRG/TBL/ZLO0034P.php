@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
   <link rel="stylesheet" href="../../assets/css/flexselect.css">
-  <link rel="stylesheet" href="../../assets/css/zlo0034p-responsive.css">
+  <link rel="stylesheet" href="../../assets/css/zlo0034p-responsive.css?v=1.0.0">
 </head>
 
 <body>
@@ -45,40 +45,41 @@
   <div id="body-div" class="body flex-grow-3 bg-white">
     <div class="card p-0 m-0 ps-4" style="background-color: rgba(61, 11, 13,1);">
       <div class="row mb-2" style="width:100%;">
-        <div class="col-3 d-none" id="divPercas">
-        </div>
-        <div class="col-3">
-          <div class="divUsuario d-none">
+        <div class="col-5th" style="margin-top: 4px;">
+          <div class="divUsuario ">
             <label>&nbsp;&nbsp;</label>
             <select class="form-select  fw-bold text-black" name="" id="cbbAreas">
             </select>
           </div>
         </div>
-        <div class="col-3">
-          <div class="divUsuario d-none">
+        <div class="col-5th" style="margin-top: 4px;">
+          <div class="divUsuario ">
             <label>&nbsp;&nbsp;</label>
             <select class="form-select fw-bold text-black text-muted" name="" id="cbbServi">
               <option value="" class="text-muted">Escoge un área primero</option>
             </select>
           </div>
         </div>
-        <div class="col-3">
-          <div class="divUsuario d-none">
+        <div class="col-5th" style="margin-top: 4px;">
+          <div class="divUsuario ">
             <label for="cbbUsuario">&nbsp;&nbsp;</label>
             <select class="form-select  fw-bold text-black" name="" id="cbbUsuario">
               <option value="ALL">Todos los usuarios</option>
             </select>
           </div>
         </div>
-        <div class="col-3">
-          <div class="divUsuario d-none">
-            <div class="form-control rounded nowrap text-center" style="font-size:15px;">
+        <div class="col-5th" style="padding-bottom: 1px;">
+          <div class="divUsuario "  >
+            <div class="form-control rounded nowrap text-center" style="font-size:15px; padding-top: 7px; width: 100%;">
               <input class="form-check-input border border-2" type="checkbox" value="" id="btnColumns">
               <label class="form-check-label" for="btnColumns">
                 Mostrar columnas extras
               </label>
             </div>
           </div>
+        </div>
+        <div class="col-5th">
+          <button type="button" class="btn btn-success" style="width: 100%; border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#excelModal">Mandar a Excel</button>
         </div>
       </div>
     </div>
@@ -111,7 +112,7 @@
     let user = '';
     let percas = '';
     let percin = '';
-    let nivel = 0;
+    let nivel = 2;
     const drake = dragula();
     let contador = 1;
     let divHeader = null;
@@ -132,7 +133,7 @@
     let objSour;
     let tipoSearch = "";
     let picker1 = null;
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", async function () {
       var inputDescrpEl = document.getElementById("inputDescrp");
       if (inputDescrpEl) {
         var topGroup = inputDescrpEl.closest ? inputDescrpEl.closest(".input-group") : inputDescrpEl.parentElement;
@@ -143,43 +144,67 @@
       percin = "<?php echo isset($_SESSION['PERCIN']) ? $_SESSION['PERCIN'] : ''; ?>";
       let urlFind =
         "/API.LovablePHP/ZLO0034P/FindUsua/?usuario=" + user;
-      fetch(urlFind)
+      await fetch(urlFind)
         .then((response) => response.json())
         .then((data) => {
-          let urlUsuarios =
-            "/API.LovablePHP/ZLO0034P/ListUsua/";
-          fetch(urlUsuarios)
-            .then((response) => response.json())
-            .then((data) => {
-              if (data.code == 200) {
-                let responseData = data.data;
-                let cbbUsuario = document.getElementById("cbbUsuario");
-                responseData.forEach((usuario) => {
-                  let option = document.createElement("option");
-                  option.value = usuario.USUARI;
-                  option.innerHTML = usuario.USUARI;
-                  cbbUsuario.appendChild(option);
-                  optionUsuarios += `<option value="${usuario.USUARI}">${usuario.USUARI}</option>`;
-                });
-                cbbUsuario.value =
-                  getCookie("usuaCbb") == "" || getCookie("usuaCbb") == null ?
-                    "ALL" :
-                    getCookie("usuaCbb");
-              } else {
-                console.log(data.message);
-              }
-            });
           if (data.code == 200) {
             let responseData = data.data;
+            console.log(responseData[0].NIVUSR);
             if (responseData[0].NIVUSR == 1) {
-              $(".divUsuario").removeClass("d-none");
               nivel = 1;
-              cbbUsuario.addEventListener("change", function () {
-                setCookie("usuaCbb", cbbUsuario.value, 1);
-                chargeTasks();
-              });
+            } else {
+              nivel = 2;
             }
+
+            if (nivel == 1) {
+              let urlUsuarios = "/API.LovablePHP/ZLO0034P/ListUsua/";
+              fetch(urlUsuarios)
+                .then((response) => response.json())
+                .then((dataUsuarios) => {
+                  if (dataUsuarios.code == 200) {
+                    let responseDataUsuarios = dataUsuarios.data;
+                    let cbbUsuario = document.getElementById("cbbUsuario");
+                    responseDataUsuarios.forEach((usuario) => {
+                      let option = document.createElement("option");
+                      option.value = usuario.USUARI;
+                      option.innerHTML = usuario.USUARI;
+                      cbbUsuario.appendChild(option);
+                      optionUsuarios += `<option value="${usuario.USUARI}">${usuario.USUARI}</option>`;
+                    });
+                    cbbUsuario.value =
+                      getCookie("usuaCbb") == "" || getCookie("usuaCbb") == null ?
+                        "ALL" :
+                        getCookie("usuaCbb");
+                    
+                    // Mostrar el combo de usuarios y agregar evento
+                    cbbUsuario.addEventListener("change", function () {
+                      setCookie("usuaCbb", cbbUsuario.value, 1);
+                      chargeTasks();
+                    });
+                  } else {
+                    console.log(dataUsuarios.message);
+                  }
+                })
+                .catch((error) => {
+                  console.error("Error al cargar usuarios:", error);
+                });
+            } else {
+              let cbbUsuario = document.getElementById("cbbUsuario");
+              if (cbbUsuario) {
+                let option = document.createElement("option");
+                option.value = user;
+                option.innerHTML = user;
+                cbbUsuario.appendChild(option);
+                cbbUsuario.value = user;
+                optionUsuarios += `<option value="${user}">${user}</option>`;
+              }
+            }
+          } else {
+            console.log(data.message);
           }
+        })
+        .catch((error) => {
+          console.error("Error al buscar usuario:", error);
         });
       urlHeader = "/API.LovablePHP/ZLO0034P/GetHeaders/?opc=0&usuario=" + user;
       chargeHeader();
@@ -196,7 +221,8 @@
           chargeHeader();
         }
       });
-      let urlAreas = "/API.LovablePHP/ZLO0034P/ListAreas/";
+      let urlAreas = nivel !== 1 ? "/API.LovablePHP/ZLO0034P/ListAreasUsuario/?usuario=" + user : "/API.LovablePHP/ZLO0034P/ListAreas/";
+      console.log(nivel);
       fetch(urlAreas)
         .then((response) => response.json())
         .then((data) => {
@@ -225,7 +251,7 @@
                 cbbServi.innerHTML =
                   '<option value="">Escoge un área primero</option>';
               } else {
-                let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+                let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
                 fetch(urlServicios)
                   .then((response) => response.json())
                   .then((data) => {
@@ -261,7 +287,7 @@
           cbbServi.classList.add("text-muted");
           cbbServi.innerHTML = '<option value="">Escoge un área primero</option>';
         } else {
-          let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+          let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
           fetch(urlServicios)
             .then((response) => response.json())
             .then((data) => {
@@ -296,7 +322,7 @@
           cbbServi2.classList.add("text-muted");
           cbbServi2.innerHTML = '<option value="">Escoge un área primero</option>';
         } else {
-          let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+          let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
           fetch(urlServicios)
             .then((response) => response.json())
             .then((data) => {
@@ -323,7 +349,7 @@
             '<option value="">Escoge un área primero</option>';
         } else {
           const cbbServi2EditA = document.getElementById("cbbServi2EditA");
-          let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+          let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
           fetch(urlServicios)
             .then((response) => response.json())
             .then((data) => {
@@ -373,7 +399,7 @@
             console.log(data.message);
           }
         });
-
+//
       createModal.addEventListener("show.bs.modal", function () {
         cbbAreas2.value = "";
         cbbServi2.value = "";
@@ -434,6 +460,7 @@
           txtSoli.value = "";
         }
         imagenInput.value = "";
+        inputEnca.value = "";
       });
       $("#inputEnca").on('input', () => {
         const currentLength = $("#inputEnca").val().length;
@@ -479,6 +506,313 @@
         zIndex: 10,
         plugins: ["RangePlugin"],
       });
+      
+      // Inicializar modal de Excel
+      let excelPicker = null;
+      $('#excelModal').on('show.bs.modal', function () {
+        // Configurar fechas por defecto: día 1 al final del mes actual
+        let currentDate = new Date();
+        let firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+        let lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+        let fechaInicio = firstDay.toISOString().split('T')[0];
+        let fechaFin = lastDay.toISOString().split('T')[0];
+        
+        // Inicializar o actualizar el picker
+        if (excelPicker) {
+          excelPicker.destroy();
+        }
+        excelPicker = new easepick.create({
+          element: "#excelFecha",
+          css: ["../../assets/vendors/dayrangepicker/index.css"],
+          zIndex: 10,
+          plugins: ["RangePlugin"],
+          setup(picker) {
+            picker.setDateRange(fechaInicio, fechaFin);
+          }
+        });
+      });
+      
+      // Evento click del botón Enviar
+      $('#btnEnviarExcel').on('click', function () {
+        let tipo = $('#excelTipo').val();
+        let fecha = $('#excelFecha').val();
+        
+        if (!tipo || tipo === '') {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Error',
+            text: 'Por favor seleccione un tipo de caso'
+          });
+          return;
+        }
+        
+        if (!fecha || fecha === '') {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Error',
+            text: 'Por favor seleccione un rango de fechas'
+          });
+          return;
+        }
+        
+        // Convertir fechas del formato "YYYY-MM-DD - YYYY-MM-DD" a "YYYYMMDD"
+        
+        const fechaInicio = fecha.split(" - ")[0].split("/").reverse().join("");
+        const fechaFin = fecha.split(" - ")[1].split("/").reverse().join("");
+        console.log("Fecha Inicio:", fechaInicio);
+        console.log("Fecha Fin:", fechaFin);
+        // Mapeo de opciones a estados
+        let estadosMap = {
+          'asignados': 'B',
+          'revision': 'F',
+          'terminado': 'C',
+          'cerrado': 'D'
+        };
+        
+        let estado = estadosMap[tipo];
+        console.log("Estado seleccionado:", estado);
+        if (!estado) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Tipo de caso no válido'
+          });
+          return;
+        }
+        
+        // Obtener datos del estado seleccionado
+        obtenerDatosPorEstado(estado, fechaInicio, fechaFin, tipo).then(function(result) {
+          // Exportar a Excel
+          exportarAExcel(result.data, result.headers, result.opcion, result.usuario).then(function() {
+            Swal.fire({
+              icon: 'success',
+              title: 'Éxito',
+              text: 'Archivo Excel generado correctamente'
+            });
+          }).catch(function(error) {
+            console.error('Error al exportar a Excel:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'Hubo un error al exportar el archivo Excel'
+            });
+          });
+
+        }).catch(function(error) {
+          console.error('Error al recolectar datos:', error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Hubo un error al recolectar los datos'
+          });
+        });
+      });
+      
+      // Función para exportar datos a Excel
+      function exportarAExcel(data, headers, opcionNombre, usuarioReporte) {
+        return new Promise(function(resolve, reject) {
+          // Preparar datos para enviar al servidor
+          const dataToExport = {
+            columns: headers,
+            rows: data
+          };
+          
+          // Realizar petición POST al endpoint
+          fetch('https://portal.lovable.com.hn/lovableAdmin/api/excel', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            },
+            body: JSON.stringify(dataToExport)
+          })
+          .then(function(response) {
+            if (!response.ok) { 
+              throw new Error('Error en la respuesta del servidor: ' + response.status);
+            }
+            return response.arrayBuffer();
+          })
+          .then(function(data) {
+            // Crear blob con el ArrayBuffer recibido
+            const blob = new Blob([data], {
+              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            });
+            
+            // Crear URL temporal para el blob
+            const url = window.URL.createObjectURL(blob);
+            
+            // Generar fecha en formato YYYYMMDD
+            const ahora = new Date();
+            const año = ahora.getFullYear();
+            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            const dia = String(ahora.getDate()).padStart(2, '0');
+            const fechaFormato = año + mes + dia;
+            
+            // Obtener nombre de usuario (si está vacío o es "ALL", usar "todos" o el usuario logueado)
+            let nombreUsuario = usuarioReporte || user || "todos";
+            if (nombreUsuario === "ALL" || nombreUsuario === "") {
+              nombreUsuario = nivel == 1 ? "todos" : user;
+            }
+            
+            // Crear elemento <a> para descargar el archivo
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${opcionNombre}-${nombreUsuario}-${fechaFormato}.xlsx`;
+            
+            // Agregar al DOM, hacer click y remover
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            
+            // Revocar la URL temporal
+            window.URL.revokeObjectURL(url);
+            
+            resolve();
+          })
+          .catch(function(error) {
+            console.error('Error al exportar a Excel:', error);
+            reject(error);
+          });
+        });
+      }
+      
+      // Función para obtener datos por estado
+      function obtenerDatosPorEstado(estado, fechaInicio, fechaFin, opcionNombre) {
+        return new Promise(function(resolve, reject) {
+          let ano = new Date().getFullYear();
+          let mes = new Date().getMonth() + 1;
+          let usuario = "";
+          let area = "";
+          let servi = "";
+          let descrp = $("#inputDescrp").val();
+          const cookieUsua = getCookie("usuaCbb");
+          const cookieArea = getCookie("areaCbb");
+          const cookieServi = getCookie("serviCbb");
+          let numero = "";
+          
+          // Aplicar la misma lógica que chargeTasks() para determinar usuario, area y servi
+            if (cookieUsua != "" && cookieUsua != null) {
+              usuario = cookieUsua;
+            } else {
+              usuario = document.getElementById("cbbUsuario") ? document.getElementById("cbbUsuario").value : "";
+            }
+            if (cookieArea != "" && cookieArea != null) {
+              area = cookieArea;
+            } else {
+              area = document.getElementById("cbbAreas") ? document.getElementById("cbbAreas").value : "";
+            }
+            if (cookieServi != "" && cookieServi != null) {
+              servi = cookieServi;
+            } else {
+              servi = document.getElementById("cbbServi") ? document.getElementById("cbbServi").value : "";
+            }
+          let opcion = 0;
+          if (btnColumns && btnColumns.checked) {
+            opcion = 1;
+          }
+          
+          // No enviar parámetros de fecha a la API, se filtrará manualmente
+          let urlTasks = `/API.LovablePHP/ZLO0034P/GetTasksB/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}&descrp=${descrp}&nivel=${estado}&eori=${fechaInicio}&efin=${fechaFin}&numero=${numero}`;
+          fetch(urlTasks)
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.code == 200) {
+                // Filtrar datos por estado y por fecha manualmente
+                let datosFiltrados = data.data.filter(function(task) {
+                  
+                  // Luego filtrar por fecha (usando el campo FECHA que es la fecha de creación)
+                  if (task.FECHA) {
+                    let fechaTask = task.FECHA.toString();
+                    // Comparar fechas en formato YYYYMMDD
+                    if (fechaTask >= fechaInicio && fechaTask <= fechaFin) {
+                      return true;
+                    }
+                  }
+                  
+                  return false;
+                });
+                
+                // Mapeo de nombres de campos
+                let headers = [
+                  "Usuario_Asignado",
+                  "Numero Caso",
+                  "Codigo_Area",
+                  "Codigo_Servicio",
+                  "Descripcion_Caso",
+                  "Descripcion_Caso_2",
+                  "Compania",
+                  "Departamento",
+                  "Seccion",
+                  "Fecha_Solicitud",
+                  "Fecha_Entrega_Tecnica",
+                  "Fecha_Entrega_Final",
+                  "Prioridad",
+                  "Estado",
+                  "Total",
+                  "Color"
+                ];
+                
+                // Crear objeto de mapeo basado en el array headers
+                let mapeoCampos = {
+                  "CODCIA": headers[0],
+                  "NUMERO": headers[1],
+                  "CODARE": headers[2],
+                  "CODSER": headers[3],
+                  "DESCR1": headers[4],
+                  "DESCR2": headers[5],
+                  "NUMCOM": headers[6],
+                  "CODDEP": headers[7],
+                  "CODSEC": headers[8],
+                  "FECHA": headers[9],
+                  "FECEN2": headers[10],
+                  "FECFIN": headers[11],
+                  "PRIORI": headers[12],
+                  "USUASI": headers[13],
+                  "ESTADO": headers[14],
+                  "TOTALROWS": headers[15],
+                  "COLOR": headers[16]
+                };
+                
+                // Renombrar campos en los datos filtrados
+                let datosRenombrados = datosFiltrados.map(function(task) {
+                  let nuevoObjeto = {};
+                  for (let campo in task) {
+                    if (mapeoCampos.hasOwnProperty(campo)) {
+                      let nuevoNombre = mapeoCampos[campo];
+                      if (nuevoNombre !== "") {
+                        nuevoObjeto[nuevoNombre] = task[campo];
+                      }
+                    } else {
+                      // Mantener campos que no están en el mapeo
+                      nuevoObjeto[campo] = task[campo];
+                    }
+                  }
+                  return nuevoObjeto;
+                });
+                
+                resolve({
+                  opcion: opcionNombre,
+                  estado: estado,
+                  data: datosRenombrados,
+                  headers: headers,
+                  usuario: usuario
+                });
+              } else {
+                resolve({
+                  opcion: opcionNombre,
+                  estado: estado,
+                  data: [],
+                  headers: headers,
+                  usuario: usuario
+                });
+              }
+            })
+            .catch((error) => {
+              reject(error);
+            });
+        });
+      }
+      
       closeButton.addEventListener("click", function () {
         closeAsigModal(objEl, objSour);
       });
@@ -633,6 +967,7 @@
             divHeader.innerHTML = header.DESCRI;
             tableHeader.appendChild(divHeader);
             if (header.ESTADO == "A") {
+              console.log(header.ESTADO);
               let buttonCreate = document.createElement("button");
               buttonCreate.className = "btn btn-light rounded m-0 pt-0 pb-0";
               buttonCreate.innerHTML = '<i class="fa-solid fa-plus"></i>';
@@ -700,9 +1035,6 @@
               lblError.innerHTML = "";
               $("#createModal").modal("show");
             });
-            const divPercas = document.getElementById("divPercas");
-            divPercas.appendChild(buttonCreate);
-            $("#divPercas").removeClass("d-none");
           }
           chargeTasks();
           drake.off("drop").on("drop", function (el, target, source, sibling) {
@@ -867,7 +1199,6 @@
           }
         }
       }
-      if (nivel == 1) {
         if (cookieUsua != "" && cookieUsua != null) {
           usuario = cookieUsua;
         } else {
@@ -883,16 +1214,14 @@
         } else {
           servi = document.getElementById("cbbServi").value;
         }
-      } else {
-        usuario =
-          "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      }
+      
       let opcion = 0;
       if (btnColumns.checked) {
         opcion = 1;
       }
       let urlTasks =
         `/API.LovablePHP/ZLO0034P/GetTasksB/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}&descrp=${descrp}&nivel=${tipoSearch}&eori=${dini}&efin=${dfin}&numero=${numero}`;
+        console.log("chargeTasks", urlTasks);
       const columnTables = document.querySelectorAll(".columnTable");
       columnTables.forEach(function (div) {
         div.innerHTML = `<div class="position-relative" style="height:100% !important; background-color: rgba(255,255,255,0.4)">
@@ -1028,6 +1357,7 @@
               responseData[0].FECINI.toString(),
               2
             );
+                    usuarioSolicitanteAsig.innerHTML = responseData[0].USUARI;
             departamentoCaso.innerHTML = responseData[0].DEPA;
             prioridadCaso.innerHTML = responseData[0].PRIORI;
             horaInicioRevision.innerHTML = formatHora(responseData[0].HORINI);
@@ -1636,26 +1966,25 @@
       let soli = txtSoli.value;
       let cia = cbbCia.value;
       let imagen = document.getElementById("imagenInput").files[0];
-      if (
-        cia == "" ||
-        area == "" ||
-        servi == "" ||
-        depa == "" ||
-        secc == "" ||
-        soli == "" ||
-        cia == null ||
-        area == null ||
-        servi == null ||
-        depa == null ||
-        secc == null ||
-        soli == null
-      ) {
-        lblError.innerHTML = "Todos los campos son obligatorios";
+      console.log(area, servi, depa, secc, enca1, enca2, fecha, soli, cia, imagen, "fin");
+      if (!cia || cia == "") {
+        lblError.innerHTML = "Selecciona una compañía";
+      } else if (!area || area == "") {
+        lblError.innerHTML = "Selecciona un área";
+      } else if (!servi || servi == "") {
+        lblError.innerHTML = "Selecciona un servicio";
+      } else if (!depa || depa == "") {
+        lblError.innerHTML = "Selecciona un departamento";
+      } else if (!secc || secc == "") {
+        lblError.innerHTML = "Selecciona una sección";
+      } else if (!fecha || fecha == "") {
+        lblError.innerHTML = "Selecciona una fecha";
+      } else if (!soli || soli == "") {
+        lblError.innerHTML = "Ingresa el usuario solicitante";
+      } else if ((!enca1 || enca1 == "") && (!enca2 || enca2 == "")) {
+        lblError.innerHTML = "Al menos un encabezado es obligatorio";
       } else {
-        if ((enca1 == "" && enca2 == "") || (enca1 == null && enca2 == null)) {
-          lblError.innerHTML = "Al menos un encabezado es obligatorio";
-        } else {
-          lblError.innerHTML = "";
+        lblError.innerHTML = "";
           const dataSave = {
             CIA: cia,
             AREA: area,
@@ -1686,7 +2015,6 @@
           } else {
             fetchData(url, dataSave);
           }
-        }
       }
     }
 
@@ -1702,26 +2030,24 @@
       let soli = txtSoliEditA.value;
       let cia = cbbCiaEditA.value;
       let urlImage = document.getElementById("caseFileUrlEditA").value;
-      if (
-        cia == "" ||
-        area == "" ||
-        servi == "" ||
-        depa == "" ||
-        secc == "" ||
-        soli == "" ||
-        cia == null ||
-        area == null ||
-        servi == null ||
-        depa == null ||
-        secc == null ||
-        soli == null
-      ) {
-        lblError.innerHTML = "Todos los campos son obligatorios";
+      if (!cia || cia == "") {
+        lblErrorEditA.innerHTML = "Selecciona una compañía";
+      } else if (!area || area == "") {
+        lblErrorEditA.innerHTML = "Selecciona un área";
+      } else if (!servi || servi == "") {
+        lblErrorEditA.innerHTML = "Selecciona un servicio";
+      } else if (!depa || depa == "") {
+        lblErrorEditA.innerHTML = "Selecciona un departamento";
+      } else if (!secc || secc == "") {
+        lblErrorEditA.innerHTML = "Selecciona una sección";
+      } else if (!fecha || fecha == "") {
+        lblErrorEditA.innerHTML = "Selecciona una fecha";
+      } else if (!soli || soli == "") {
+        lblErrorEditA.innerHTML = "Ingresa el usuario solicitante";
+      } else if ((!enca1 || enca1 == "") && (!enca2 || enca2 == "")) {
+        lblErrorEditA.innerHTML = "Al menos un encabezado es obligatorio";
       } else {
-        if ((enca1 == "" && enca2 == "") || (enca1 == null && enca2 == null)) {
-          lblError.innerHTML = "Al menos un encabezado es obligatorio";
-        } else {
-          lblError.innerHTML = "";
+        lblErrorEditA.innerHTML = "";
           const dataSave = {
             CIA: cia,
             CASO: caso,
@@ -1763,7 +2089,6 @@
               fetchDataU(url, dataSave);
             }
           }
-        }
       }
     }
 
@@ -1773,8 +2098,15 @@
       let fecLimit = inputfecLimitB.value;
       let descrip = desTecnicaEdit;
       let caso = document.getElementById("lblEditarB").innerText;
-      if (usuasi == "" || priori == "" || fecLimit == "" || descrip == "") {
-        lblErrorAsigB.innerHTML = "Todos los campos son obligatorios";
+      let descripVacio = !descrip || (Array.isArray(descrip) && descrip.length === 0);
+      if (!usuasi || usuasi == "") {
+        lblErrorAsigB.innerHTML = "Selecciona un usuario a asignar";
+      } else if (!priori || priori == "") {
+        lblErrorAsigB.innerHTML = "Ingresa la prioridad";
+      } else if (!fecLimit || fecLimit == "") {
+        lblErrorAsigB.innerHTML = "Selecciona una fecha límite";
+      } else if (descripVacio) {
+        lblErrorAsigB.innerHTML = "Ingresa al menos una descripción técnica";
       } else {
         lblErrorAsigB.innerHTML = "";
         const dataSave = {
@@ -1875,7 +2207,7 @@
             let responseData = data.data[0];
             cbbAreas2EditA.value = responseData.CODARE;
             const cbbServi2EditA = document.getElementById("cbbServi2EditA");
-            let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
+            let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${responseData.CODARE}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
             fetch(urlServicios)
               .then((response) => response.json())
               .then((data) => {
@@ -2042,6 +2374,7 @@
               responseData[0].FECEN2.toString(), 2);
             areaCasoAsigB.innerHTML = responseData[0].AREA;
             usuarioGraAsigB.innerHTML = responseData[0].USUGRA;
+            usuarioSolicitanteAsigB.innerHTML = responseData[0].USUARI;
             fechaEntregaTecnicaAsigB.innerHTML = formatFecha(
               responseData[0].FECENT.toString(),
               2
@@ -2237,8 +2570,15 @@
       let fecLimit = inputfecLimit.value;
       let descrip = desTecnica;
       let caso = inputCaso.value;
-      if (usuasi == "" || priori == "" || fecLimit == "" || descrip == "") {
-        lblErrorAsig.innerHTML = "Todos los campos son obligatorios";
+      let descripVacio = !descrip || (Array.isArray(descrip) && descrip.length === 0);
+      if (!usuasi || usuasi == "") {
+        lblErrorAsig.innerHTML = "Selecciona un usuario a asignar";
+      } else if (!priori || priori == "") {
+        lblErrorAsig.innerHTML = "Ingresa la prioridad";
+      } else if (!fecLimit || fecLimit == "") {
+        lblErrorAsig.innerHTML = "Selecciona una fecha límite";
+      } else if (descripVacio) {
+        lblErrorAsig.innerHTML = "Ingresa al menos una descripción técnica";
       } else {
         lblErrorAsig.innerHTML = "";
         const dataSave = {
@@ -3017,8 +3357,11 @@
                     <div class="col-2">
                       <span id="servicioCasoAsigB"></span>
                     </div>
-                    <div class="col-4">
-
+                    <div class="col-2 text-end">
+                      Usuario Solicitante:
+                    </div>
+                    <div class="col-2">
+                      <span id="usuarioSolicitanteAsigB"></span>
                     </div>
                     <div class="col-2 text-end">
                       Fecha Inicio Revisión:
@@ -3205,8 +3548,11 @@
                     <div class="col-2">
                       <span id="servicioCaso"></span>
                     </div>
-                    <div class="col-4">
-
+                    <div class="col-2 text-end">
+                      Usuario Solicitante:
+                    </div>
+                    <div class="col-2">
+                      <span id="usuarioSolicitanteAsig"></span>
                     </div>
                     <div class="col-2 text-end">
                       Fecha Inicio Revisión:
@@ -3634,6 +3980,39 @@
           </div>
         </div>
         <div class="modal-footer m-0 p-0 p-3">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="excelModal" data-bs-keyboard="true" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-6 fw-bold">Mandar a Excel</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="excelTipo" class="form-label fw-bold">Tipo de caso:</label>
+            <select class="form-select" id="excelTipo">
+              <option value="">Seleccione un tipo</option>
+              <option value="asignados">Casos Asignados</option>
+              <option value="revision">Revision</option>
+              <option value="terminado">Terminado</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="excelFecha" class="form-label fw-bold">Rango de fechas:</label>
+            <div class="input-group">
+              <input class="form-control" id="excelFecha" name="excelFecha">
+              <span class="input-group-text"><i class="fa-solid fa-calendar"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-success" id="btnEnviarExcel">Enviar</button>
         </div>
       </div>
     </div>

@@ -21,7 +21,7 @@
                 <li class="breadcrumb-item active"><span>ZLO0059P</span></li>
             </ol>
         </nav>
-    </div>
+    </div>          
     </header>
     <div id="body-div" class="body flex-grow-1">
         <div class="card mb-5">
@@ -40,25 +40,26 @@
                         </div>
                         <div class="col-sm-12 col-lg-4 mt-2">
                             <label>Ubicación:</label>
-                            <select class="form-select" onchange="filter(3)" id="ubicacionFiltro" name="ubicacion">
-                                <option value="">Seleccione</option>
+                            <select class="form-select" onchange="filter(6)" id="ubicacionFiltro" name="ubicacion">
+                                <option value="">Todos</option>
                                 <option value="Honduras">Honduras</option>
                                 <option value="2">Centroamérica</option>
                             </select>
                         </div>
                         <div class="col-sm-12 col-lg-4 mt-2">
                             <label>Categoria:</label>
-                            <select class="form-select" id="filtroCategoria" onchange="filter(4)" name="tipo">
-                                <option value="">Seleccione</option>
-                                <option value="Distribuidoras">Distribuidoras</option>
+                            <select class="form-select" id="filtroCategoria" onchange="filter(7)" name="tipo">
+                                <option value="">Todos</option>
+                                <option value="Tiendas">Tiendas</option>
+                                <option value="Distribuidor">Distribuidores</option>
                                 <option value="Vitrinas">Vitrinas</option>
                             </select>
                         </div>
                         <div class="col-sm-12 col-lg-4 mt-2">
                             <label>Tipo de cambio</label>
-                            <select class="form-select" id="filtroTipo" onchange="filter(5)" name="subcategoria">
-                                <option value="">Seleccione</option>
-                                <option value="Externo" selected>Externo</option>
+                            <select class="form-select" id="filtroTipo" onchange="filter(8)" name="subcategoria">
+                                <option value="">Todos</option>
+                                <option value="Externo">Externo</option>
                                 <option value="Interno">Interno</option>
                             </select>
                         </div>
@@ -66,8 +67,11 @@
                             <table id="table" class="table stripe " style="width:100%">
                             <thead>
                                 <tr>
-                                    <th></th>
+                                    <th class="no-export"></th>
                                     <th>ID  </th>
+                                    <th>Tipo Cliente</th>
+                                    <th>Codigo Cliente</th>
+                                    <th>Cliente</th>
                                     <th>Nombre</th>
                                     <th>Ubicacion</th>
                                     <th>Categoria</th>
@@ -78,7 +82,7 @@
                                     <th>Cantidad</th>
                                     <th>Orientacion</th>
                                     <th>Descripción</th>
-                                    <th>Botones</th>
+                                    <th class="no-export">Botones</th>
                                     <th class="d-none">Catalogo</th>
                                     <th class="d-none">Materiales</th>
                                 </tr>
@@ -96,7 +100,7 @@
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Materiales</h1>
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Selecciona los materiales</h1>
 
                     <button type="button" class="btn-close" data-bs-target="#modalForm" data-bs-toggle="modal"></button>
                 </div>
@@ -110,7 +114,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12">
-                            <div class="table-container mt-3">
+                            <div class="table-container ">
                                 <table id="tbMaterial" class="table stripe table-hover " style="width:100%">
                                     <thead>
                                         <tr>
@@ -135,6 +139,35 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalClientes" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Selecciona un cliente</h1>
+
+                    <button type="button" class="btn-close" onclick="$('#modalClientes').modal('hide')"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-container ">
+                        <table id="tbClientes" class="table stripe table-hover " style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th class="text-black text-start">Tipo</th>
+                                    <th class="text-black text-start">Código</th>
+                                    <th class="text-black text-start">Cliente</th>
+                                    <th class="text-black text-start">Ciudad</th>
+                                    <th class="d-none">Codpai</th>
+                                    <th class="d-none">Codciu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbClientesBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="reqModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <form class="needs-validation" novalidate>
@@ -147,8 +180,18 @@
                     
                     <div class="row">
                         <div class="col-sm-12 col-lg-6 mb-1 ">
+                            <label class="form-label" for="cliente">Cliente</label>
+                            <span data-bs-target="#modalClientes" data-bs-toggle="modal" >
+                                <input type="text" id="cliente" class="form-select" required>
+                            </span>
+                            <input type="text" id="clieId" class="d-none">
+                            <div class="invalid-feedback">
+                                Ingrese el cliente
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-1 ">
                             <label class="form-label" for="nombre">Nombre</label>
-                            <input type="text" id="nombre" class="form-control" required>
+                            <input class="form-control" type="text" id="nombre">
                             <div class="invalid-feedback">
                                 Ingrese el nombre
                             </div>
@@ -188,32 +231,40 @@
                                 Seleccione la categoria
                             </div>
                         </div>
+                        <div class="col-sm-12 col-lg-6 mb-1">
+                            <label class="form-label" for="catalogo">Catálogo</label>
+                            <select id="catalogo" class="form-select d-block" multiple="multiple" style="width: 100%;" required>
+                            </select>
+                            <div class="invalid-feedback">
+                                Elija un catalogo
+                            </div>
+                        </div>
                         <div class="col-sm-6 col-lg-3 mb-1">
                             <label class="form-label" for="area-ancho">Area Ancho</label>
-                            <input type="number" id="area-ancho" class="form-control" required>
+                            <input type="number" id="area-ancho" class="form-control" min="1" required>
                             <div class="invalid-feedback">
-                                Ingrese el ancho del area
+                                Ingrese el ancho del area (mínimo 1)
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-3 mb-1">
                             <label class="form-label" for="area-alto">Area Alto</label>
-                            <input type="number" id="area-alto" class="form-control" required>
+                            <input type="number" id="area-alto" class="form-control" min="1" required>
                             <div class="invalid-feedback">
-                                Ingrese el alto del area
+                                Ingrese el alto del area (mínimo 1)
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-3 mb-1">
                             <label class="form-label" for="margen-ancho">Margen Ancho</label>
-                            <input type="number" id="margen-ancho" class="form-control" required>
+                            <input type="number" id="margen-ancho" class="form-control" min="1" required>
                             <div class="invalid-feedback">
-                                Ingrese el ancho del margen
+                                Ingrese el ancho del margen (mínimo 1)
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-3 mb-1">
                             <label class="form-label" for="margen-alto">Margen Alto</label>
-                            <input type="number" id="margen-alto" class="form-control" required>
+                            <input type="number" id="margen-alto" class="form-control" min="1" required>
                             <div class="invalid-feedback">
-                                Ingrese el alto del margen
+                                Ingrese el alto del margen (mínimo 1)
                             </div>
                         </div>
                         <div class="col-sm-12 col-lg-3 mb-1 mt-2">
@@ -270,19 +321,12 @@
                                 Ingrese la cantidad
                             </div>
                         </div>
-                        <div class="col-sm-12 col-lg-6 mb-1">
+                        <div class="col-sm-12 col-lg-12 mb-1">
                             <label class="form-label" for="descripcion">Descripcion</label>
                             <textarea type="text" id="descripcion" class="form-control"></textarea>
                         </div>
                      
-                        <div class="col-sm-12 col-lg-6 mb-1">
-                            <label class="form-label" for="catalogo">Catálogo</label>
-                            <select id="catalogo" class="form-select d-block" multiple="multiple" style="width: 100%;" required>
-                            </select>
-                            <div class="invalid-feedback">
-                                Elija un catalogo
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -319,18 +363,89 @@
     let mesCierre = 0;
     const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     let table1 = initializeDataTablePortafolio();
+    let tableClie = initializeDataTableClientes();
     let isInsert = true;
     let idEditar = 0;
     const materialSeleccion = []
-    const imagenesSeleccion = []
+    let imagenesSeleccion = []
     let imgCambiar = {}
 
     document.addEventListener("DOMContentLoaded", (event) => {
         getfechaProceso();
         initializeSelect2();
         getData();
-        
     });
+
+    function initializeDataTableClientes(){
+        extrasDataTableClientes();
+        
+        const tableClie =  $('#tbClientes').DataTable({
+            
+                "language": {
+                    "url": 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json',
+                },
+                "pageLength": 15,
+                "processing": true,
+                "serverSide": true,
+                "ajax": {
+                    "url": "/API.LovablePHP/ZLO0050P/ListClientes",
+                    "type": "POST",
+                    "contentType": "application/json",
+                    "data": function (d) {
+                        return JSON.stringify({
+                            "draw": d.draw,
+                            "start": d.start,
+                            "length": d.length,
+                            "search": d.search.value,
+                            "columns": d.columns,
+                            "order": d.order
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.log(error);
+                        requestError = true;
+                    }
+                },
+                "ordering": false,
+                "dom": 'rtip',
+                "autoWidth": false,
+                "columnDefs": [
+                    { "width": "10%", "targets": 0, "orderable": false },
+                    { "width": "10%", "targets": 1, "orderable": false },
+                    { "width": "50%", "targets": 2, "orderable": false },
+                    { "width": "30%", "targets": 3, "orderable": false },
+                    { "width": "1%", "targets": 4, "orderable": false, "class": "d-none" },
+                    { "width": "1%", "targets": 5, "orderable": false, "class": "d-none" },
+                ],
+                "columns": [
+                    {
+                        "data": "MAEC19",
+                    },
+                    {
+                        "data": "MAENU3",
+                    },
+                    {
+                        "data": "MAENO4"
+                    },
+                    {
+                        "data": "CIUDES"
+                    },
+                    {
+                        "data": "MAE003"
+                    },
+                    {
+                        "data": "CIUDAD"
+                    }
+                ],
+
+                "drawCallback": function () {
+                    $('#tbClientes tbody tr').on('click', function () {
+                        sendCliente(this);
+                    });
+                }
+            });
+        return tableClie;
+    }
 
     function initializeDataTablePortafolio(){
         return $("#table").DataTable({
@@ -345,19 +460,52 @@
             },
             ordering: false,
             dom: "Bti",
-            buttons: [
-                        {
-                            extend: "excelHtml5",
-                            text: '<i class="fa-solid fa-file-excel"></i> <b>Enviar a Excel</b>',
-                            className: "btn btn-success text-light fs-6 my-2",
-                            title: function () {
-                                return `Portafolio Publicitario`;
-                            },
-                            filename: function () {
-                                return `Portafolio-Publicitario`;
-                            },
-                        }
-                    ],
+                buttons: [
+                            {
+                                extend: "excelHtml5",
+                                text: '<i class="fa-solid fa-file-excel"></i> <b>Enviar a Excel</b>',
+                                className: "btn btn-success text-light fs-6 my-2",
+                                title: "Portafolio Publicitario",
+                                filename: "Portafolio-Publicitario",
+                                exportOptions: {
+                                columns: ":not(.no-export)",
+                                format: {
+                                    body: function (data) {
+                                    try {
+                                        const json = JSON.parse(data);
+
+                                        if (Array.isArray(json) && json.length > 0) {
+                                        // Obtiene todas las propiedades de los objetos del arreglo
+                                        const keys = Object.keys(json[0]);
+                                        
+                                        // Si hay una propiedad llamada Catalogo o Material, las une
+                                        if (keys.includes("Catalogo")) {
+                                            return json.map(i => i.Catalogo).join(", ");
+                                        }
+                                        if (keys.includes("Material")) {
+                                            return json.map(i => i.Material).join(", ");
+                                        }
+
+                                        // Si tiene otra estructura, muestra algo representativo
+                                        return json.map(i => JSON.stringify(i)).join(", ");
+                                        }
+
+                                        // Si es objeto simple
+                                        if (typeof json === "object") {
+                                        if (json.Catalogo) return json.Catalogo;
+                                        if (json.Material) return json.Material;    
+                                        return Object.values(json).join(", ");
+                                        }
+
+                                        return data;
+                                    } catch (error) {
+                                        return data;
+                                    }
+                                    }
+                                }
+                                }
+                            }
+                        ],
             processing: true,
             columns: [
                 {
@@ -367,8 +515,35 @@
                     defaultContent: ''
                 },
                 { data: "IDPTPB", title: "ID" },
-                { data: "NOMBRE", title: "Nombre", class: "text-end" },
-                { data: "LUGAR", title: "Ubicacion", class: "text-end" },
+                { data: "TIPO", title: "Tipo Cliente", class: "text-end" },
+                { data: "NUMCLI", title: "Codigo Cliente", class: "text-end" },
+                { 
+                    data: "NOMBRE", 
+                    title: "Cliente", 
+                    class: "text-end",
+                    render: function(data, type, row) {
+                        if (data) {
+                            return data.toLowerCase().replace(/\b\w/g, function(l) {
+                                return l.toUpperCase();
+                            });
+                        }
+                        return data;
+                    }
+                },
+                { data: "NOMBREALFABETICO", title: "Nombre", class: "text-end" },
+                { 
+                    data: "LUGAR", 
+                    title: "Ubicacion", 
+                    class: "text-end",
+                    render: function(data, type, row) {
+                        if (data) {
+                            return data.toLowerCase().replace(/\b\w/g, function(l) {
+                                return l.toUpperCase();
+                            });
+                        }
+                        return data;
+                    }
+                },
                 { data: "CATEGORIA", title: "Categoria", class: "text-end" },
                 { data: "CAMBIOTIPO", title: "Tipo de cambio", class: "text-end" },
                 { data: "AREA", title: "Area", class: "text-end" },
@@ -523,7 +698,7 @@
         let regex = false
         let nSS = true
         switch (filtro) {
-            case 3: 
+            case 6: 
                 if($('#ubicacionFiltro').val() == 2){
                     const paises = ["El Salvador", "Guatemala", "Nicaragua", "Costa Rica", "Panamá"];
                     regex = true
@@ -535,11 +710,11 @@
                 }
                 break;
         
-            case 4:
+            case 7:
                 valor = $('#filtroCategoria').val();
                 break;
         
-            case 5:
+            case 8:
                 valor = $('#filtroTipo').val();
                 break;
         
@@ -548,6 +723,27 @@
         }
         table1.column(filtro).search(valor, regex, nSS).draw();
     }
+    function extrasDataTableClientes(){
+    $('#tbClientes thead th').each(function () {
+        var title = $(this).text();
+        $(this).html(title +
+            '<br /><input type="text"  oninput="this.value = this.value.toUpperCase()" class="form-control mt-2"/>'
+        );
+    });
+
+    $('#tbClientes thead input').on('keyup', function () {
+        var columnIndex = $(this).parent().index();
+        var inputValue = $(this).val().trim();
+
+        if (tableClie.column(columnIndex).search() !== inputValue) {
+            tableClie
+                .column(columnIndex)
+                .search(inputValue)
+                .draw();
+        }
+    });
+    }
+    
     let orw
     table1.on('click', 'td.dt-control', function (e) {
         orw = e
@@ -589,7 +785,10 @@
                 let opciones = []
 
                 for (let index = 0; index < data.data.length; index++) {
-                    let nuevaOpcion = new Option(data.data[index].PAIDES,data.data[index].PAICOD,false,index === 0)
+                    const pais = data.data[index].PAIDES.toLowerCase().replace(/\b\w/g, function(l) {
+                                return l.toUpperCase();
+                            });
+                    let nuevaOpcion = new Option(pais,data.data[index].PAICOD,false,index === 0)
                     opciones.push(nuevaOpcion)
                 }
                 $('#pais').append(opciones).change();
@@ -603,7 +802,10 @@
                 let opciones = []
 
                 for (let index = 0; index < data.data.length; index++) {
-                    opciones.push(new Option(data.data[index].DEPDE1,data.data[index].DEPCO2,false,index === 0))                    
+                    const departamento = data.data[index].DEPDE1.toLowerCase().replace(/\b\w/g, function(l) {
+                                return l.toUpperCase();
+                            });
+                    opciones.push(new Option(departamento,data.data[index].DEPCO2,false,index === 0))                    
                 }
                 $('#departamento').append(opciones);
             });
@@ -616,9 +818,12 @@
         fetch(`/API.LovablePHP/Ubicaciones/FindCiudadesPais/?id=${codigoPais}`)
             .then(response => response.json()).then(data => {
                 let opciones = []
-
+                
                 for (let index = 0; index < data.data.length; index++) {
-                    opciones.push(new Option(data.data[index].CIUDES,data.data[index].CIUCOD,false,index === 0))                    
+                    const ciudades = data.data[index].CIUDES.toLowerCase().replace(/\b\w/g, function(l) {
+                                return l.toUpperCase();
+                        });
+                    opciones.push(new Option(ciudades,data.data[index].CIUCOD,false,index === 0))                    
                 }
                 $('#ciudad').append(opciones);
             });
@@ -660,6 +865,7 @@
     }
 
     function modalEdit(data){
+        console.log(data)
         $(".badge.text-bg-primary").show()
         
         limpiarSelectMateriales();
@@ -671,7 +877,6 @@
         const urlsSource = data.URLS
 
         if(data.URLS != null && data.URLS.length > 0 ){
-            
             JSON.parse(data.URLS).forEach(async imagen => {
                 let promesa = crearFileDesdeURL(imagen.URL,imagen.NombreDocumento)
 
@@ -699,7 +904,9 @@
         idEditar = data.IDPTPB
         $(".badge.text-bg-primary").text(`${imagenes.length} imagenes en este portafolio`)
         $('#materiales').append(materialesOpciones);
-        $("#nombre").val(data.NOMBRE)
+        $('#clieId').val(data.NUMCLI + '_' + data.TIPO);
+        $('#cliente').val(data.NOMBRE);          
+        $("#nombre").val(data.NOMBREALFABETICO);                
         $("#pais").val(data.PAIS)
         $("#departamento").val(data.DEPATO).change();
         $("#ciudad").val(data.CIUDAD).change();
@@ -743,9 +950,10 @@
         
         limpiarSelectMateriales();
         getPaises();
-
+        imagenesSeleccion = []
         $("#archivos").val(null)
         $("#nombre").val(null)
+        $("#cliente").val(null)
         $("#categoria").val(null).change();
         $("#area-ancho").val(null)
         $("#area-alto").val(null)
@@ -793,12 +1001,19 @@
 
         fetch('/API.LovablePHP/ZLO0059P/ChangeImgs',{method: "POST", body: JSON.stringify(valor)})
         .then(response => response.json()).then(async () => {
+
+            // Vaciar los inputs de archivos
+            $('#archivos').val('');
+            $('#archivoCambiado').val('');
+            $('#archivoAniadido').val('');
+
             table1.ajax.reload(function () {
                 let newRow = table1.rows().data().toArray().find(r => r.IDPTPB === imgCambiar.id);
                 let rowIndex = table1.rows().indexes().toArray().find(i => table1.row(i).data().IDPTPB === imgCambiar.id);
                 let trToShow = table1.row(rowIndex).node();
 
                 let rowToShow = table1.row(trToShow);
+                console.log(rowToShow)
                 let content = formatPortafolioDetail(newRow);
                 rowToShow.child(content).show();
                 $(trToShow).addClass('dt-hasChild');
@@ -872,11 +1087,13 @@
         }
         let urls = `<div  class="carousel-inner">`;
         let carouselIndicators = `<div class="carousel-indicators">`
-        let imgCount = 0
+        let imgCount = 1
 
         let materiales = `<tbody>`;
         let catalogos = `<tbody>`;
 
+        if(urlsSource.length > 0){
+            let imgCount = 0
         urlsSource.forEach(element => {
             urls+= `<div class="carousel-item ${ imgCount === 0 ? 'active':''  }">
                         <div class="btn-group w-100" role="group" >
@@ -889,7 +1106,13 @@
                         </div>
                     </div>`
             imgCount++
-        });
+            });
+        }
+        else{
+            urls+= `<div class="carousel-item active" style="padding: 50px;">
+                        <button style="display: flex; justify-self: center;" type="button" onclick="aniadirImgClick('${d.IDPTPB.toString()}')" class="btn btn-info">Añadir</button>
+                    </div>`
+        }
 
         for (let index = 0; index < imgCount; index++) {
             carouselIndicators+= `<button type="button" data-bs-target="#${id}" class="${ index === 0 ? 'active':''  }" aria-label="Slide ${index+1}" data-bs-slide-to="${index}" ></button>`
@@ -905,10 +1128,11 @@
         });
 
         urls += `</div>`
+        console.log(urls)
         carouselIndicators += `</div>`
         materiales += `</tbody>`
         catalogos += `</tbody>`
-        return `
+        const r = `
         <div class="row">
        
             <div class="col-sm-4 mb-4 d-flex align-middle">
@@ -968,6 +1192,8 @@
             </div>
         </div>
 `
+console.log(r)
+        return r
     }
     
     function selectMaterial(row) {        
@@ -1019,7 +1245,7 @@
         }
         
     });
-$('#materiales').on("select2:unselect", function (e) {
+    $('#materiales').on("select2:unselect", function (e) {
         
         const resultado = materialSeleccion.find(item => item.id === e.params.data.id);
         
@@ -1054,6 +1280,16 @@ $('#materiales').on("select2:unselect", function (e) {
         if(codigoPais){
             getDepartamentos(codigoPais)
         }
+    }
+    function sendCliente(row){
+        const tr = $(row).closest('tr');
+        const rowData = tableClie.row(tr).data();
+        
+        $('#clieId').val(rowData.MAENU3 + '_' + rowData.MAEC19);
+        $('#cliente').val(rowData.MAENO4);
+        
+        $('#modalClientes').modal('hide');
+        $('#modalForm').modal('show');
     }
     function materialesChange(){
         const $selectMateriales = $('#materiales')
@@ -1133,15 +1369,17 @@ $('#materiales').on("select2:unselect", function (e) {
 
                 const id            = idEditar
                 const materiales    = materialSeleccion.map(item=> item.value);
-                const nombre        = $("#nombre").val()
+                const cliente        = $("#cliente").val()
+                const nombre       = $("#nombre").val()
+                const codigoCliente = $("#clieId").val() + "_" + nombre
                 const pais          = $("#pais").val()
                 const departamento  = $("#departamento").val();
                 const ciudad        = $("#ciudad").val();
                 const categoria     = $("#categoria").val();
-                const areaAncho     = $("#area-ancho").val()
-                const areaAlto      = $("#area-alto").val()
-                const margenAncho   = $("#margen-ancho").val()
-                const margenAlto    = $("#margen-alto").val()
+                const areaAncho     = Math.max(1, parseInt($("#area-ancho").val()) || 1)
+                const areaAlto      = Math.max(1, parseInt($("#area-alto").val()) || 1)
+                const margenAncho   = Math.max(1, parseInt($("#margen-ancho").val()) || 1)
+                const margenAlto    = Math.max(1, parseInt($("#margen-alto").val()) || 1)
                 const orientacion   = $("input[name='orientacion']:checked").val();
                 const tipoCambio    = $("input[name='cambio']:checked").val();
                 const cantidad      = $("#cantidad").val();
@@ -1150,7 +1388,7 @@ $('#materiales').on("select2:unselect", function (e) {
                 const valores = {
                     "id": id,
                     "materiales": materiales,
-                    "nombre":nombre,
+                    "nombre":codigoCliente,
                     "pais":pais,
                     "departamento":departamento,
                     "ciudad":ciudad,

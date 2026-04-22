@@ -1,4 +1,16 @@
 <?php
+
+
+$dominioActual = $_SERVER['HTTP_HOST'];
+
+
+if ($dominioActual === 'https://programalealtad.lovable.com.hn') {
+    header("Location: http://172.16.15.20:4200/formularios/programalealtad/1");
+    exit();
+}
+
+echo "Dominio actual: " . $dominioActual;
+
 session_set_cookie_params([
   'lifetime' => 604800, // 7 días en segundos
   'path' => '/',
@@ -58,6 +70,7 @@ if ($code == 200) {
   $_SESSION['PROVE2'] = $registros[0]['data'][0]['PROVE2'];
   $_SESSION['PERCXP'] = $registros[0]['data'][0]['PERCXP'];
   $_SESSION['PERFAC'] = $registros[0]['data'][0]['PERFAC'];
+  $_SESSION['PERREQ'] = $registros[0]['data'][0]['PERREQ'];
 }
 
 // Cerrar la conexión cURL

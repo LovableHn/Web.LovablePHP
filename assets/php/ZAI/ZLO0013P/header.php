@@ -473,7 +473,7 @@
             opacity: 1;
         }
 
-    </style>
+    </style>  </style>
 </head>
 
 <body>

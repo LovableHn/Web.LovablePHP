@@ -293,7 +293,6 @@
                     });
                 }
             });
-            const usuario = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
             fetch(`/API.LovablePHP/ZLO0015P/ListTiendas/?user=${usuario}`)
                 .then((response) => response.json())
                 .then((data) => {

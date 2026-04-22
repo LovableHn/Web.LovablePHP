@@ -1035,6 +1035,7 @@
         fetch(url)
           .then(response => response.json())
           .then(data => {
+            console.log(data);
             if (data.code == 200) {
               $(`#lblCia2${k}`).text($("#cbbAgrup").find('option:selected').text());
               const responseData = data.data;
@@ -1377,14 +1378,22 @@
                           <td class="border border-0 text-start fs12 w16"></td></tr>`);
                 });
               }
-            });
-        } else {
+              else {
           $(`#${id}`).empty();
           icon.removeClass('fa-caret-down');
           icon.addClass('fa-caret-right');
         }
+        });
+        }else {
+          $(`#${id}`).empty();
+          icon.removeClass('fa-caret-down');
+          icon.addClass('fa-caret-right');
+        } 
       } else {
-      }
+          $(`#${id}`).empty();
+          icon.removeClass('fa-caret-down');
+          icon.addClass('fa-caret-right');
+        }
     }
 
     async function showClients() {

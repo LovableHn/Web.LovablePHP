@@ -87,16 +87,35 @@
     let ck = 0;
     let options = "";
     let urlTable = "";
-    document.addEventListener('DOMContentLoaded', function () {
+    let permisosREQ = 'N';
+    
+    const basePortalUrl =
+      window.location.protocol === "https:"
+        ? "https://portal.lovable.com.hn"
+        : "http://172.16.15.20";
+    document.addEventListener('DOMContentLoaded', async function () {
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      if (user == 'MARVIN') {
-        displaDiv.classList.remove('d-none');
+      
+      // Obtener permisos desde la API
+      try {
+        const response = await fetch(`/API.LovablePHP/Users/FIND/?codusu=${user}`);
+        const data = await response.json();
+        permisosREQ = data.data[0].PERREQ || '';
+        const permNum = parseInt(permisosREQ, 10);
+        if ([4, 5, 6, 7].indexOf(permNum) !== -1) {
+          displaDiv.classList.remove('d-none');
+        }
+      } catch (error) {
+        console.error('Error al obtener permisos:', error);
       }
-      isRecib.addEventListener('change', function () {
-        ck1 = (isAdmin.checked) ? 1 : 0;
-        ck2 = (this.checked) ? 1 : 0;
+      $('#isRecib').on('change', function () {
+        ck1 = ($('#isAdmin').is(':checked')) ? 1 : 0;
+        ck2 = ($(this).is(':checked')) ? 1 : 0;
         urlTable = "/API.LovablePHP/ZLO0032P/List/?hora=" + ck1 + "&fecha=" + ck2;
-        table.ajax.url(urlTable).load();
+        // Recargar tabla para actualizar el formato de "Recibido por"
+        if (table) {
+          table.ajax.url(urlTable).load(null, false);
+        }
       });
       isAdmin.addEventListener('change', function () {
         ck = (this.checked) ? 1 : 0;
@@ -111,7 +130,13 @@
         box1.innerHTML =
           `<input id="imagen" type="file" class="form-control" >`;
         document.getElementById('nreq').value = '';
-        document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+        
+        const hoy = new Date();
+        const yyyy = hoy.getFullYear();
+        const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+        const dd = String(hoy.getDate()).padStart(2, '0');
+
+        document.getElementById('fecha').value = `${yyyy}-${mm}-${dd}`;
         document.getElementById('descrp').value = '';
         document.getElementById('soli').value = '';
         document.getElementById('depa_flexselect').value = '';
@@ -121,7 +146,7 @@
         document.getElementById('isrepet').checked = false;
         $('#reqModal').modal('show');
       });
-      fetch("/API.LOVABLEPHP/ZLO0015P/ListDepas/")
+      fetch("/API.LOVABLEPHP/ZLO0015P/ListDepasaActivas/")
         .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
         .then((data) => {
           if (data.code == 200) {
@@ -138,7 +163,7 @@
 
       $('#mainTable thead th').each(function () {
         var title = $(this).text();
-        if (title != 'Acciones' && title != 'Estado' && title != 'Departamento' && title != 'Fecha entregado') {
+        if (title != 'Acciones' && title != 'Estado' && title != 'Departamento' && title != 'Fecha entregado' && title != 'Fecha Recibida') {
           $(this).html(title + '<br /><input type="text" placeholder="Buscar..." class="form-control mt-2"/>');
         } else {
           if (title == 'Fecha entregado') {
@@ -146,19 +171,25 @@
               `<br /> <input type="text" placeholder="Buscar..." class="form-control mt-2"  id="FechasDocs" onclick="showRange()"/>`
             );
           } else if (title == 'Departamento') {
-             fetch("/API.LOVABLEPHP/ZLO0015P/ListDepas/")
+             fetch("/API.LOVABLEPHP/ZLO0015P/ListDepasaActivas/")
             .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
             .then((data) => {
               if (data.code == 200) {
                 departamentos = data.data;
+                const valuesVistos = new Set();
+                let optionsDepa = '';
                 departamentos.forEach(depa => {
-                  options += `<option value="${depa.SECDEP + '-' + depa.SECCOD}">${depa.SECDES}</option>`;
+                  const value = depa.SECDEP + '-' + depa.SECCOD;
+                  if (!valuesVistos.has(value)) {
+                    valuesVistos.add(value);
+                    optionsDepa += `<option value="${value}">${depa.SECDES}</option>`;
+                  }
                 });
                  $(this).html(title + `<br />  <select id="srcDepa" class="form-select mt-1">
                                             <option value=""></option>
                                         </select>
                                        `);
-                $("#srcDepa").append(options);
+                $("#srcDepa").append(optionsDepa);
                 $("#srcDepa").flexselect();
                 $("#srcDepa").on('change', function () {
                   table.column(5).search(this.value).draw();
@@ -239,6 +270,10 @@
           {
             "data": null,
             "render": function (data, type, row) {
+              let mostrarRecibidos = $('#isRecib').is(':checked');
+              if (mostrarRecibidos && data.FECREC) {
+                return data.USUREC + ' - ' + formatFecha(data.FECREC, 2) + '<br>' + formatHora(data.HORREC);
+              }
               return data.USUREC + '<br>' + formatHora(data.HORREC);
             },
           },
@@ -246,77 +281,29 @@
             "data": null,
             className: 'text-center',
             "render": function (data, type, row) {
-              let buttons = '';
-              switch (user) {
-                case 'MARVIN':
-                  if (row.IMAGEN == '') {
-                    buttons = `<div class="dropdown text-end">
-                                    <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end" style="">
-                                        <a class="dropdown-item fw-bold" onclick="checkReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Marcar recibido &nbsp;&nbsp;<i class="fa-solid fa-square-check"></i></a>
-                                        <a class="dropdown-item fw-bold" onclick="findReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Editar <i class="fa-solid fa-pen-to-square"></i></a>
-                                        <a class="dropdown-item fw-bold text-danger" onclick="deleteConfirm('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Eliminar <i class="fa-solid fa-trash"></i></a>
-                                    </div>
-                                </div>`;
-                  } else {
-                    buttons = `<div class="dropdown text-end">
-                                    <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end" style="">
-                                        <a class="dropdown-item fw-bold" onclick="checkReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Marcar recibido &nbsp;&nbsp;<i class="fa-solid fa-square-check"></i></a>
-                                        <a class="dropdown-item fw-bold" onclick="showImg('${data.IMAGEN}','${data.FECGRA}','${data.HORGRA}','${data.USUREC}','${data.FECREC}','${data.HORREC}','${data.ESTADO}')">Ver imagen <i class="fa-solid fa-images"></i></a>
-                                        <a class="dropdown-item fw-bold" onclick="findReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Editar <i class="fa-solid fa-pen-to-square"></i></a>
-                                        <a class="dropdown-item fw-bold text-danger" onclick="deleteConfirm('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Eliminar <i class="fa-solid fa-trash"></i></a>
-                                    </div>
-                                </div>`;
-                  }
-                  break;
-                default:
-                  if (row.IMAGEN == '') {
-                    if (row.ESTADO == 0) {
-                      buttons = `<div class="dropdown text-end">
-                                    <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end" style="">
-                                        <a class="dropdown-item fw-bold" onclick="checkReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Marcar recibido &nbsp;&nbsp;<i class="fa-solid fa-square-check"></i></a>
-                                    </div>
-                                </div>`;
-                    }
-                  } else {
-                    if (row.ESTADO == 0) {
-                      buttons = `<div class="dropdown text-end">
-                                    <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end" style="">
-                                        <a class="dropdown-item fw-bold" onclick="checkReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Marcar recibido &nbsp;&nbsp;<i class="fa-solid fa-square-check"></i></a>
-                                        <a class="dropdown-item fw-bold" onclick="showImg('${data.IMAGEN}','${data.FECGRA}','${data.HORGRA}','${data.USUREC}','${data.FECREC}','${data.HORREC}','${data.ESTADO}')">Ver imagen <i class="fa-solid fa-images"></i></a>
-                                    </div>
-                                </div>`;
-                    } else {
-                      buttons = `<div class="dropdown text-end">
-                                    <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true"
-                                        aria-expanded="false">
-                                        <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
-                                    </button>
-                                    <div class="dropdown-menu dropdown-menu-end" style="">
-                                        <a class="dropdown-item fw-bold" onclick="showImg('${data.IMAGEN}','${data.FECGRA}','${data.HORGRA}','${data.USUREC}','${data.FECREC}','${data.HORREC}','${data.ESTADO}')">Ver imagen <i class="fa-solid fa-images"></i></a>
-                                    </div>
-                                </div>`;
-                    }
-                  }
+              const perm = parseInt(permisosREQ, 10) || 0;
+              const puedeEditar = [2, 3, 6, 7].indexOf(perm) !== -1;
+              const puedeEliminar = [1, 3, 5, 7].indexOf(perm) !== -1;
+              const tieneImagen = row.IMAGEN && row.IMAGEN !== '';
 
-                  break;
+              let items = [];
+              items.push(`<a class="dropdown-item fw-bold" onclick="checkReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Marcar recibido &nbsp;&nbsp;<i class="fa-solid fa-square-check"></i></a>`);
+              if (tieneImagen) {
+                items.push(`<a class="dropdown-item fw-bold" onclick="showImg('${data.IMAGEN}','${data.FECGRA}','${data.HORGRA}','${data.USUREC}','${data.FECREC}','${data.HORREC}','${data.ESTADO}')">Ver imagen <i class="fa-solid fa-images"></i></a>`);
+              }
+              if (puedeEditar) {
+                items.push(`<a class="dropdown-item fw-bold" onclick="findReq('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Editar <i class="fa-solid fa-pen-to-square"></i></a>`);
+              }
+              if (puedeEliminar) {
+                items.push(`<a class="dropdown-item fw-bold text-danger" onclick="deleteConfirm('${data.NUMREQ}','${data.FECGRA}','${data.HORGRA}')">Eliminar <i class="fa-solid fa-trash"></i></a>`);
               }
 
+              const buttons = `<div class="dropdown text-end">
+                <button class="btn btn-light p-1" type="button" data-coreui-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class="fa-solid fa-ellipsis-vertical fs-5"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">${items.join('')}</div>
+              </div>`;
               return buttons;
             },
           },
@@ -333,7 +320,6 @@
           ],
           dom: 'tip',
         });
-
 
       }, 50);
       $('#mainTable thead input').not('#srcDepa_flexselect').on('keyup', function () {
@@ -465,7 +451,7 @@
         if (data.code == 200) {
           $('#mainTable').DataTable().ajax.reload();
         } else {
-          console.log(data.message);
+          console.error(data.message);
         }
       });
     }
@@ -497,13 +483,14 @@
           document.getElementById('descrp').value = req.DESCRP;
           document.getElementById('soli').value = req.USUARI;
           document.getElementById('depa').value = req.CODDEP + '-' + req.CODSEC;
+          document.getElementById('depa_flexselect').value = document.getElementById('depa').options[document.getElementById('depa').selectedIndex].text;
           document.getElementById('entrega').value = req.ENTREG;
           document.getElementById('recibi').value = req.USUREC;
           document.getElementById('isrepet').checked = (req.ESREPE == 1) ? true : false;
           if (req.IMAGEN != '') {
             if (req.IMAGEN.includes('pdf')) {
               let pdf = document.createElement('embed');
-              pdf.src = `https://portal.lovable.com.hn${req.IMAGEN}`;
+              pdf.src = `${basePortalUrl}${req.IMAGEN}`;
               pdf.style.width = '100%';
               pdf.style.height = '70vh';
               box1.innerHTML = ``;
@@ -516,7 +503,7 @@
               imgUrl.value = req.IMAGEN;
             } else {
               let img = document.createElement('img');
-              img.src = `https://portal.lovable.com.hn${req.IMAGEN}`;
+              img.src = `${basePortalUrl}${req.IMAGEN}`;
               img.style.width = '100%';
               img.style.height = '100%';
               box1.innerHTML = ``;
@@ -695,14 +682,14 @@
       horaGra.innerHTML = hora;
       if (imagen.includes('pdf')) {
         let pdf = document.createElement('embed');
-        pdf.src = `https://portal.lovable.com.hn${imagen}`;
+        pdf.src = `${basePortalUrl}${imagen}`;
         pdf.style.width = '100%';
         pdf.style.height = '70vh';
         box2.innerHTML = '';
         box2.appendChild(pdf);
       } else {
         let img = document.createElement('img');
-        img.src = `https://portal.lovable.com.hn${imagen}`;
+        img.src = `${basePortalUrl}${imagen}`;
         img.style.width = '100%';
         img.style.height = '70vh';
         box2.innerHTML = '';

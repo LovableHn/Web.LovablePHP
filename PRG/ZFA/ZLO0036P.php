@@ -105,14 +105,14 @@
           <div class="col-12 mt-3">
             <div id="carouselExample" class="carousel slide">
               <div class="carousel-inner">
-                <div class="carousel-item active" >
+                <div class="carousel-item active">
                   <figure class="highcharts-figure d-block w-75 mx-auto">
                     <div id="container" class="highcharts-dark text-white Math.rounded"
                       style="height:500px !important;">
                     </div>
                   </figure>
                 </div>
-                <div class="carousel-item" >
+                <div class="carousel-item">
                   <figure class="highcharts-figure d-block w-75 mx-auto">
                     <div id="container2" class="highcharts-dark text-white Math.rounded"
                       style="height:500px !important;">
@@ -181,16 +181,15 @@
     let table = null;
     let optionSelected = 0
     let urlTable = "";
-    
-    function conseguirPermiso(){
-      fetch(`/API.LovablePHP/PruebasP/Permisos/?id=<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>`)
-      .then(response => response.json())
-      .then(data => {
-        tienePermiso = data.data
-      })
+
+    function conseguirPermiso() {
+      fetch(`/API.LovablePHP/PruebasP/Permisos/?id=<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>`)
+        .then(response => response.json())
+        .then(data => {
+          tienePermiso = data.data
+        })
     }
     conseguirPermiso();
-    const usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
     let chart1 = null;
     let chart2 = null;
     let labelsData = [];
@@ -200,7 +199,7 @@
     let data4 = [];
     let cias = 0;
     $(document).ready(() => {
-      
+
       const buttons = document.querySelectorAll('.btn-check');
       buttons.forEach(button => {
         button.addEventListener('click', () => {
@@ -257,7 +256,6 @@
         plugins: ["RangePlugin"]
       });
       let optgroups = ``;
-      let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
       const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";
       fetch(urlVal).then(response => response.json()).then(data => {
         if (data.code == 200) {
@@ -346,13 +344,13 @@
         optionSelected = tab
         chargeTable(d1ini, d1fin, d2ini, d2fin, usuario, tab);
       });
-      
+
       $(".carousel-control-next-icon, .carousel-control-prev-icon").css({
         "filter": "invert(1)" // convierte el SVG a blanco
       });
     });
 
-    
+
 
 
     function chargeTable(d1ini, d1fin, d2ini, d2fin, usuario, option) {
@@ -370,11 +368,11 @@
           endpoint = "List"
           $(".textSpan").text("Ventas");
           break;
-      }     
+      }
       cias = $("#cbbPais").val();
       urlTable =
         `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}&pvalor=${tienePermiso}`;
-        const columns = [{
+      const columns = [{
         "data": "COMDES"
       },
       {
@@ -489,7 +487,7 @@
           title: 'ReporteVentas',
           messageTop: ' ',
           exportOptions: {
-            columns: (option == 1 || option == 2) ? [0, 2, 3, 4, 5] : (tienePermiso) ? [0, 1, 2, 3, 4, 5]: [0, 5]
+            columns: (option == 1 || option == 2) ? [0, 2, 3, 4, 5] : (tienePermiso) ? [0, 1, 2, 3, 4, 5] : [0, 5]
           },
           customize: function (xlsx) {
             var sheet = xlsx.xl.worksheets['sheet1.xml'];
@@ -635,7 +633,9 @@
               .reduce(function (a, b) {
                 return a + b;
               }, 0);
-            $(api.column(1).footer()).html('D');
+            var monedaSeleccionada = document.querySelector('input[name="btnradio"]:checked');
+            var monedaTexto = (monedaSeleccionada && monedaSeleccionada.id === 'btnradio4') ? 'L' : 'D';
+            $(api.column(1).footer()).html(monedaTexto);
             $(api.column(2).footer()).html(parseFloat(total1).toLocaleString('es-419', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
@@ -974,7 +974,9 @@
               .reduce(function (a, b) {
                 return a + b;
               }, 0);
-            $(api.column(1).footer()).html('D');
+            var monedaSeleccionada = document.querySelector('input[name="btnradio"]:checked');
+            var monedaTexto = (monedaSeleccionada && monedaSeleccionada.id === 'btnradio4') ? 'L' : 'D';
+            $(api.column(1).footer()).html(monedaTexto);
             $(api.column(2).footer()).html(parseFloat(total1).toLocaleString('es-419', {
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
@@ -1012,7 +1014,7 @@
           }, 500);
         }
       });
-      chargeChart(d1ini, d1fin, d2ini, d2fin, usuario, option)      
+      chargeChart(d1ini, d1fin, d2ini, d2fin, usuario, option)
 
     }
 
@@ -1029,7 +1031,7 @@
       setCookie("d2fin", d2fin, 1);
       setCookie("paises", $("#cbbPais").val(), 1);
       const option = document.querySelector('input[name="btnradio"]:checked').id;
-      
+
       optionSelected = option.replace('btnradio', '')
       rechargeTable(d1ini, d1fin, d2ini, d2fin, usuario, optionSelected);
     }
@@ -1061,9 +1063,9 @@
       cias = $("#cbbPais").val();
       urlTable =
         `/API.LovablePHP/ZLO0035P/${endpoint}/?d1ini=${d1ini}&d1fin=${d1fin}&d2ini=${d2ini}&d2fin=${d2fin}&usuario=${usuario}&case=${option}&cia=${cias}&pvalor=${tienePermiso}`;
-        
+
       fetch(urlTable)
-        . then(response => response.json())
+        .then(response => response.json())
         .then(data => {
           if (data.code == 200) {
             labelsData = [];
@@ -1315,7 +1317,7 @@
           }
         });
     }
-    function ajustarAPermiso () {
+    function ajustarAPermiso() {
       const cellAjustar = [1, 2, 3, 4];
       const tabsAjustar = ["3", "4"];
       const esPermitido = tabsAjustar.includes(optionSelected);
@@ -1329,88 +1331,88 @@
       table.columns.adjust()
     }
 
-// Función para controlar el carousel según permiso
-function ajustarCarousel(esPermitido) {
-    const carousel = $("#carouselExample")[0];// Evita errores si no existe
+    // Función para controlar el carousel según permiso
+    function ajustarCarousel(esPermitido) {
+      const carousel = $("#carouselExample")[0];// Evita errores si no existe
 
-    const items = carousel.querySelectorAll(".carousel-item");
+      const items = carousel.querySelectorAll(".carousel-item");
 
-    // Mostrar solo el segundo slide (índice 1)
-    items.forEach((item, index) => {
+      // Mostrar solo el segundo slide (índice 1)
+      items.forEach((item, index) => {
         item.style.display = (index === 1) ? "" : "none";
         item.classList.toggle("active", index === 1);
-    });
-    carousel.querySelectorAll(".carousel-control-prev, .carousel-control-next")
-        .forEach(btn => btn.style.display = "none"); 
+      });
+      carousel.querySelectorAll(".carousel-control-prev, .carousel-control-next")
+        .forEach(btn => btn.style.display = "none");
 
-    if (!esPermitido || tienePermiso) {
+      if (!esPermitido || tienePermiso) {
         // Mostrar todos los slides
         items.forEach(item => {
-            item.style.display = "";
-            item.classList.remove("active");
+          item.style.display = "";
+          item.classList.remove("active");
         });
         items[0].classList.add("active"); // Primer slide activo
         carousel.querySelectorAll(".carousel-control-prev, .carousel-control-next")
-            .forEach(btn => btn.style.display = "");
-    } 
-}
+          .forEach(btn => btn.style.display = "");
+      }
+    }
 
-// Función para ocultar/mostrar columnas de la tabla
-function ajustarTabla(columnas, esPermitido) {
-    columnas.forEach(cell => {  
+    // Función para ocultar/mostrar columnas de la tabla
+    function ajustarTabla(columnas, esPermitido) {
+      columnas.forEach(cell => {
         const cells = table.cells(null, cell).nodes();
         const column = table.column(cell);
 
         if (!esPermitido || tienePermiso) {
-            $(column.header()).css("display","");
-            $(cells).css("display","");
-            $("#table-foot").css("display","");
+          $(column.header()).css("display", "");
+          $(cells).css("display", "");
+          $("#table-foot").css("display", "");
         } else {
-            $(column.header()).css("display","none");
-            $(cells).css("display","none");
-            $("#table-foot").css("display","none");
+          $(column.header()).css("display", "none");
+          $(cells).css("display", "none");
+          $("#table-foot").css("display", "none");
         }
-    });       
-    const allCells = [0, 1, 2, 3, 4,5];
-    if (!esPermitido || tienePermiso) {
-      document.getElementById("table-data").style.width = "100%";
-      allCells.forEach(cell => {
-        const cells = table.cells(null, cell).nodes();
-        const column = table.column(cell);
-        $(cells).css("display","none");
-        $(column.header()).css("display","none");
-        
-        setTimeout(() => {
-          $(cells).css("display","");
-          $(column.header()).css("display","");
-        }, 10);
       });
+      const allCells = [0, 1, 2, 3, 4, 5];
+      if (!esPermitido || tienePermiso) {
+        document.getElementById("table-data").style.width = "100%";
+        allCells.forEach(cell => {
+          const cells = table.cells(null, cell).nodes();
+          const column = table.column(cell);
+          $(cells).css("display", "none");
+          $(column.header()).css("display", "none");
+
+          setTimeout(() => {
+            $(cells).css("display", "");
+            $(column.header()).css("display", "");
+          }, 10);
+        });
+      }
+      else {
+        document.getElementById("table-data").style.width = "55%";
+      }
     }
-    else{
-      document.getElementById("table-data").style.width = "55%";
-    }
-} 
 
 
-let typedBuffer = '';
-const triggerPhrase = 'hola';
+    let typedBuffer = '';
+    const triggerPhrase = 'hola';
 
-// Escuchar las teclas globalmente
-document.addEventListener('keydown', function(e) {
-  // Evitar teclas como Shift, Ctrl, Alt
-  if (e.key.length === 1) {
-    typedBuffer += e.key.toLowerCase();//
-    // Limitar el buffer a largo de la frase
-    if (typedBuffer.length > triggerPhrase.length) {
-      typedBuffer = typedBuffer.slice(-triggerPhrase.length);
-    }//
-    if (typedBuffer === triggerPhrase) {
-      typedBuffer = ''; // Reiniciar buffer
-    }
-  }
-});
+    // Escuchar las teclas globalmente
+    document.addEventListener('keydown', function (e) {
+      // Evitar teclas como Shift, Ctrl, Alt
+      if (e.key.length === 1) {
+        typedBuffer += e.key.toLowerCase();//
+        // Limitar el buffer a largo de la frase
+        if (typedBuffer.length > triggerPhrase.length) {
+          typedBuffer = typedBuffer.slice(-triggerPhrase.length);
+        }//
+        if (typedBuffer === triggerPhrase) {
+          typedBuffer = ''; // Reiniciar buffer
+        }
+      }
+    });
 
-</script>
+  </script>
 </body>
 
 </html>

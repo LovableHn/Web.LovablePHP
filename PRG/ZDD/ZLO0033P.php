@@ -109,11 +109,20 @@
     let ck = 0;
     let options = "";
     let urlTable = "";
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', async function () {
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      perfac = "<?php echo isset($_SESSION['PERFAC']) ? $_SESSION['PERFAC'] : ''; ?>";
-      if (perfac == 'S') {
-        displaDiv.classList.remove('d-none');
+      
+      // Obtener permisos desde la API
+      try {
+        const response = await fetch(`/API.LovablePHP/Users/FIND/?codusu=${user}`);
+        const data = await response.json();
+        let permisosFAC = data.data[0].PERFAC || '';
+        console.log(permisosFAC);
+        if (permisosFAC == 'S') {
+          displaDiv.classList.remove('d-none');
+        }
+      } catch (error) {
+        console.error('Error al obtener permisos:', error);
       }
       isRecib.addEventListener('change', function () {
         ck1 = (isAdmin.checked) ? 1 : 0;
@@ -148,7 +157,12 @@
           `<input id="imagen" type="file" class="form-control" >`;
         document.getElementById('nreq').value = '';
         document.getElementById('orden').value = '';
-        document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+        const hoy = new Date();
+        const yyyy = hoy.getFullYear();
+        const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+        const dd = String(hoy.getDate()).padStart(2, '0');
+
+        document.getElementById('fecha').value = `${yyyy}-${mm}-${dd}`;
         document.getElementById('descrp').value = '';
         document.getElementById('entrega').value = "<?php echo isset($_SESSION['NOMUSU']) ? $_SESSION['NOMUSU'] : ''; ?>";
         document.getElementById('recibi').value = '';

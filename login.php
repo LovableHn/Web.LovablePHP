@@ -6,8 +6,8 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
   <title>Lovable - Inicio Sesión</title>
-  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico?v=<?php echo time(); ?>">
+  <link href="assets/css/style.css?v=<?php echo time(); ?>" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/login/style.css">
 </head>
 
@@ -21,7 +21,7 @@
     session_start();
   }*/
   ?>
-  
+
   <div class="container-fluid  m-0">
     <div class="row no-gutter">
       <div class="col-md-6">
@@ -87,17 +87,42 @@
   </div>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
+    const bgImages = Array.from(document.querySelectorAll('[id^="bg-image"]'));
+    let current = 0;
+    function nextBg() {
+      bgImages.forEach((img, i) => img.classList.toggle("d-none", i !== current));
+      current = (current + 1) % bgImages.length;
+      setTimeout(nextBg, 4000);
+    }
+    nextBg();
+    document.querySelectorAll(".needs-validation").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+          const err = document.getElementById("Labelerror");
+          if (err) err.remove();
+        }
+        form.classList.add("was-validated");
+      });
+    });
+    function uppercase(el) {
+      el.value = el.value.toUpperCase();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
       var val = "<?php echo isset($_SESSION["val"]) ? $_SESSION["val"] : ""; ?>";
       if (val == "2" && $("#user").val() != ' ' && $("#password").val() != ' ') {
         $("#Labelerror").append("El usuario y/o la contraseña son incorrectos.");
-        <?php session_destroy(); ?>
+        <?php
+        if (session_status() === PHP_SESSION_ACTIVE) {
+          session_destroy();
+        } ?>
       } else {
         $('#Labelerror').empty();
       }
     });
   </script>
-  <script src="assets/js/Login/script.js"></script>
 </body>
 
 </html>

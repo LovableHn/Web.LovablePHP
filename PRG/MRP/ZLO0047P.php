@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 </head>
 
 <body>
@@ -38,8 +39,10 @@
         </div>
         <div class="mx-h bg-white table-responsive px-3">
             <div class="d-flex justify-content-between">
-                <div>
-                    <h6 class="mt-3"><b>**Clic sobre la flecha para ver el detalle**</b></h6>
+
+                <div class="mt-3">
+                    <h6><b>**Clic sobre el signo mas (+) para ver el detalle**</b></h6>
+                    <h6><b>**Doble clic sobre alguna fila para ver la recepción de documentos**</b></h6>
                 </div>
                 <div>
                     <button data-bs-toggle="modal" data-bs-target="#filterModal"
@@ -48,9 +51,18 @@
                         Filtro</button>
                 </div>
             </div>
-            <button class="btn btn-success text-light fs-6 my-2" id="btnExport">
-                <i class="fa-solid fa-file-excel"></i> <b>Enviar a Excel</b>
-            </button>
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <button class="btn btn-success text-light fs-6 my-2" id="btnExport">
+                    <i class="fa-solid fa-file-excel"></i> <b>Enviar a Excel</b>
+                </button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <label for="ckShowDoc" class="form-label m-0" style="white-space: nowrap;">Incluir
+                        Documentos?</label>
+                    <div class="form-check form-switch fs-4 m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="ckShowDoc">
+                    </div>
+                </div>
+            </div>
             <table class="table stripe table-hover" id="table">
                 <thead class="sticky-top bg-white">
                     <tr>
@@ -58,10 +70,14 @@
                         <th>Orden</th>
                         <th>Incoterm</th>
                         <th>Proveedor</th>
+                        <th>Terminos y condiciones</th>
                         <th>País</th>
                         <th>Fecha</th>
                         <th>Valor</th>
+                        <th>Estilo Lovable</th>
+                        <th>Condiciones de pago</th>
                         <th>Días pend. entrega</th>
+                        <th>LeadTime</th>
                         <th>Lead time Real</th>
                         <th>% Recibido</th>
                         <th>Pagos Realizados</th>
@@ -91,7 +107,7 @@
                     <h1 class="modal-title fs-5" id="filterModalLabel">Filtro</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body " style="overflow-y: auto; max-height: 700px;">
                     <div class="row">
                         <div class="col-12 mb-2">
                             <div class="row align-middle">
@@ -181,6 +197,7 @@
                                 <div class="col-12 col-lg-9">
                                     <select class="form-select" id="cbbPais">
                                         <option value="0">Todos</option>
+                                        <option value="E">Extranjero</option>
                                     </select>
                                 </div>
                             </div>
@@ -194,6 +211,35 @@
                                     <select class="form-select" id="cbbIncoterm">
                                         <option value="T">Todos</option>
                                     </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <div class="row align-middle">
+                                <div class="col-12 col-lg-3">
+                                    <label class="py-1">Condicion de pago</label>
+                                </div>
+                                <div class="col-12 col-lg-9">
+                                    <select class="form-select" id="cbbCondPago">
+                                        <option value="0">Todos</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <div class="row align-middle">
+                                <div class="col-12 col-lg-3">
+                                    <label class="py-1">Fecha Documentos</label>
+                                </div>
+                                <div class="col-12 col-lg-9">
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="ckFechaDoc">
+                                        <label class="form-check-label" for="ckFechaDoc">
+                                            Filtrar por fecha
+                                        </label>
+                                    </div>
+                                    <input type="text" id="txtFechaDoc" class="form-control"
+                                        placeholder="Seleccionar rango de fechas" disabled>
                                 </div>
                             </div>
                         </div>
@@ -255,6 +301,14 @@
                                         <input class="form-check-input" type="checkbox" value="" id="ck6">
                                     </div>
                                 </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <label class="form-check-label mt-1" for="ck14">
+                                            Ordenes con pagos completos
+                                        </label>
+                                        <input class="form-check-input" type="checkbox" value="" id="ck14">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-12 col-lg-6 mb-2">
@@ -310,9 +364,17 @@
                                 <div class="col-12">
                                     <div class="form-check">
                                         <label class="form-check-label mt-1" for="ck12">
-                                            Ordenes Pendientes de Venir
+                                            Ordenes Pendientes de Venir (abiertas)
                                         </label>
                                         <input class="form-check-input" type="checkbox" value="" id="ck12">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <label class="form-check-label mt-1" for="ck13">
+                                            Ordenes sin saldo pendiente (cerrada)
+                                        </label>
+                                        <input class="form-check-input" type="checkbox" value="" id="ck13">
                                     </div>
                                 </div>
                             </div>
@@ -353,6 +415,63 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modalRecepcion" tabindex="-1" aria-hidden="true" aria-labelledby="exampleModalLabel">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="model-title fs-5">Recepcion de Documentos</h1>
+                    <button type="button" class="btn-close" onclick="$('#modalRecepcion').modal('hide')"></button>
+                </div>
+                <div class="modal-body" style="overflow-y: auto;">
+                    <div class="table-container mt-3" style="width:100%">
+                        <table id="tbRecepcion" class="table stripe table-hover" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th>Numero de Recepcion</th>
+                                    <th>Tipo de Transaccion</th>
+                                    <th>Numero de Material</th>
+                                    <th>Ancho</th>
+                                    <th>Color</th>
+                                    <th>Unidad Medida</th>
+                                    <th>Cantidad</th>
+                                    <th>Costo Unit</th>
+                                    <th>Proveedor</th>
+                                    <th>Usuario</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Estilos -->
+    <div class="modal fade" id="modalEstilos" tabindex="-1" aria-labelledby="modalEstilosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalEstilosLabel">Estilos de la Orden</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-2">Orden: <strong id="modalEstilosOrden"></strong></p>
+                    <ul id="modalEstilosList" class="list-group">
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
     <script>
         const cbbAno = document.getElementById('cbbAno');
         const cbbApl = document.getElementById('cbbApl');
@@ -362,6 +481,7 @@
         const cbbEstado = document.getElementById('cbbEstado');
         const cbbPais = document.getElementById('cbbPais');
         const cbbIncoterm = document.getElementById('cbbIncoterm');
+        const cbbCondPago = document.getElementById('cbbCondPago');
         const txtFactura = document.getElementById('txtFactura');
         const ck1 = document.getElementById('ck1');
         const ck2 = document.getElementById('ck2');
@@ -375,40 +495,24 @@
         const ck10 = document.getElementById('ck10');
         const ck11 = document.getElementById('ck11');
         const ck12 = document.getElementById('ck12');
+        const ck13 = document.getElementById('ck13');
+        const ck14 = document.getElementById('ck14');
+        const ckShowDoc = document.getElementById('ckShowDoc');
         const cbbNacio = document.getElementById('cbbNacio');
+        const ckFechaDoc = document.getElementById('ckFechaDoc');
         const currentYear = new Date().getFullYear();
         let cont = 0;
         let retryRequest = false;
         let dStart = 0;
+
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+
+        const basePortalUrl =
+            window.location.protocol === "https:"
+                ? "https://portal.lovable.com.hn"
+                : "http://172.16.15.20";
         document.getElementById('btnExport').addEventListener('click', () => {
-            console.log(JSON.stringify({
-                "draw": 1,
-                "start": 1,
-                "length": 10000,
-                "columns": [],
-                "year": cbbAno.value,
-                "apl": cbbApl.value,
-                "prov": cbbProv.value,
-                "leadti": ckLeadti.checked ? 1 : 0,
-                "dicre": txtDiCre.value,
-                "estado": cbbEstado.value,
-                "pais": cbbPais.value,
-                "incoterm": cbbIncoterm.value,
-                "factura": txtFactura.value,
-                "ck1": ck1.checked ? 1 : 0,
-                "ck2": ck2.checked ? 1 : 0,
-                "ck3": ck3.checked ? 1 : 0,
-                "ck4": ck4.checked ? 1 : 0,
-                "ck5": ck5.checked ? 1 : 0,
-                "ck6": ck6.checked ? 1 : 0,
-                "ck7": ck7.checked ? 1 : 0,
-                "ck8": ck8.checked ? 1 : 0,
-                "ck9": ck9.checked ? 1 : 0,
-                "ck10": ck10.checked ? 1 : 0,
-                "ck11": ck11.checked ? 1 : 0,
-                "ck12": ck12.checked ? 1 : 0,
-                "nacio": cbbNacio.value
-            }));
             document.getElementById('loaderExcel').classList.remove('d-none');
             fetch('/API.LovablePHP/ZLO0047P/ExportExcel', {
                 method: 'POST',
@@ -416,8 +520,8 @@
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    "draw": 1,
-                    "start": 1,
+                    "draw": 2,
+                    "start": 0,
                     "length": 10000,
                     "columns": [],
                     "year": cbbAno.value,
@@ -428,7 +532,9 @@
                     "estado": cbbEstado.value,
                     "pais": cbbPais.value,
                     "incoterm": cbbIncoterm.value,
+                    "condicion": cbbCondPago.value,
                     "factura": txtFactura.value,
+                    "fechadoc": ckFechaDoc.checked ? document.getElementById('txtFechaDoc').value : '',
                     "ck1": ck1.checked ? 1 : 0,
                     "ck2": ck2.checked ? 1 : 0,
                     "ck3": ck3.checked ? 1 : 0,
@@ -441,6 +547,9 @@
                     "ck10": ck10.checked ? 1 : 0,
                     "ck11": ck11.checked ? 1 : 0,
                     "ck12": ck12.checked ? 1 : 0,
+                    "ck13": ck13.checked ? 1 : 0,
+                    "ck14": ck14.checked ? 1 : 0,
+                    "incDoc": ckShowDoc.checked ? 1 : 0,
                     "nacio": cbbNacio.value
                 })
             })
@@ -567,9 +676,55 @@
 
                 const data = await response.json();
 
+                // Fetch para Materia Prima
+                const resMateriaPrima = await fetch('/API.LovablePHP/ZLO0047P/MateriaPrima', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ order: d.ORDCOM }),
+                });
+
+                let tableMateriaPrima = '';
+                if (resMateriaPrima.ok) {
+                    const dataMateriaPrima = await resMateriaPrima.json();
+                    if (dataMateriaPrima.data && dataMateriaPrima.data.length > 0) {
+                        tableMateriaPrima = `<table class="table table-bordered bg-white">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Materia Prima</th>
+                                    <th class="text-center">Color</th>
+                                    <th class="text-center">Ancho</th>
+                                    <th class="text-center">Ancho 1</th>
+                                    <th class="text-center">Ancho 2</th>
+                                    <th class="text-center">Unidad Medida</th>
+                                    <th class="text-center">Precio Factura</th>
+                                    <th class="text-center">Cantidad Pedida</th>
+                                    <th class="text-center">Cantidad Recibida</th>
+                                </tr>
+                            </thead>
+                            <tbody>`;
+                        dataMateriaPrima.data.forEach((row) => {
+                            const ancho = row.ANCHO || '';
+                            const ancho1 = row.ANCHO_1 || '';
+                            const ancho2 = row.ANCHO_2 || '';
+                            tableMateriaPrima += `<tr>
+                                <td class="text-center">${row.MATERIA_PRIMA || ''}</td>
+                                <td class="text-center">${row.COLOR || ''}</td>
+                                <td class="text-center">${ancho}</td>
+                                <td class="text-center">${ancho1}</td>
+                                <td class="text-center">${ancho2}</td>
+                                <td class="text-center">${row.UNIDAD_MEDIDA || ''}</td>
+                                <td class="text-center">${row.PRECIO_FACTURA || '0'}</td>
+                                <td class="text-center">${row.CANTDIDAD_PEDIDA || '0'}</td>
+                                <td class="text-center">${row.CANTIDAD_RECIBIDA || '0'}</td>
+                            </tr>`;
+                        });
+                        tableMateriaPrima += `</tbody></table>`;
+                    }
+                }
+
                 if (data.code == 200) {
 
-                    let table = '';
+                    let tableNacionalizacion = '';
                     data.data.forEach((row) => {
                         const dataRes = row;
                         const difDiasSal = diferenciaDias(dataRes.FECORI, dataRes.FECOR1);
@@ -579,7 +734,7 @@
                         const difDiasTran = parseInt(dataRes.DIATRA) - parseInt(dataRes.DIATR1);
                         const difDiasPuer = parseInt(dataRes.DIAPUE) - parseInt(dataRes.DIAPU1);
                         const difDiasImp = parseInt(dataRes.LEADTI) - parseInt(dataRes.LEADT1);
-                        table += `<table class="table border bg-white">
+                        tableNacionalizacion += `<table class="table border bg-white">
                                     <thead>
                                         <tr style="border: 0px solid transparent !important;">
                                             <th style="width:16%; padding: 0px;"></th>
@@ -650,9 +805,16 @@
                         <div class="col-12">
                             <h5 class="text-center my-2">Nacionalización</h5>
                             <div class="table-responsive" id="divNac">
-                                ${table}
+                                ${tableNacionalizacion}
                             </div>
                         </div>
+                        ${tableMateriaPrima ? `<div class="col-12"><hr></div>
+                        <div class="col-12">
+                            <h5 class="text-center my-2">Materia Prima</h5>
+                            <div class="table-responsive" id="divMateriaPrima">
+                                ${tableMateriaPrima}
+                            </div>
+                        </div>` : ''}
                     </div>`;
                 } else {
                     return `<div class="row p-3 bg-light">
@@ -664,10 +826,61 @@
                                 <h6 class="text-center bg-white py-3 border">No hay información de nacionalización</h6>
                             </div>
                         </div>
+                        ${tableMateriaPrima ? `<div class="col-12"><hr></div>
+                        <div class="col-12">
+                            <h5 class="text-center my-2">Materia Prima</h5>
+                            <div class="table-responsive" id="divMateriaPrima">
+                                ${tableMateriaPrima}
+                            </div>
+                        </div>` : ''}
                     </div>`;
                 }
             } catch (error) {
                 console.error("Error en la petición:", error);
+                // Intentar obtener materia prima incluso si hay error en otras peticiones
+                let tableMateriaPrima = '';
+                try {
+                    const resMateriaPrima = await fetch('/API.LovablePHP/ZLO0047P/MateriaPrima', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ order: d.ORDCOM }),
+                    });
+                    if (resMateriaPrima.ok) {
+                        const dataMateriaPrima = await resMateriaPrima.json();
+                        if (dataMateriaPrima.data && dataMateriaPrima.data.length > 0) {
+                            tableMateriaPrima = `<table class="table table-bordered bg-white">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Materia Prima</th>
+                                        <th class="text-center">Color</th>
+                                        <th class="text-center">Ancho</th>
+                                        <th class="text-center">Unidad Medida</th>
+                                        <th class="text-center">Precio Factura</th>
+                                        <th class="text-center">Cantidad Pedida</th>
+                                        <th class="text-center">Cantidad Recibida</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+                            dataMateriaPrima.data.forEach((row) => {
+                                const ancho = row.ANCHO || '';
+                                const ancho1 = row.ANCHO_1 || '';
+                                const ancho2 = row.ANCHO_2 || '';
+                                tableMateriaPrima += `<tr>
+                                    <td class="text-center">${row.MATERIA_PRIMA || ''}</td>
+                                    <td class="text-center">${row.COLOR || ''}</td>
+                                    <td class="text-center">${ancho} ${ancho1} ${ancho2}</td>
+                                    <td class="text-center">${row.UNIDAD_MEDIDA || ''}</td>
+                                    <td class="text-center">${row.PRECIO_FACTURA || '0'}</td>
+                                    <td class="text-center">${row.CANTDIDAD_PEDIDA || '0'}</td>
+                                    <td class="text-center">${row.CANTIDAD_RECIBIDA || '0'}</td>
+                                </tr>`;
+                            });
+                            tableMateriaPrima += `</tbody></table>`;
+                        }
+                    }
+                } catch (err) {
+                    console.error("Error al obtener materia prima:", err);
+                }
                 return `<div class="row p-3 bg-light">
                     ${encabezados}
                     <div class="col-12"><hr></div>
@@ -677,9 +890,17 @@
                             <h6 class="text-center bg-white py-3 border">Error al obtener información</h6>
                         </div>
                     </div>
+                    ${tableMateriaPrima ? `<div class="col-12"><hr></div>
+                    <div class="col-12">
+                        <h5 class="text-center my-2">Materia Prima</h5>
+                        <div class="table-responsive" id="divMateriaPrima">
+                            ${tableMateriaPrima}
+                        </div>
+                    </div>` : ''}
                 </div>`;
             }
         }
+
         let table = $('#table').DataTable({
             language: {
                 url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json',
@@ -712,7 +933,9 @@
                         "estado": cbbEstado.value,
                         "pais": cbbPais.value,
                         "incoterm": cbbIncoterm.value,
+                        "condicion": cbbCondPago.value,
                         "factura": txtFactura.value,
+                        "fechadoc": ckFechaDoc.checked ? document.getElementById('txtFechaDoc').value : '',
                         "ck1": ck1.checked ? 1 : 0,
                         "ck2": ck2.checked ? 1 : 0,
                         "ck3": ck3.checked ? 1 : 0,
@@ -725,6 +948,8 @@
                         "ck10": ck10.checked ? 1 : 0,
                         "ck11": ck11.checked ? 1 : 0,
                         "ck12": ck12.checked ? 1 : 0,
+                        "ck13": ck13.checked ? 1 : 0,
+                        "ck14": ck14.checked ? 1 : 0,
                         "nacio": cbbNacio.value
                     });
                 },
@@ -771,25 +996,34 @@
                 { "width": "7.4%", "targets": 1, "class": "align-middle" },
                 { "width": "1%", "targets": 2, "class": "align-middle" },
                 { "width": "16.6%", "targets": 3, "class": "align-middle" },
-                { "width": "10.25%", "targets": 4, "class": "align-middle" },
-                { "width": "14.6%", "targets": 5, "class": "align-middle" },
-                { "width": "10.75%", "targets": 6, "class": "align-middle" },
-                { "width": "5%", "targets": 7, "class": "text-center align-middle" },
-                { "width": "5%", "targets": 8, "class": "text-center align-middle" },
-                { "width": "5%", "targets": 9, "class": "text-center align-middle" },
+                { "width": "2%", "targets": 4, "class": "text-center align-middle" },
+                { "width": "10.25%", "targets": 5, "class": "align-middle" },
+                { "width": "14.6%", "targets": 6, "class": "align-middle" },
+                { "width": "10.75%", "targets": 7, "class": "align-middle" },
+                { "width": "5%", "targets": 8, "class": "align-middle" },
+                { "width": "8%", "targets": 9, "class": "align-middle" },
                 { "width": "5%", "targets": 10, "class": "text-center align-middle" },
                 { "width": "5%", "targets": 11, "class": "text-center align-middle" },
                 { "width": "5%", "targets": 12, "class": "text-center align-middle" },
-                { "width": "1%", "targets": 13, "class": "text-center align-middle" },
-                { "width": "5%", "targets": 14, "class": "text-end align-middle" },
-                { "width": "5%", "targets": 15, "class": "text-end align-middle" },
+                { "width": "5%", "targets": 13, "class": "text-center align-middle" },
+                { "width": "5%", "targets": 14, "class": "text-center align-middle" },
+                { "width": "1%", "targets": 15, "class": "text-center align-middle" },
+                { "width": "5%", "targets": 16, "class": "text-end align-middle" },
+                { "width": "5%", "targets": 17, "class": "text-end align-middle" },
+                { "width": "5%", "targets": 18, "class": "text-end align-middle" },
             ],
             "autoWidth": false,
             "columns": [
                 { "className": 'dt-control', "orderable": false, "data": null, "defaultContent": '' },
                 { "data": "ORDCOM" },
                 { "data": "EXPIMP" },
-                { "data": null, "render": function (data, type, row) { return `<span class="text-darkblue">${row.ARCNOM}</span>`; } },
+                { "data": null, "render": function (data, type, row) { return `<span class=\"text-darkblue\">${row.ARCNOM}</span>`; } },
+                {
+                    "data": null, "orderable": false, "render": function (data, type, row) {
+                        const orden = row.ORDCOM || '';
+                        return `<button type=\"button\" class=\"btn btn-outline-secondary btn-sm rounded-circle btn-condiciones\" data-orden=\"${orden}\" aria-label=\"Ver condiciones\" data-bs-toggle="tooltip" data-bs-title="Ver terminos y condiciones">\n                                <i class=\"fa-solid fa-eye\"></i>\n                            </button>`;
+                    }
+                },
                 { "data": null, "render": function (data, type, row) { return `<span class="text-pink">${row.PAIDES}</span>`; } },
                 {
                     "data": null,
@@ -800,6 +1034,28 @@
                 { "data": null, "render": function (data, type, row) { return row.VALORD == '0' ? '' : row.ARCC15 + '.&nbsp;' + row.VALORD; } },
                 {
                     "data": null, "render": function (data, type, row) {
+                        if (!row.ESTILOS) return ' ';
+                        try {
+                            const estilosRaw = JSON.parse(row.ESTILOS);
+                            if (!Array.isArray(estilosRaw) || estilosRaw.length === 0) return ' ';
+                            const estilos = [...new Set(estilosRaw)]; // Eliminar duplicados
+                            if (estilos.length === 1) {
+                                return estilos[0];
+                            } else {
+                                const orden = row.ORDCOM || '';
+                                return `<button type="button" class="btn btn-outline-primary btn-sm rounded-circle btn-estilos" data-orden="${orden}" data-estilos='${JSON.stringify(estilos)}' aria-label="Ver estilos" data-bs-toggle="tooltip" data-bs-title="Ver estilos (${estilos.length})">
+                                <i class="fa-solid fa-list"></i>
+                            </button>`;
+                            }
+                        } catch (e) {
+                            return row.ESTILOS || ' ';
+                        }
+                    }
+                },
+                { "data": null, "render": function (data, type, row) { return row.CONDES ? row.CONDES : ' '; } },
+                {
+                    "data": null,
+                    "render": function (data, type, row) {
                         const prom = parseFloat(row.PEDREC) / parseFloat(row.PEDTOT) * 100;
                         let hoy = new Date();
                         const fec = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}${String(hoy.getDate()).padStart(2, '0')}`;
@@ -817,6 +1073,12 @@
                                 return pend == 0 ? ' ' : pend;
                             }
                         }
+                    }
+                },
+                {
+                    "data": null,
+                    "render": function (data, type, row) {
+                        return row.LEADTI || '';
                     }
                 },
                 {
@@ -920,12 +1182,12 @@
                             title +
                             '<br><input type="text" style="width: 150px !important;" class="form-control mt-2 column-search" placeholder="Buscar..." />'
                         );
-                    } else if (index == 4) {
+                    } else if (index == 5) {
                         $(this).html(
                             title +
                             '<br><input type="text" style="width: 100px !important;" class="form-control mt-2 column-search" placeholder="Buscar..." />'
                         );
-                    } else if (index == 5) {
+                    } else if (index == 6) {
                         $(this).html(
                             title +
                             '<br><input type="date" class="form-control mt-2 column-search" />'
@@ -962,6 +1224,150 @@
         table.on('draw.dt', function () {
             retryRequest = false;
         });
+
+        // Botón "Ver condiciones en detalle" en columna ARCNOM
+        table.on('click', '.btn-condiciones', function (e) {
+            e.stopPropagation();
+            const btn = this;
+            const tr = btn.closest('tr');
+            const rowData = table.row(tr).data();
+            if (!rowData) return;
+
+            // Cerrar popover previo si existe
+            const prev = bootstrap.Popover.getInstance(btn);
+            if (prev) {
+                prev.dispose();
+            }
+
+            // Obtener términos y condiciones del row desde PROVEEDORES
+            let descris = [];
+            try {
+                const proveedoresData = rowData.PROVEEDORES;
+                if (proveedoresData) {
+                    if (typeof proveedoresData === 'string') {
+                        // Parsear JSON string
+                        const parsed = JSON.parse(proveedoresData);
+                        if (Array.isArray(parsed)) {
+                            // Extraer DESCRI de cada objeto
+                            descris = parsed.map(item => item?.DESCRI).filter(Boolean);
+                        }
+                    } else if (Array.isArray(proveedoresData)) {
+                        // Si ya es un array, extraer DESCRI directamente
+                        descris = proveedoresData.map(item => item?.DESCRI).filter(Boolean);
+                    }
+                }
+            } catch (err) {
+                console.error('Error al procesar términos y condiciones:', err);
+            }
+
+            const content = descris.length > 0
+                ? `<ul class="mb-0">${descris.map(d => `<li>${d}</li>`).join('')}</ul>`
+                : 'Sin condiciones disponibles';
+            const pop = new bootstrap.Popover(btn, {
+                title: 'Términos y condiciones',
+                content: content,
+                html: true,
+                placement: 'auto',
+                trigger: 'focus'
+            });
+            pop.show();
+            // Enfocar el botón para que el trigger 'focus' permita cerrar al perder foco
+            btn.focus();
+        });
+
+        // Botón "Ver estilos" en columna ESTILO
+        table.on('click', '.btn-estilos', function (e) {
+            e.stopPropagation();
+            const btn = this;
+            const orden = btn.getAttribute('data-orden');
+            const estilosJson = btn.getAttribute('data-estilos');
+            if (!estilosJson) return;
+            try {
+                const estilosRaw = JSON.parse(estilosJson);
+                const estilos = [...new Set(estilosRaw)]; // Eliminar duplicados
+                document.getElementById('modalEstilosOrden').textContent = orden;
+                const listEl = document.getElementById('modalEstilosList');
+                listEl.innerHTML = estilos.map(estilo => `<li class="list-group-item">${estilo}</li>`).join('');
+                const modal = new bootstrap.Modal(document.getElementById('modalEstilos'));
+                modal.show();
+            } catch (err) {
+                console.error('Error al parsear estilos:', err);
+            }
+        });
+
+        // Listener para doble click en filas de la tabla
+        table.on('dblclick', 'tbody tr', function () {
+            // Mostrar el loader
+            $("#loaderScreen").fadeIn("fast", function () { });
+
+            $('#tbRecepcion tbody').empty();
+            const rowData = table.row(this).data();
+            console.log(rowData.CODCIA);
+            console.log(rowData.ORDCOM);
+
+            // Verificar si el switch de fecha está activo
+            const fechaDoc = ckFechaDoc.checked ? document.getElementById('txtFechaDoc').value : '';
+
+            // Fetch a la API para obtener documentos
+            fetch(`${basePortalUrl}/API.LovablePHP/ZLO0047P/ListDoc`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    "CODCIA": rowData.CODCIA,
+                    "ORDEN": rowData.ORDCOM,
+                    "FECHADOC": fechaDoc
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Datos recibidos:', data);
+                    // Procesar los datos y cargarlos en la tabla tbRecepcion
+                    if (data.code === 200 && data.data) {
+                        // Limpiar tabla existente
+
+                        // Agregar filas con los datos
+                        data.data.forEach(doc => {
+                            const anchoVals = [doc.ANCHO1, doc.ANCHO2, doc.ANCHO3]
+                                .map(v => (v ?? '').toString().trim())
+                                .filter(v => v !== '' && v !== '0');
+                            const anchoStr = anchoVals.join(' / ');
+                            $('#tbRecepcion tbody').append(`
+                            <tr>
+                                <td>${doc.NUMORD || ''}</td>
+                                <td>${doc.TIPTRA || ''}</td>
+                                <td>${doc.NUMMAT || ''}</td>
+                                <td>${anchoStr}</td>
+                                <td>${doc.COLMAT || ''}</td>
+                                <td>${doc.UNIMED || ''}</td>
+                                <td>${doc.CANTID || ''}</td>
+                                <td>${doc.COSUNI || ''}</td>
+                                <td>${doc.CODPR1 || ''} ${doc.CODPR2 || ''}</td>
+                                <td>${doc.USUPRO || ''}</td>
+                                <td>${formatFecha(doc.FECPRO) || ''} ${doc.HORPRO}</td>
+                            </tr>
+                        `);
+                        });
+                    } else {
+                        // Si no hay datos, mostrar mensaje
+                        $('#tbRecepcion tbody').append(`
+                        <tr>
+                            <td colspan="10" class="text-center">No hay documentos disponibles</td>
+                        </tr>
+                    `);
+                    }
+                    // Ocultar el loader antes de mostrar el modal
+                    $("#loaderScreen").fadeOut("fast", function () { });
+                    $('#modalRecepcion').modal('show');
+                })
+                .catch(error => {
+                    console.error('Error al obtener documentos:', error);
+                    // Ocultar el loader en caso de error
+                    $("#loaderScreen").fadeOut("fast", function () { });
+                });
+
+        });
         fetch('/API.LovablePHP/ZLO0047P/ListPaises')
             .then(response => response.json())
             .then(data => {
@@ -980,6 +1386,16 @@
                     option.value = row.CODIGO;
                     option.textContent = row.DESCRI;
                     cbbIncoterm.appendChild(option);
+                });
+            })
+        fetch('/API.LovablePHP/ZLO0047P/ListCondiciones')
+            .then(response => response.json())
+            .then(data => {
+                data.data.forEach((row) => {
+                    const option = document.createElement('option');
+                    option.value = row.CONPAG;
+                    option.textContent = row.DESCRI;
+                    cbbCondPago.appendChild(option);
                 });
             })
         $('#tbProveedores thead th').each(function () {
@@ -1140,6 +1556,33 @@
             $("#cbbProv").val('')
             $("#provId").val('')
         }
+
+        // Event listener para el switch de fecha
+        ckFechaDoc.addEventListener('change', function () {
+            if (this.checked) {
+                $('#txtFechaDoc').prop('disabled', false);
+                // Inicializar el daterangepicker solo si no está inicializado
+                if (!$('#txtFechaDoc').data('daterangepicker')) {
+                    $('#txtFechaDoc').daterangepicker({
+                        locale: {
+                            format: 'DD/MM/YYYY',
+                            separator: ' - ',
+                            applyLabel: 'Aplicar',
+                            cancelLabel: 'Cancelar',
+                            fromLabel: 'Desde',
+                            toLabel: 'Hasta',
+                            customRangeLabel: 'Personalizado',
+                            daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                            monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+                        }
+                    });
+                }
+            } else {
+                $('#txtFechaDoc').prop('disabled', true);
+                $('#txtFechaDoc').val('');
+            }
+        });
     </script>
 </body>
 

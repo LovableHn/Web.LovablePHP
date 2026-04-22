@@ -44,6 +44,25 @@
             break;
     }
 
+    // Función para obtener las columnas visibles
+    function getVisibleColumns() {
+        var visibleColumns = [2]; // Siempre incluir la columna "Punto de venta" (índice 2)
+        var table = $("#myTable");
+        
+        // Verificar cada columna del thead
+        table.find('thead th').each(function(index) {
+            if (index < 2) return; // Saltar las primeras 2 columnas (ocultas)
+            
+            var $th = $(this);
+            // Si no tiene la clase d-none, está visible
+            if (!$th.hasClass('d-none')) {
+                visibleColumns.push(index);
+            }
+        });
+        
+        return visibleColumns;
+    }
+
     $(document).ready(function () {
         const hoy = new Date().toISOString().slice(0, 10); // formato 'YYYY-MM-DD'
         $("#fechapro").val(hoy);
@@ -353,7 +372,7 @@
             })
             .then(() => {
                 //LLENADO DE TABLA
-                $("#myTable").DataTable({
+                var table = $("#myTable").DataTable({
                     language: {
                         url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json',
                     },
@@ -367,12 +386,10 @@
                         className: "btn btn-success text-light mt-2 fs-6 ",
 
                         exportOptions: {
-                            columns: <?php if ($_SESSION['filtro'] != 2 && $_SESSION['filtro'] != 1) {
-                                echo "[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],";
-                            } else {
-                                echo "[2,3,4,5,6,7,8],";
+                            columns: function (idx, data, node) {
+                                // Usar función para determinar columnas visibles dinámicamente
+                                return getVisibleColumns().indexOf(idx) !== -1;
                             }
-                            ?>
                         },
 
                         title: 'ReporteVentas',
@@ -670,6 +687,7 @@
                         $("#thdia1, #thdia2,#thdia3, #thdia4, #thdia5, #thdia6, #thdia7, #thdia8").addClass("d-none");
                         $("#tddia1, #tddia2,#tddia3,#tddia5,#tddia6, #tddia4,#tddia7,#tddia8").addClass("d-none");
                     }
+                    // Las opciones de exportación se actualizan automáticamente porque usan una función
 
                 }
                 $('#productosCk').prop('checked', <?php echo $ckProductos ?>);
@@ -712,8 +730,8 @@
         $("#tdanual1, #tdanual2, #tdanual3, #tdanual4").addClass("d-none");
         $("#thpro1, #thpro2, #thpro3, #thpro4, #thpro5, #thpro6").addClass("d-none");
         $("#tdpro1, #tdpro2, #tdpro3, #tdpro4, #tdpro5, #tdpro6").addClass("d-none");
-         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden")
+        setTimeout(() => {
+           $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 
@@ -728,8 +746,8 @@
         $("#tddia1, #tddia2,#tddia3,#tddia5,#tddia6, #tddia4,#tddia7,#tddia8").addClass("d-none");
         $("#thpro1, #thpro2, #thpro3, #thpro4, #thpro5, #thpro6").addClass("d-none");
         $("#tdpro1, #tdpro2, #tdpro3, #tdpro4, #tdpro5, #tdpro6").addClass("d-none");
-         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden")
+        setTimeout(() => {
+           $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 
@@ -745,7 +763,15 @@
         $("#thdia1, #thdia2,#thdia3,#thdia5,#thdia6, #thdia4,#thdia7,#thdia8").addClass("d-none");
         $("#tddia1, #tddia2,#tddia3,#tddia5,#tddia6, #tddia4,#tddia7,#tddia8").addClass("d-none");
         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden")
+           $("#panel1").removeClass("is-hidden");
+        }, 50);
+    });
+
+    // Cuando se hace clic en el elemento con id "tab4", se realizan varias operaciones de adición y eliminación de clases.
+    $("#tab4").click(function () {
+        // Nota: Este tab parece ser para consulta histórica, ajustar según sea necesario
+        setTimeout(() => {
+           $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 </script>
