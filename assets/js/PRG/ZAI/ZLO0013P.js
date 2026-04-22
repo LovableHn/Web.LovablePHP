@@ -24,6 +24,10 @@ let totalUNIVAA = 0;
 let totalVALVAA = 0;
 let table = null;
 let url = "";
+const basePortalUrl =
+  window.location.protocol === "https:"
+    ? "https://portal.lovable.com.hn"
+    : "http://172.16.15.20";
 let marcaValue = "";
 document.addEventListener("DOMContentLoaded", function () {
   $("#menuFilter").fadeOut("fast", function () {});
@@ -883,7 +887,18 @@ function chargeTable(
   searchVal
 ) {
   //INICIO
-  url = `https://portal.lovable.com.hn/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+  url = `${basePortalUrl}/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
+  console.log(marca,
+  plan,
+  estado,
+  btnor,
+  inventarios,
+  clasificacion,
+  orden,
+  filtro,
+  repro,
+  formato,
+  searchVal);
   table = $("#myTablePlaneacion").DataTable({
     language: {
       url: "https://cdn.datatables.net/plug-ins/1.13.4/i18n/es-ES.json",
@@ -917,31 +932,28 @@ function chargeTable(
           ) {
             rowNode.classList.add("clickable-row");
             rowNode.setAttribute("data-marca", data.MARCA);
-            rowNode.setAttribute("data-estilo", data.ESTILO);
+            rowNode.setAttribute("data-estilo", data.ESTILO); 
             registrosMismoEstilo.push(data);
           }
         });
         document
           .getElementById("myTablePlaneacion")
           .addEventListener("dblclick", function (event) {
-            $("#loaderScreen").fadeIn("fast", function () {});
-            setTimeout(() => {
-              var target = event.target.closest(".clickable-row");
-              if (target) {
-                marcaValue = target.getAttribute("data-marca");
-                var estiloValue = target.getAttribute("data-estilo");
-                var registrosFiltrados = registrosMismoEstilo.filter(function (
-                  registro
-                ) {
-                  return (
-                    registro.MARCA == marcaValue &&
-                    registro.ESTILO == estiloValue
-                  );
-                });
-                openModalVentas(estiloValue, registrosFiltrados);
-              }
-              $("#loaderScreen").fadeOut("fast", function () {});
-            }, 200);
+            var target = event.target.closest(".clickable-row");
+            if (target) {
+              $("#loaderScreen").fadeIn("fast", function () {});
+              marcaValue = target.getAttribute("data-marca");
+              var estiloValue = target.getAttribute("data-estilo");
+              var registrosFiltrados = registrosMismoEstilo.filter(function (
+                registro
+              ) {
+                return (
+                  registro.MARCA == marcaValue &&
+                  registro.ESTILO == estiloValue
+                );
+              });
+              openModalVentas(estiloValue, registrosFiltrados);
+            }
           });
       },
       error: function (xhr, status, error) {
@@ -1697,7 +1709,6 @@ function refreshTable(
   setTimeout(() => {
     url = `/API.LovablePHP/ZLO0013P/List/?marca=${marca}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${searchVal}`;
     table.ajax.url(url).load();
-    console.log('primero')
     if (formato == 20) {
       for (let i = 0; i < extraColumns.length; i++) {
         let columnIdx = extraColumns[i];
@@ -1804,6 +1815,24 @@ function openModalVentas(estilo, data) {
   var anoActual = new Date().getFullYear();
   $("#lblEstilo").text(estilo);
   const tableResumenBody = $("#tableResumenBody");
+  
+  let isModalOpen = false;
+  const checkOpenModal = () => {
+    if (!isModalOpen) {
+      isModalOpen = true;
+      $("#loaderScreen").fadeOut("fast", function () {});
+      $("#ventasModal").modal("show");
+    }
+  };
+
+  tableResumenBody.empty();
+  tableResumenBody.append('<tr><td colspan="4" class="text-center"><i class="fa-solid fa-spinner fa-spin"></i> Cargando resumen...</td></tr>');
+
+  // Ejecutar búsqueda de detalles simultáneamente
+  chargeDetalles(anoActual, estilo).then(() => {
+    checkOpenModal();
+  }).catch(() => { checkOpenModal(); });
+
   fetch(
     `/API.LovablePHP/ZLO0013P/ListResumen/?ano=${anoActual}&estilo=${estilo}`
   )
@@ -1866,15 +1895,21 @@ function openModalVentas(estilo, data) {
         }
         tableResumenBody.empty();
         tableResumenBody.append(options);
-        chargeDetalles(anoActual, estilo);
       } else {
+        tableResumenBody.empty();
         tableResumenBody.append(
           '<tr><td colspan="4" class="text-center">No se encontraron registros</td></tr>'
         );
       }
     })
     .then(() => {
-      $("#ventasModal").modal("show");
+      checkOpenModal();
+    })
+    .catch((error) => {
+      console.error("Error al cargar datos del modal:", error);
+      tableResumenBody.empty();
+      tableResumenBody.append('<tr><td colspan="4" class="text-center">Error al cargar registros</td></tr>');
+      checkOpenModal();
     });
 }
 function closeModal() {
@@ -1888,10 +1923,11 @@ function changeResumen(numano, estilo) {
   }, 400);
 }
 function chargeDetalles(numano, estilo) {
+  console.log(1)
   $("#currentYear").text(numano);
   $("#divTable").empty();
   $("#divTable").append(`
-          <div id="loaderTable2" class="d-none" style="position:fixed; z-index: 9999; width: 100%; ">
+          <div id="loaderTable2" class="" style="position:fixed; z-index: 9999; width: 100%; ">
               <button class="btn btn-light position-absolute top-50 start-50 translate-middle p-4"
               style="z-index: 9999;" type="button" disabled>
               <i class="fa-solid fa-gear fa-spin" style="font-size:70px;"></i>
@@ -1920,24 +1956,24 @@ function chargeDetalles(numano, estilo) {
                                   <th class="text-black text-center">V. ABRIL</th>
                                   <th class="text-black text-center">V. MAYO</th>
                                   <th class="text-black text-center">V. JUNIO</th>
-                                  <th class="text-black text-center">V. JULIO</th>
-                                  <th class="text-black text-center">V. AGOSTO</th>
-                                  <th class="text-black text-center">V. SEPTIEMBRE</th>
-                                  <th class="text-black text-center">V. OCTUBRE</th>
-                                  <th class="text-black text-center">V. NOVIEMBRE</th>
-                                  <th class="text-black text-center">V. DICIEMBRE</th>
-                                  <th class="text-black text-center">P. VTAS.<br>ENERO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>FEBRERO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>MARZO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>ABRIL</th>
-                                  <th class="text-black text-center">P. VTAS.<br>MAYO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>JUNIO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>JULIO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>AGOSTO</th>
-                                  <th class="text-black text-center">P. VTAS.<br>SEPTIEMBRE</th>
-                                  <th class="text-black text-center">P. VTAS.<br>OCTUBRE</th>
-                                  <th class="text-black text-center">P. VTAS.<br>NOVIEMBRE</th>
-                                  <th class="text-black text-center">P. VTAS.<br>DICIEMBRE</th>
+                                  <th class="text-black text-center">V. JULIO                     </th>
+                                  <th class="text-black text-center">V. AGOSTO                    </th>
+                                  <th class="text-black text-center">V. SEPTIEMBRE           </th>
+                                  <th class="text-black text-center">V. OCTUBRE              </th>
+                                  <th class="text-black text-center">V. NOVIEMBRE              </th>
+                                  <th class="text-black text-center">V. DICIEMBRE              </th>
+                                  <th class="text-black text-center">P. VTAS.<br>ENERO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>FEBRERO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>MARZO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>ABRIL       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>MAYO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>JUNIO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>JULIO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>AGOSTO       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>SEPTIEMBRE       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>OCTUBRE       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>NOVIEMBRE       </th>
+                                  <th class="text-black text-center">P. VTAS.<br>DICIEMBRE       </th>
                               </tr>
                           </thead>
                           <tbody id="myTableDetallesBody">
@@ -1948,7 +1984,7 @@ function chargeDetalles(numano, estilo) {
   const myTableDetallesBody = $("#myTableDetallesBody");
   myTableDetallesBody.empty();
   var options = "";
-  fetch(
+  return fetch(
     `/API.LovablePHP/ZLO0013P/ListDeta/?marca=${marcaStablished}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${estilo}&ano=${numano}`
   )
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
@@ -2594,6 +2630,10 @@ function chargeDetalles(numano, estilo) {
           }
         },
       });
+      $("#loaderTable2").addClass("d-none");
+    }).catch((err) => {
+      console.error("Error en chargeDetalles:", err);
+      $("#loaderTable2").addClass("d-none");
     });
 }
 function photosByStyle(button) {
@@ -2609,7 +2649,7 @@ function photosByStyle(button) {
     : Estilo,
     color: Color,
   };
-  const url = "https://portal.lovable.com.hn/api.lovablehn/v1/postgre/imagesByStyle";
+const url = `${basePortalUrl}/api.lovablehn/v1/postgre/imagesByStyle`;
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXIiOiJTaG9waWZ5In0sImlhdCI6MTczMjcxMzIyMSwiZXhwIjoxNzY0MjQ5MjIxfQ.6vVJFX-zd4C1jyKvpQ1Jyj-qx6VuiJxtZ9hnL6JNS4c";
   const carousel = $("#carouselInnerPhotos");

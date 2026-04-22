@@ -13,7 +13,7 @@
   ?>
   <div class="container-fluid">
     <div class="row" style="width:100%;">
-      <div class="col-12 col-lg-4">
+      <div class="col-12 col-lg-3">
         <div class="dropdown d-flex justify-content-end mt-2">
           <button id="dropdownButton" class="btn btn-light fw-bold" style="width:100%;" type="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -24,7 +24,7 @@
           </ul>
         </div>
       </div>
-      <div class="col-12 col-lg-3">
+      <div class="col-12 col-lg-2">
         <button class="btn btn-success fw-bold text-white mt-2" style="width:100%;" id="btnExport">
           <i class="fa-solid fa-file-excel"></i>&nbsp;&nbsp;Exportar a excel
         </button>
@@ -33,6 +33,11 @@
         <button class="btn btn-dark fw-bold text-white mt-2" style="width:100%;" id="btnFilter">
           <i class="fa-solid fa-filter"></i> Filtrar
         </button>
+      </div>
+      <div class="col-12 col-lg-2">
+        <a class="btn btn-primary fw-bold text-white mt-2" style="width:100%;" href="ZLO0063P.php">
+          <i class="fa-solid fa-chart-line"></i> <span class="ms-1">Detalles</span>
+        </a>
       </div>
       <div class="col-12 col-lg-3">
         <div class="input-group mt-2">
@@ -532,7 +537,7 @@
       </div>
     </div>
     <div class="table-frame">
-      <table  class="table table-sm " id="myTablePlaneacion">
+      <table class="table table-sm " id="myTablePlaneacion">
         <thead>
           <tr style="position: sticky; z-index: 1021; top:0;">
             <th colspan="5" style="text-align: end;"><span>INDICACIONES:</span></th>
@@ -637,7 +642,7 @@
                       <h5><u>Resumen por año</u></h5>
                     </div>
                     <div>
-                      <h6><b>**Doble click para ver el detalle**</b></h6>
+                      <h6><b>**Doble click en resumen para ver detalle por año**</b></h6>
                     </div>
                   </div>
                   <div class="table-responsive mt-3  rounded" style="width:100%; height:200px;">

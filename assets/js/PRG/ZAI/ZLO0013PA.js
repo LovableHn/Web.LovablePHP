@@ -25,6 +25,11 @@ let totalVALVAA = 0;
 let table = null;
 let url = "";
 let marcaValue = "";
+
+const basePortalUrl =
+  window.location.protocol === "https:"
+    ? "https://portal.lovable.com.hn"
+    : "http://172.16.15.20";
 document.addEventListener("DOMContentLoaded", function () {
   $("#menuFilter").fadeOut("fast", function () {});
   $("#loaderScreen").fadeOut("fast", function () {});
@@ -2617,7 +2622,7 @@ function photosByStyle(button) {
     style: Estilo,
     color: Color,
   };
-  const url = "https://portal.lovable.com.hn/api.lovablehn/v1/postgre/imagesByStyle";
+  const url = `${basePortalUrl}/api.lovablehn/v1/postgre/imagesByStyle`;
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7InVzZXIiOiJTaG9waWZ5In0sImlhdCI6MTczMjcxMzIyMSwiZXhwIjoxNzY0MjQ5MjIxfQ.6vVJFX-zd4C1jyKvpQ1Jyj-qx6VuiJxtZ9hnL6JNS4c";
   const carousel = $("#carouselInnerPhotos");
