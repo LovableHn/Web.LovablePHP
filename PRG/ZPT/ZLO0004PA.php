@@ -12,7 +12,7 @@
 
 <body>
   <?php
-  include '../layout-prg.php';
+  include '../../layout.php';
   include '../../assets/php/ZPT/ZLO0004P/ZLO0004PAsql.php';
   ?>
   <div class="container-fluid">

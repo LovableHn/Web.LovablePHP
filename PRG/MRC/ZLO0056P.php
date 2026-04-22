@@ -8,7 +8,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     ?>
     <div class="container-fluid">
         <nav aria-label="breadcrumb">
@@ -315,7 +315,7 @@
                     .search(inputValue)
                     .draw();
             }
-        });
+        })
         function formatFecha(fechaStr) {
             if (fechaStr === '0' || fechaStr === ' ' || fechaStr === '') {
                 return ' ';

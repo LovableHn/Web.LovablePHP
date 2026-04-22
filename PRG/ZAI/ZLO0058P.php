@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
     <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css">
-  
+
 
 </head>
 <body>
@@ -669,4 +669,5 @@ const triggerPhrase = 'hola';
 </script>
 
 </body>
+
 </html>

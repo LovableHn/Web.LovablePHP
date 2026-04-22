@@ -10,7 +10,7 @@
 
 <body>
   <?php
-  include '../layout-prg.php';
+  include '../../layout.php';
   include '../../assets/php/ZPT/ZLO0009P/headera.php';
   include '../../assets/php/ZPT/ZLO0005P/ZLO0005Psql.php';
   ?>

@@ -8,7 +8,7 @@
 
 <body>
   <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/TBL/ZLO0035P/header.php';
   ?>
   <div class="container-fluid">

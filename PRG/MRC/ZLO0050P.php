@@ -8,7 +8,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/MRC/ZLO0050P/header.php';
     ?>
     <div class="container-fluid">
@@ -336,7 +336,6 @@
     </div>
 
     <script>
-        const usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
         let tableOrder = null;
         let anocierre = 0;
         let mescierre = 0;

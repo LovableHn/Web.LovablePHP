@@ -10,7 +10,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/js/PRG/ZFA/ZLO0003P/ZLO0003P.php';
     ?>
     <div class="container-fluid">

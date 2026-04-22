@@ -9,7 +9,7 @@
 
 <body class="overflow-hidden">
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/LVR/ZLO0045P/header.php';
     ?>
     <div class="container-fluid">

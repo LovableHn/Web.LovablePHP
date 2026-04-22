@@ -8,7 +8,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/MRC/ZLO0050P/header.php';
 
     ?>
@@ -528,7 +528,6 @@
         </div>
     </div>
     <script>
-        const usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
         let tableOrder = null;
         let tableConsu = null;
         let ccostot;

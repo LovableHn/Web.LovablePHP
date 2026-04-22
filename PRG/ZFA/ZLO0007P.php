@@ -8,7 +8,7 @@
 </head>
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/ZFA/ZLO0007P/ZLO0007Psql.php';
     ?>
     <div class="container-fluid">

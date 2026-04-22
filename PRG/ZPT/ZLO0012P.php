@@ -8,7 +8,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/ZPT/ZLO0012P/header.php';
     $valAgrup = isset($_SESSION['agrup']) ? "true" : "false";
     $agrup = isset($_SESSION['agrup']) ? $_SESSION['agrup'] : '1';

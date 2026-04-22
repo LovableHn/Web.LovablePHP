@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <?php include '../layout-prg.php';
+    <?php include '../../layout.php';
     include '../../assets/php/ZDD/ZLO0015P/header.php';
     ?>
 

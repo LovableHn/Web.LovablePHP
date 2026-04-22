@@ -7,7 +7,7 @@
 <body>
     <?php
 
-    include '../layout-prg.php';
+    include '../../layout.php';
     $_SESSION['FechaFiltro2'] = $_GET['dat'];
     $fecha = $_SESSION['FechaFiltro2'];
     $_SESSION['comppro2'] = $_GET['id'];

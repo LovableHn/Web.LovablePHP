@@ -14,7 +14,7 @@
 <body>
     <?php
         // Incluye el archivo 'layout-prg.php'
-        include '../layout-prg.php';
+        include '../../layout.php';
 
         // Obtiene la fecha, mes y año actual
         $fecha_actual = date("Ymd");

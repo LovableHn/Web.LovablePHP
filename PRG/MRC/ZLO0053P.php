@@ -9,7 +9,7 @@
 
 <body>
     <?php
-    include '../layout-prg.php';
+    include '../../layout.php';
     include '../../assets/php/MRC/ZLO0053P/header.php';
     ?>
     <div class="container-fluid">

@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
 </head>
 <body>
-    <?php include '../layout-prg.php';?>
+    <?php include '../../layout.php';?>
     <div class="container-fluid">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb my-0 ms-2">

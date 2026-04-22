@@ -13,7 +13,7 @@
       // Obtiene el año actual
       $ano_actual=date("Y");
       // Incluye el archivo 'layout-prg.php'
-      include '../layout-prg.php';
+      include '../../layout.php';
       // Incluye el archivo 'ZLO0006Psql.php'
       include '../../assets/php/ZFA/ZLO0006P/ZLO0006Psql.php';
       include '../../assets/js/PRG/ZFA/ZLO0006P/ZLO0006P.php';
