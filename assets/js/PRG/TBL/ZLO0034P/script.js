@@ -53,6 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
             setCookie("usuaCbb", cbbUsuario.value, 1);
             chargeTasks();
           });
+        } else {
+          nivel = 2;
         }
       }
     });
@@ -74,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  let urlAreas = "/API.LovablePHP/ZLO0034P/ListAreas/";
+  let urlAreas = nivel !== 1 ? "/API.LovablePHP/ZLO0034P/ListAreasUsuario/?usuario=" + user : "/API.LovablePHP/ZLO0034P/ListAreas/";
   fetch(urlAreas)
     .then((response) => response.json())
     .then((data) => {
@@ -103,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
             cbbServi.innerHTML =
               '<option value="">Escoge un área primero</option>';
           } else {
-            let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+            let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
             fetch(urlServicios)
               .then((response) => response.json())
               .then((data) => {
@@ -139,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cbbServi.classList.add("text-muted");
       cbbServi.innerHTML = '<option value="">Escoge un área primero</option>';
     } else {
-      let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+      let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
       fetch(urlServicios)
         .then((response) => response.json())
         .then((data) => {
@@ -176,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
       cbbServi2.classList.add("text-muted");
       cbbServi2.innerHTML = '<option value="">Escoge un área primero</option>';
     } else {
-      let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
+      let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${cbbValue}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${cbbValue}`;
       fetch(urlServicios)
         .then((response) => response.json())
         .then((data) => {
@@ -1395,26 +1397,24 @@ function createCase() {
   let soli = txtSoli.value;
   let cia = cbbCia.value;
   let imagen = document.getElementById("imagenInput").files[0];
-  if (
-    cia == "" ||
-    area == "" ||
-    servi == "" ||
-    depa == "" ||
-    secc == "" ||
-    soli == "" ||
-    cia == null ||
-    area == null ||
-    servi == null ||
-    depa == null ||
-    secc == null ||
-    soli == null
-  ) {
-    lblError.innerHTML = "Todos los campos son obligatorios";
+  if (!cia || cia == "") {
+    lblError.innerHTML = "Selecciona una compañía";
+  } else if (!area || area == "") {
+    lblError.innerHTML = "Selecciona un área";
+  } else if (!servi || servi == "") {
+    lblError.innerHTML = "Selecciona un servicio";
+  } else if (!depa || depa == "") {
+    lblError.innerHTML = "Selecciona un departamento";
+  } else if (!secc || secc == "") {
+    lblError.innerHTML = "Selecciona una sección";
+  } else if (!fecha || fecha == "") {
+    lblError.innerHTML = "Selecciona una fecha";
+  } else if (!soli || soli == "") {
+    lblError.innerHTML = "Ingresa el usuario solicitante";
+  } else if ((!enca1 || enca1 == "") && (!enca2 || enca2 == "")) {
+    lblError.innerHTML = "Al menos un encabezado es obligatorio";
   } else {
-    if ((enca1 == "" && enca2 == "") || (enca1 == null && enca2 == null)) {
-      lblError.innerHTML = "Al menos un encabezado es obligatorio";
-    } else {
-      lblError.innerHTML = "";
+    lblError.innerHTML = "";
       const dataSave = {
         CIA: cia,
         AREA: area,
@@ -1442,7 +1442,6 @@ function createCase() {
       } else {
         fetchData(url, dataSave);
       }
-    }
   }
 }
 
@@ -1458,27 +1457,25 @@ function editCasoA() {
   let soli = txtSoliEditA.value;
   let cia = cbbCiaEditA.value;
   let urlImage = document.getElementById("caseFileUrlEditA").value;
-  if (
-    cia == "" ||
-    area == "" ||
-    servi == "" ||
-    depa == "" ||
-    secc == "" ||
-    soli == "" ||
-    cia == null ||
-    area == null ||
-    servi == null ||
-    depa == null ||
-    secc == null ||
-    soli == null
-  ) {
-    lblError.innerHTML = "Todos los campos son obligatorios";
+  if (!cia || cia == "") {
+    lblErrorEditA.innerHTML = "Selecciona una compañía";
+  } else if (!area || area == "") {
+    lblErrorEditA.innerHTML = "Selecciona un área";
+  } else if (!servi || servi == "") {
+    lblErrorEditA.innerHTML = "Selecciona un servicio";
+  } else if (!depa || depa == "") {
+    lblErrorEditA.innerHTML = "Selecciona un departamento";
+  } else if (!secc || secc == "") {
+    lblErrorEditA.innerHTML = "Selecciona una sección";
+  } else if (!fecha || fecha == "") {
+    lblErrorEditA.innerHTML = "Selecciona una fecha";
+  } else if (!soli || soli == "") {
+    lblErrorEditA.innerHTML = "Ingresa el usuario solicitante";
+  } else if ((!enca1 || enca1 == "") && (!enca2 || enca2 == "")) {
+    lblErrorEditA.innerHTML = "Al menos un encabezado es obligatorio";
   } else {
-    if ((enca1 == "" && enca2 == "") || (enca1 == null && enca2 == null)) {
-      lblError.innerHTML = "Al menos un encabezado es obligatorio";
-    } else {
-      lblError.innerHTML = "";
-      const dataSave = {
+    lblErrorEditA.innerHTML = "";
+    const dataSave = {
         CIA: cia,
         CASO: caso,
         AREA: area,
@@ -1519,7 +1516,6 @@ function editCasoA() {
           fetchDataU(url, dataSave);
         }
       }
-    }
   }
 }
 function editCasoB()
@@ -1529,8 +1525,15 @@ function editCasoB()
   let fecLimit = inputfecLimitB.value;
   let descrip = desTecnicaEdit;
   let caso = document.getElementById("lblEditarB").innerText;
-  if (usuasi == "" || priori == "" || fecLimit == "" || descrip == "") {
-    lblErrorAsigB.innerHTML = "Todos los campos son obligatorios";
+  let descripVacio = !descrip || (Array.isArray(descrip) && descrip.length === 0);
+  if (!usuasi || usuasi == "") {
+    lblErrorAsigB.innerHTML = "Selecciona un usuario a asignar";
+  } else if (!priori || priori == "") {
+    lblErrorAsigB.innerHTML = "Ingresa la prioridad";
+  } else if (!fecLimit || fecLimit == "") {
+    lblErrorAsigB.innerHTML = "Selecciona una fecha límite";
+  } else if (descripVacio) {
+    lblErrorAsigB.innerHTML = "Ingresa al menos una descripción técnica";
   } else {
     lblErrorAsigB.innerHTML = "";
     const dataSave = {
@@ -1631,7 +1634,7 @@ function editarCasoA(caso) {
         console.log(responseData);
         cbbAreas2EditA.value = responseData.CODARE;
         const cbbServi2EditA = document.getElementById("cbbServi2EditA");
-        let urlServicios = `/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
+        let urlServicios = nivel !== 1 ? `/API.LovablePHP/ZLO0034P/ListServiciosUsuario/?area=${responseData.CODARE}&usuario=${user}` : `/API.LovablePHP/ZLO0034P/ListServicios/?area=${responseData.CODARE}`;
         fetch(urlServicios)
           .then((response) => response.json())
           .then((data) => {
@@ -1796,6 +1799,7 @@ function editarCasoB(caso) {
           responseData[0].FECEN2.toString(), 2);
         areaCasoAsigB.innerHTML = responseData[0].AREA;
         usuarioGraAsigB.innerHTML = responseData[0].USUGRA;
+        usuarioSolicitanteAsigB.innerHTML = responseData[0].USUARI;
         fechaEntregaTecnicaAsigB.innerHTML = formatFecha(
           responseData[0].FECENT.toString(),
           2
@@ -1993,8 +1997,15 @@ function asignarCase() {
   let fecLimit = inputfecLimit.value;
   let descrip = desTecnica;
   let caso = inputCaso.value;
-  if (usuasi == "" || priori == "" || fecLimit == "" || descrip == "") {
-    lblErrorAsig.innerHTML = "Todos los campos son obligatorios";
+  let descripVacio = !descrip || (Array.isArray(descrip) && descrip.length === 0);
+  if (!usuasi || usuasi == "") {
+    lblErrorAsig.innerHTML = "Selecciona un usuario a asignar";
+  } else if (!priori || priori == "") {
+    lblErrorAsig.innerHTML = "Ingresa la prioridad";
+  } else if (!fecLimit || fecLimit == "") {
+    lblErrorAsig.innerHTML = "Selecciona una fecha límite";
+  } else if (descripVacio) {
+    lblErrorAsig.innerHTML = "Ingresa al menos una descripción técnica";
   } else {
     lblErrorAsig.innerHTML = "";
     const dataSave = {
