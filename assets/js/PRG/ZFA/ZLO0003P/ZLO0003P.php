@@ -65,7 +65,7 @@ if (strlen($mesfiltro) == 1) {
         }
       })
     if (<?php echo $marcaFiltro; ?> == 0) {
-      <?php echo 'window.location.replace("/' . $_SESSION['DEV'] . 'LovablePHP/PRG/ZFA/ZLO0003PA.php")'; ?>
+      <?php echo 'window.location.replace("/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/PRG/ZFA/ZLO0003PA.php")'; ?>
     }
     $("#cbbMes").val("<?php echo $mesfiltro; ?>");
     $("#cbbMarca").val(<?php echo $marcaFiltro; ?>);

@@ -88,14 +88,14 @@
     let options = "";
     let urlTable = "";
     let permisosREQ = 'N';
-    
+
     const basePortalUrl =
       window.location.protocol === "https:"
         ? "https://portal.lovable.com.hn"
         : "http://172.16.15.20";
     document.addEventListener('DOMContentLoaded', async function () {
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      
+
       // Obtener permisos desde la API
       try {
         const response = await fetch(`/API.LovablePHP/Users/FIND/?codusu=${user}`);
@@ -130,7 +130,7 @@
         box1.innerHTML =
           `<input id="imagen" type="file" class="form-control" >`;
         document.getElementById('nreq').value = '';
-        
+
         const hoy = new Date();
         const yyyy = hoy.getFullYear();
         const mm = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -146,7 +146,7 @@
         document.getElementById('isrepet').checked = false;
         $('#reqModal').modal('show');
       });
-      fetch("/API.LOVABLEPHP/ZLO0015P/ListDepasaActivas/")
+      fetch("/API.LovablePHP/ZLO0015P/ListDepasaActivas/")
         .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
         .then((data) => {
           if (data.code == 200) {
@@ -171,40 +171,40 @@
               `<br /> <input type="text" placeholder="Buscar..." class="form-control mt-2"  id="FechasDocs" onclick="showRange()"/>`
             );
           } else if (title == 'Departamento') {
-             fetch("/API.LOVABLEPHP/ZLO0015P/ListDepasaActivas/")
-            .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
-            .then((data) => {
-              if (data.code == 200) {
-                departamentos = data.data;
-                const valuesVistos = new Set();
-                let optionsDepa = '';
-                departamentos.forEach(depa => {
-                  const value = depa.SECDEP + '-' + depa.SECCOD;
-                  if (!valuesVistos.has(value)) {
-                    valuesVistos.add(value);
-                    optionsDepa += `<option value="${value}">${depa.SECDES}</option>`;
-                  }
-                });
-                 $(this).html(title + `<br />  <select id="srcDepa" class="form-select mt-1">
+            fetch("/API.LovablePHP/ZLO0015P/ListDepasaActivas/")
+              .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
+              .then((data) => {
+                if (data.code == 200) {
+                  departamentos = data.data;
+                  const valuesVistos = new Set();
+                  let optionsDepa = '';
+                  departamentos.forEach(depa => {
+                    const value = depa.SECDEP + '-' + depa.SECCOD;
+                    if (!valuesVistos.has(value)) {
+                      valuesVistos.add(value);
+                      optionsDepa += `<option value="${value}">${depa.SECDES}</option>`;
+                    }
+                  });
+                  $(this).html(title + `<br />  <select id="srcDepa" class="form-select mt-1">
                                             <option value=""></option>
                                         </select>
                                        `);
-                $("#srcDepa").append(optionsDepa);
-                $("#srcDepa").flexselect();
-                $("#srcDepa").on('change', function () {
-                  table.column(5).search(this.value).draw();
-                });
-              } else {
-                console.log(data.message);
-              }
-            })
+                  $("#srcDepa").append(optionsDepa);
+                  $("#srcDepa").flexselect();
+                  $("#srcDepa").on('change', function () {
+                    table.column(5).search(this.value).draw();
+                  });
+                } else {
+                  console.log(data.message);
+                }
+              })
           } else {
             $(this).html('');
           }
         }
       });
 
-     
+
       setTimeout(() => {
         urlTable = "/API.LovablePHP/ZLO0032P/List/?hora=" + ck;
         table = $('#mainTable').DataTable({
@@ -255,7 +255,7 @@
           {
             "data": null,
             "render": function (data, type, row) {
-              let descripcion = departamentos.find(depa => depa.SECDEP + '-' + depa.SECCOD == data.CODDEP +'-' + data.CODSEC);
+              let descripcion = departamentos.find(depa => depa.SECDEP + '-' + depa.SECCOD == data.CODDEP + '-' + data.CODSEC);
               if (descripcion) {
                 descripcion = descripcion.SECDES;
               } else {

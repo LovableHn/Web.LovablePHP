@@ -53,7 +53,7 @@
         </nav>
     </div>
     </header>
-    <div id="body-div" class="body " >
+    <div id="body-div" class="body ">
         <div class="card m-0 p-0" style="max-height: 78vh;" id="body-page">
             <div class="card-body  m-0 p-0 overflow-auto table-container" id="tableDiv">
 
@@ -400,7 +400,7 @@
                                 //ROW9
                                 datosRow9[dato.MESPRO][dato.CODCIA] = parseInt(dato.ACUNOR);
                             });
-                            
+
                             // Función para ordenar las claves según el orden de tiendasArray
                             function ordenarClaves(datosRow) {
                                 let clavesOrdenadas = [];
@@ -412,7 +412,7 @@
                                 clavesOrdenadas.push('0'); // Siempre terminar con 0 (total)
                                 return clavesOrdenadas;
                             }
-                            
+
                             var rowIndex = 1;
                             console.log(datosRow1)
                             for (let k = 0; k < arrayRegistros.length; k++) {
@@ -423,7 +423,7 @@
                                 rowtd +=
                                     '<td class="text-center align-middle fontS border border-dark sticky-col" style="background-color: ' +
                                     backgroundColor[k] + '">' + arrayRegistros[k] + '</td>';
-                                
+
                                 switch (rowIndex) {
                                     case 1:
                                         Object.keys(datosRow1).forEach(mes => {
@@ -907,7 +907,7 @@
                                         //ROW12
                                         datosRow12[dato.MESPRO][dato.CODCIA] = parseFloat(dato.TACUNO);
                                     });
-                                    
+
                                     // Función para ordenar las claves según el orden de tiendasArray
                                     function ordenarClaves(datosRow) {
                                         let clavesOrdenadas = [];
@@ -1533,7 +1533,7 @@
                                                 datosRow5[dato.MESPRO][dato.CODCIA] = (parseFloat(dato.TRANOR) / parseFloat(dato
                                                     .TOTTRA)) * 100;
                                             });
-                                            
+
                                             // Función para ordenar las claves según el orden de tiendasArray
                                             function ordenarClaves(datosRow) {
                                                 let clavesOrdenadas = [];

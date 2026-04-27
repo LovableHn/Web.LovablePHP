@@ -89,39 +89,39 @@
                 sendingEmail.classList.remove("d-none");
                 let url = "/API.LovablePHP/ZLO0037P/SEND/?numped=" + value + "&sendclie=" + valueCk;
                 fetch(url)
-                   .then((response) => response.json())
+                    .then((response) => response.json())
                     .then((data) => {
-                        if(data.code==200){
+                        if (data.code == 200) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Correo enviado',
                                 text: 'El correo se envió correctamente',
                             });
-                           numPedido.value = "";
-                        clienteck.checked = false;
-                        bgLoader.classList.add("d-none");
-                        sendingEmail.classList.add("d-none");
-                        }else{
+                            numPedido.value = "";
+                            clienteck.checked = false;
+                            bgLoader.classList.add("d-none");
+                            sendingEmail.classList.add("d-none");
+                        } else {
                             Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'El correo no se envió correctamente',
-                            }); 
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'El correo no se envió correctamente',
+                            });
                             bgLoader.classList.add("d-none");
                             sendingEmail.classList.add("d-none");
                         }
                     })
                     .catch(() => {
-                         Swal.fire({
+                        Swal.fire({
                             icon: 'error',
                             title: 'Error',
                             text: 'El correo no se envió correctamente',
-                            }); 
-                            bgLoader.classList.add("d-none");
-                            sendingEmail.classList.add("d-none");
-                    }); 
+                        });
+                        bgLoader.classList.add("d-none");
+                        sendingEmail.classList.add("d-none");
+                    });
 
-            
+
             }
         }
     </script>

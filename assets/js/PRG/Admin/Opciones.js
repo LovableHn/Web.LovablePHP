@@ -247,14 +247,14 @@ function editModule(id) {
                    <div class="col-12 col-lg-6 d-none">
                            <label class="form-label">Código</label>
                            <input type="text" class="form-control" id="txtModuloEdit" value="` +
-        response.data[0]["CODIGO"] +
-        `" maxlength="5" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese el identificador del módulo">
+      response.data[0]["CODIGO"] +
+      `" maxlength="5" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese el identificador del módulo">
                    </div>
                    <div class="col-12">
                            <label class="form-label">Descripción</label>
                            <input type="text" class="form-control" id="txtDescrpEdit" value="` +
-        response.data[0]["DESCRP"] +
-        `" maxlength="35" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
+      response.data[0]["DESCRP"] +
+      `" maxlength="35" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
                    </div>
                    <div class="col-12 col-lg-6">
                        <label class="form-label text-danger mt-2" id="lblErrorEdit"></label>
@@ -407,8 +407,8 @@ function createOpciones() {
                        <label class="form-label">Módulo</label>
                        <select class="form-select" id="txtModulo">
                            ` +
-      opcMod +
-      `
+    opcMod +
+    `
                        </select>
                </div>
                <div class="col-12 col-lg-6">
@@ -495,22 +495,22 @@ function editOpcion(id) {
        <div class="col-12 col-lg-6 d-none">
                        <label class="form-label">Código</label>
                        <input type="text" class="form-control" id="txtOpcionEdit" value="` +
-        response.data[0]["CODIGO"] +
-        `" maxlength="5" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese el identificador del módulo">
+      response.data[0]["CODIGO"] +
+      `" maxlength="5" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese el identificador del módulo">
                </div>
                <div class="col-12 col-lg-6">
                        <label class="form-label">Módulo</label>
                        <select class="form-select" id="txtModuloEdit">
                            ` +
-        opcMod +
-        `
+      opcMod +
+      `
                        </select>
                </div>
                <div class="col-12 col-lg-6">
                        <label class="form-label">Descripción</label>
                        <input type="text" class="form-control" id="txtDescrpEdit" value="` +
-        response.data[0]["DESCRP"] +
-        `" maxlength="35" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
+      response.data[0]["DESCRP"] +
+      `" maxlength="35" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
                </div>
                <div class="col-12 col-lg-6">
                    <label class="form-label text-danger mt-2" id="lblErrorEdit"></label>
@@ -687,8 +687,8 @@ function createProgramas() {
                        <label class="form-label">Módulo</label>
                        <select class="form-select" id="txtModulo">
                            ` +
-      opcMod +
-      `
+    opcMod +
+    `
                        </select>
                </div>
                <div class="col-12 col-lg-6" id="divOpcion">
@@ -729,8 +729,8 @@ function createProgramas() {
       `<label class="form-label">Opción</label>
                                        <select class="form-select" id="txtOpcion">
                                            ` +
-        opcOpc +
-        `
+      opcOpc +
+      `
                                        </select>`
     );
   });
@@ -816,8 +816,8 @@ function editProgramas(id) {
                        <label class="form-label">Módulo</label>
                        <select class="form-select" id="txtModuloEdit">
                            ` +
-        opcMod +
-        `
+      opcMod +
+      `
                        </select>
                </div>
                <div class="col-12 col-lg-6" id="divOpcionEdit">
@@ -829,17 +829,17 @@ function editProgramas(id) {
                <div class="col-12 col-lg-4 d-none">
                        <label class="form-label mt-3">Código</label>
                        <input type="text" class="form-control" id="txtCodigoEdit" value="` +
-        responseFind.data[0]["CODIGO"] +
-        `" maxlength="8" oninput="this.value = this.value.toUpperCase()" placeholder="Código del programa">
+      responseFind.data[0]["CODIGO"] +
+      `" maxlength="8" oninput="this.value = this.value.toUpperCase()" placeholder="Código del programa">
                        <input type="text" class="form-control d-none" id="txtCodigoEdit2" value="` +
-        responseFind.data[0]["CODIGO"] +
-        `">
+      responseFind.data[0]["CODIGO"] +
+      `">
                </div>
                <div class="col-12">
                        <label class="form-label mt-3">Descripción</label>
                        <input type="text" class="form-control" id="txtDescrpEdit" value="` +
-        responseFind.data[0]["DESCRP"] +
-        `" maxlength="50" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
+      responseFind.data[0]["DESCRP"] +
+      `" maxlength="50" oninput="this.value = this.value.toUpperCase()" placeholder="Ingrese la descripción del módulo">
                </div>
                <div class="col-12 col-lg-6">
                    <label class="form-label text-danger mt-2" id="lblErrorEdit"></label>
@@ -867,8 +867,8 @@ function editProgramas(id) {
       `<label class="form-label">Opción</label>
                                        <select class="form-select" id="txtOpcionEdit">
                                            ` +
-        opcOpc +
-        `
+      opcOpc +
+      `
                                        </select>`
     );
     $("#txtOpcionEdit").val(responseFind.data[0]["OPCION"]);
@@ -889,8 +889,8 @@ function editProgramas(id) {
         `<label class="form-label">Opción</label>
                                        <select class="form-select" id="txtOpcionEdit">
                                            ` +
-          opcOpc +
-          `
+        opcOpc +
+        `
                                        </select>`
       );
     });

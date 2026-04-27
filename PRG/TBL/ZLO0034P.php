@@ -69,7 +69,7 @@
           </div>
         </div>
         <div class="col-5th" style="padding-bottom: 1px;">
-          <div class="divUsuario "  >
+          <div class="divUsuario ">
             <div class="form-control rounded nowrap text-center" style="font-size:15px; padding-top: 7px; width: 100%;">
               <input class="form-check-input border border-2" type="checkbox" value="" id="btnColumns">
               <label class="form-check-label" for="btnColumns">
@@ -79,7 +79,8 @@
           </div>
         </div>
         <div class="col-5th">
-          <button type="button" class="btn btn-success" style="width: 100%; border-radius: 6px;" data-bs-toggle="modal" data-bs-target="#excelModal">Mandar a Excel</button>
+          <button type="button" class="btn btn-success" style="width: 100%; border-radius: 6px;" data-bs-toggle="modal"
+            data-bs-target="#excelModal">Mandar a Excel</button>
         </div>
       </div>
     </div>
@@ -175,7 +176,7 @@
                       getCookie("usuaCbb") == "" || getCookie("usuaCbb") == null ?
                         "ALL" :
                         getCookie("usuaCbb");
-                    
+
                     // Mostrar el combo de usuarios y agregar evento
                     cbbUsuario.addEventListener("change", function () {
                       setCookie("usuaCbb", cbbUsuario.value, 1);
@@ -399,7 +400,7 @@
             console.log(data.message);
           }
         });
-//
+      //
       createModal.addEventListener("show.bs.modal", function () {
         cbbAreas2.value = "";
         cbbServi2.value = "";
@@ -506,7 +507,7 @@
         zIndex: 10,
         plugins: ["RangePlugin"],
       });
-      
+
       // Inicializar modal de Excel
       let excelPicker = null;
       $('#excelModal').on('show.bs.modal', function () {
@@ -516,7 +517,7 @@
         let lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
         let fechaInicio = firstDay.toISOString().split('T')[0];
         let fechaFin = lastDay.toISOString().split('T')[0];
-        
+
         // Inicializar o actualizar el picker
         if (excelPicker) {
           excelPicker.destroy();
@@ -531,12 +532,12 @@
           }
         });
       });
-      
+
       // Evento click del botón Enviar
       $('#btnEnviarExcel').on('click', function () {
         let tipo = $('#excelTipo').val();
         let fecha = $('#excelFecha').val();
-        
+
         if (!tipo || tipo === '') {
           Swal.fire({
             icon: 'warning',
@@ -545,7 +546,7 @@
           });
           return;
         }
-        
+
         if (!fecha || fecha === '') {
           Swal.fire({
             icon: 'warning',
@@ -554,9 +555,9 @@
           });
           return;
         }
-        
+
         // Convertir fechas del formato "YYYY-MM-DD - YYYY-MM-DD" a "YYYYMMDD"
-        
+
         const fechaInicio = fecha.split(" - ")[0].split("/").reverse().join("");
         const fechaFin = fecha.split(" - ")[1].split("/").reverse().join("");
         console.log("Fecha Inicio:", fechaInicio);
@@ -568,7 +569,7 @@
           'terminado': 'C',
           'cerrado': 'D'
         };
-        
+
         let estado = estadosMap[tipo];
         console.log("Estado seleccionado:", estado);
         if (!estado) {
@@ -579,17 +580,17 @@
           });
           return;
         }
-        
+
         // Obtener datos del estado seleccionado
-        obtenerDatosPorEstado(estado, fechaInicio, fechaFin, tipo).then(function(result) {
+        obtenerDatosPorEstado(estado, fechaInicio, fechaFin, tipo).then(function (result) {
           // Exportar a Excel
-          exportarAExcel(result.data, result.headers, result.opcion, result.usuario).then(function() {
+          exportarAExcel(result.data, result.headers, result.opcion, result.usuario).then(function () {
             Swal.fire({
               icon: 'success',
               title: 'Éxito',
               text: 'Archivo Excel generado correctamente'
             });
-          }).catch(function(error) {
+          }).catch(function (error) {
             console.error('Error al exportar a Excel:', error);
             Swal.fire({
               icon: 'error',
@@ -598,7 +599,7 @@
             });
           });
 
-        }).catch(function(error) {
+        }).catch(function (error) {
           console.error('Error al recolectar datos:', error);
           Swal.fire({
             icon: 'error',
@@ -607,16 +608,16 @@
           });
         });
       });
-      
+
       // Función para exportar datos a Excel
       function exportarAExcel(data, headers, opcionNombre, usuarioReporte) {
-        return new Promise(function(resolve, reject) {
+        return new Promise(function (resolve, reject) {
           // Preparar datos para enviar al servidor
           const dataToExport = {
             columns: headers,
             rows: data
           };
-          
+
           // Realizar petición POST al endpoint
           fetch('https://portal.lovable.com.hn/lovableAdmin/api/excel', {
             method: 'POST',
@@ -626,59 +627,59 @@
             },
             body: JSON.stringify(dataToExport)
           })
-          .then(function(response) {
-            if (!response.ok) { 
-              throw new Error('Error en la respuesta del servidor: ' + response.status);
-            }
-            return response.arrayBuffer();
-          })
-          .then(function(data) {
-            // Crear blob con el ArrayBuffer recibido
-            const blob = new Blob([data], {
-              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('Error en la respuesta del servidor: ' + response.status);
+              }
+              return response.arrayBuffer();
+            })
+            .then(function (data) {
+              // Crear blob con el ArrayBuffer recibido
+              const blob = new Blob([data], {
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+              });
+
+              // Crear URL temporal para el blob
+              const url = window.URL.createObjectURL(blob);
+
+              // Generar fecha en formato YYYYMMDD
+              const ahora = new Date();
+              const año = ahora.getFullYear();
+              const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+              const dia = String(ahora.getDate()).padStart(2, '0');
+              const fechaFormato = año + mes + dia;
+
+              // Obtener nombre de usuario (si está vacío o es "ALL", usar "todos" o el usuario logueado)
+              let nombreUsuario = usuarioReporte || user || "todos";
+              if (nombreUsuario === "ALL" || nombreUsuario === "") {
+                nombreUsuario = nivel == 1 ? "todos" : user;
+              }
+
+              // Crear elemento <a> para descargar el archivo
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `${opcionNombre}-${nombreUsuario}-${fechaFormato}.xlsx`;
+
+              // Agregar al DOM, hacer click y remover
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+
+              // Revocar la URL temporal
+              window.URL.revokeObjectURL(url);
+
+              resolve();
+            })
+            .catch(function (error) {
+              console.error('Error al exportar a Excel:', error);
+              reject(error);
             });
-            
-            // Crear URL temporal para el blob
-            const url = window.URL.createObjectURL(blob);
-            
-            // Generar fecha en formato YYYYMMDD
-            const ahora = new Date();
-            const año = ahora.getFullYear();
-            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
-            const dia = String(ahora.getDate()).padStart(2, '0');
-            const fechaFormato = año + mes + dia;
-            
-            // Obtener nombre de usuario (si está vacío o es "ALL", usar "todos" o el usuario logueado)
-            let nombreUsuario = usuarioReporte || user || "todos";
-            if (nombreUsuario === "ALL" || nombreUsuario === "") {
-              nombreUsuario = nivel == 1 ? "todos" : user;
-            }
-            
-            // Crear elemento <a> para descargar el archivo
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${opcionNombre}-${nombreUsuario}-${fechaFormato}.xlsx`;
-            
-            // Agregar al DOM, hacer click y remover
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            
-            // Revocar la URL temporal
-            window.URL.revokeObjectURL(url);
-            
-            resolve();
-          })
-          .catch(function(error) {
-            console.error('Error al exportar a Excel:', error);
-            reject(error);
-          });
         });
       }
-      
+
       // Función para obtener datos por estado
       function obtenerDatosPorEstado(estado, fechaInicio, fechaFin, opcionNombre) {
-        return new Promise(function(resolve, reject) {
+        return new Promise(function (resolve, reject) {
           let ano = new Date().getFullYear();
           let mes = new Date().getMonth() + 1;
           let usuario = "";
@@ -689,28 +690,28 @@
           const cookieArea = getCookie("areaCbb");
           const cookieServi = getCookie("serviCbb");
           let numero = "";
-          
+
           // Aplicar la misma lógica que chargeTasks() para determinar usuario, area y servi
-            if (cookieUsua != "" && cookieUsua != null) {
-              usuario = cookieUsua;
-            } else {
-              usuario = document.getElementById("cbbUsuario") ? document.getElementById("cbbUsuario").value : "";
-            }
-            if (cookieArea != "" && cookieArea != null) {
-              area = cookieArea;
-            } else {
-              area = document.getElementById("cbbAreas") ? document.getElementById("cbbAreas").value : "";
-            }
-            if (cookieServi != "" && cookieServi != null) {
-              servi = cookieServi;
-            } else {
-              servi = document.getElementById("cbbServi") ? document.getElementById("cbbServi").value : "";
-            }
+          if (cookieUsua != "" && cookieUsua != null) {
+            usuario = cookieUsua;
+          } else {
+            usuario = document.getElementById("cbbUsuario") ? document.getElementById("cbbUsuario").value : "";
+          }
+          if (cookieArea != "" && cookieArea != null) {
+            area = cookieArea;
+          } else {
+            area = document.getElementById("cbbAreas") ? document.getElementById("cbbAreas").value : "";
+          }
+          if (cookieServi != "" && cookieServi != null) {
+            servi = cookieServi;
+          } else {
+            servi = document.getElementById("cbbServi") ? document.getElementById("cbbServi").value : "";
+          }
           let opcion = 0;
           if (btnColumns && btnColumns.checked) {
             opcion = 1;
           }
-          
+
           // No enviar parámetros de fecha a la API, se filtrará manualmente
           let urlTasks = `/API.LovablePHP/ZLO0034P/GetTasksB/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}&descrp=${descrp}&nivel=${estado}&eori=${fechaInicio}&efin=${fechaFin}&numero=${numero}`;
           fetch(urlTasks)
@@ -718,8 +719,8 @@
             .then((data) => {
               if (data.code == 200) {
                 // Filtrar datos por estado y por fecha manualmente
-                let datosFiltrados = data.data.filter(function(task) {
-                  
+                let datosFiltrados = data.data.filter(function (task) {
+
                   // Luego filtrar por fecha (usando el campo FECHA que es la fecha de creación)
                   if (task.FECHA) {
                     let fechaTask = task.FECHA.toString();
@@ -728,10 +729,10 @@
                       return true;
                     }
                   }
-                  
+
                   return false;
                 });
-                
+
                 // Mapeo de nombres de campos
                 let headers = [
                   "Usuario_Asignado",
@@ -751,7 +752,7 @@
                   "Total",
                   "Color"
                 ];
-                
+
                 // Crear objeto de mapeo basado en el array headers
                 let mapeoCampos = {
                   "CODCIA": headers[0],
@@ -772,9 +773,9 @@
                   "TOTALROWS": headers[15],
                   "COLOR": headers[16]
                 };
-                
+
                 // Renombrar campos en los datos filtrados
-                let datosRenombrados = datosFiltrados.map(function(task) {
+                let datosRenombrados = datosFiltrados.map(function (task) {
                   let nuevoObjeto = {};
                   for (let campo in task) {
                     if (mapeoCampos.hasOwnProperty(campo)) {
@@ -789,7 +790,7 @@
                   }
                   return nuevoObjeto;
                 });
-                
+
                 resolve({
                   opcion: opcionNombre,
                   estado: estado,
@@ -812,7 +813,7 @@
             });
         });
       }
-      
+
       closeButton.addEventListener("click", function () {
         closeAsigModal(objEl, objSour);
       });
@@ -1199,29 +1200,29 @@
           }
         }
       }
-        if (cookieUsua != "" && cookieUsua != null) {
-          usuario = cookieUsua;
-        } else {
-          usuario = document.getElementById("cbbUsuario").value;
-        }
-        if (cookieArea != "" && cookieArea != null) {
-          area = cookieArea;
-        } else {
-          area = document.getElementById("cbbAreas").value;
-        }
-        if (cookieServi != "" && cookieServi != null) {
-          servi = cookieServi;
-        } else {
-          servi = document.getElementById("cbbServi").value;
-        }
-      
+      if (cookieUsua != "" && cookieUsua != null) {
+        usuario = cookieUsua;
+      } else {
+        usuario = document.getElementById("cbbUsuario").value;
+      }
+      if (cookieArea != "" && cookieArea != null) {
+        area = cookieArea;
+      } else {
+        area = document.getElementById("cbbAreas").value;
+      }
+      if (cookieServi != "" && cookieServi != null) {
+        servi = cookieServi;
+      } else {
+        servi = document.getElementById("cbbServi").value;
+      }
+
       let opcion = 0;
       if (btnColumns.checked) {
         opcion = 1;
       }
       let urlTasks =
         `/API.LovablePHP/ZLO0034P/GetTasksB/?ano=${ano}&mes=${mes}&usuario=${usuario}&area=${area}&servi=${servi}&opc=${opcion}&descri=${user}&descrp=${descrp}&nivel=${tipoSearch}&eori=${dini}&efin=${dfin}&numero=${numero}`;
-        console.log("chargeTasks", urlTasks);
+      console.log("chargeTasks", urlTasks);
       const columnTables = document.querySelectorAll(".columnTable");
       columnTables.forEach(function (div) {
         div.innerHTML = `<div class="position-relative" style="height:100% !important; background-color: rgba(255,255,255,0.4)">
@@ -1357,7 +1358,7 @@
               responseData[0].FECINI.toString(),
               2
             );
-                    usuarioSolicitanteAsig.innerHTML = responseData[0].USUARI;
+            usuarioSolicitanteAsig.innerHTML = responseData[0].USUARI;
             departamentoCaso.innerHTML = responseData[0].DEPA;
             prioridadCaso.innerHTML = responseData[0].PRIORI;
             horaInicioRevision.innerHTML = formatHora(responseData[0].HORINI);
@@ -1985,36 +1986,36 @@
         lblError.innerHTML = "Al menos un encabezado es obligatorio";
       } else {
         lblError.innerHTML = "";
-          const dataSave = {
-            CIA: cia,
-            AREA: area,
-            SERVI: servi,
-            DEPA: depa,
-            SECC: secc,
-            ENCA1: enca1,
-            ENCA2: enca2,
-            FECHA: formatFecha(fecha, 3),
-            SOLI: soli,
-            ESTADO: "A",
-            USUGRA: user,
-            FECGRA: currentDate(),
-            HORGRA: currentTime(),
-            FILE: "",
-            EXTEN: "",
-          };
-          let url = "/API.LovablePHP/ZLO0034P/CreateTask/";
-          if (imagen) {
-            dataSave.EXTEN = imagen.type.split("/")[1];
-            if (dataSave.EXTEN.length > 5) {
-              dataSave.EXTEN = imagen.name.split(".")[1];
-            }
-            blobToBase64(imagen, (base64) => {
-              dataSave.FILE = base64;
-              fetchData(url, dataSave);
-            });
-          } else {
-            fetchData(url, dataSave);
+        const dataSave = {
+          CIA: cia,
+          AREA: area,
+          SERVI: servi,
+          DEPA: depa,
+          SECC: secc,
+          ENCA1: enca1,
+          ENCA2: enca2,
+          FECHA: formatFecha(fecha, 3),
+          SOLI: soli,
+          ESTADO: "A",
+          USUGRA: user,
+          FECGRA: currentDate(),
+          HORGRA: currentTime(),
+          FILE: "",
+          EXTEN: "",
+        };
+        let url = "/API.LovablePHP/ZLO0034P/CreateTask/";
+        if (imagen) {
+          dataSave.EXTEN = imagen.type.split("/")[1];
+          if (dataSave.EXTEN.length > 5) {
+            dataSave.EXTEN = imagen.name.split(".")[1];
           }
+          blobToBase64(imagen, (base64) => {
+            dataSave.FILE = base64;
+            fetchData(url, dataSave);
+          });
+        } else {
+          fetchData(url, dataSave);
+        }
       }
     }
 
@@ -2048,47 +2049,47 @@
         lblErrorEditA.innerHTML = "Al menos un encabezado es obligatorio";
       } else {
         lblErrorEditA.innerHTML = "";
-          const dataSave = {
-            CIA: cia,
-            CASO: caso,
-            AREA: area,
-            SERVI: servi,
-            DEPA: depa,
-            SECC: secc,
-            ENCA1: enca1,
-            ENCA2: enca2,
-            FECHA: formatFecha(fecha, 3),
-            SOLI: soli,
-            ESTADO: "A",
-            USUGRA: user,
-            FECGRA: currentDate(),
-            HORGRA: currentTime(),
-            ISNEW: "",
-            FILE: "",
-            EXTEN: "",
-          };
-          let url = "/API.LovablePHP/ZLO0034P/EditarTask/";
-          if (urlImage != "") {
-            dataSave.ISNEW = "N";
-            fetchDataU(url, dataSave);
-          } else {
-            dataSave.ISNEW = "S";
-            let imagen = document.getElementById("imagenInputEditA");
-            if (imagen === null) {
-              return;
-            }
-            if (imagen.files && imagen.files.length > 0) {
-              imagen = imagen.files[0];
-              dataSave.EXTEN = imagen.type.split("/")[1];
-              blobToBase64(imagen, (base64) => {
-                dataSave.FILE = base64;
-                fetchDataU(url, dataSave);
-              });
-            } else {
-              imagen = null;
-              fetchDataU(url, dataSave);
-            }
+        const dataSave = {
+          CIA: cia,
+          CASO: caso,
+          AREA: area,
+          SERVI: servi,
+          DEPA: depa,
+          SECC: secc,
+          ENCA1: enca1,
+          ENCA2: enca2,
+          FECHA: formatFecha(fecha, 3),
+          SOLI: soli,
+          ESTADO: "A",
+          USUGRA: user,
+          FECGRA: currentDate(),
+          HORGRA: currentTime(),
+          ISNEW: "",
+          FILE: "",
+          EXTEN: "",
+        };
+        let url = "/API.LovablePHP/ZLO0034P/EditarTask/";
+        if (urlImage != "") {
+          dataSave.ISNEW = "N";
+          fetchDataU(url, dataSave);
+        } else {
+          dataSave.ISNEW = "S";
+          let imagen = document.getElementById("imagenInputEditA");
+          if (imagen === null) {
+            return;
           }
+          if (imagen.files && imagen.files.length > 0) {
+            imagen = imagen.files[0];
+            dataSave.EXTEN = imagen.type.split("/")[1];
+            blobToBase64(imagen, (base64) => {
+              dataSave.FILE = base64;
+              fetchDataU(url, dataSave);
+            });
+          } else {
+            imagen = null;
+            fetchDataU(url, dataSave);
+          }
+        }
       }
     }
 

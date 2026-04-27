@@ -111,7 +111,7 @@
     let urlTable = "";
     document.addEventListener('DOMContentLoaded', async function () {
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      
+
       // Obtener permisos desde la API
       try {
         const response = await fetch(`/API.LovablePHP/Users/FIND/?codusu=${user}`);
@@ -921,13 +921,13 @@
       if (fecha == '' || fecha == null || fecha == 0) {
         return '';
       }
-      
+
       // Convertir a string si no lo es
       fecha = fecha.toString();
-      
+
       // Validar que la fecha tenga el formato correcto
       let year, month, day;
-      
+
       // Si la fecha está en formato ISO (YYYY-MM-DD)
       if (fecha.includes('-')) {
         const parts = fecha.split('-');
@@ -938,13 +938,13 @@
         } else {
           return '';
         }
-      } 
+      }
       // Si la fecha está en formato YYYYMMDD
       else if (fecha.length === 8) {
         year = fecha.substring(0, 4);
         month = fecha.substring(4, 6);
         day = fecha.substring(6, 8);
-      } 
+      }
       // Si la fecha está en formato DD/MM/YYYY
       else if (fecha.includes('/')) {
         const parts = fecha.split('/');
@@ -958,12 +958,12 @@
       } else {
         return '';
       }
-      
+
       // Validar que los valores sean números válidos
       if (isNaN(year) || isNaN(month) || isNaN(day)) {
         return '';
       }
-      
+
       switch (formato) {
         case 1:
           return year + "-" + month + "-" + day;

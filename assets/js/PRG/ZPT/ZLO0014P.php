@@ -3,7 +3,7 @@
     var filtroP = "";
     $(document).ready(function () {
         var usuario = '<?php echo $_SESSION['CODUSU']; ?>';
-        fetch(`/API.LOVABLEPHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)
+        fetch(`/API.LovablePHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)
             .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
             .then((data) => {
                 if (data.code == 200) {
@@ -52,7 +52,7 @@
             },
             "pageLength": 20,
             "ajax": {
-                "url": "/API.LOVABLEPHP/ZLO0014P/List/?agrup=" + agrupSelect,
+                "url": "/API.LovablePHP/ZLO0014P/List/?agrup=" + agrupSelect,
                 "type": "POST",
                 "complete": function (xhr) { },
                 error: function (xhr, status, error) {

@@ -6,7 +6,7 @@
         var anoing = '<?php echo isset($_SESSION['ANOING']) ? $_SESSION['ANOING'] : ''; ?>';
         var numemp = '<?php echo isset($_SESSION['NUMEMP']) ? $_SESSION['NUMEMP'] : ''; ?>';
 
-        // ── Routing: /LovablePHP/ZLOxxxxP  →  /LovablePHP/PRG/xxx/ZLOxxxxP.php ──
+        // ── Routing: /$_SESSION['PROJECT_DIR'] . "/ZLOxxxxP  →  /$_SESSION['PROJECT_DIR'] . "/PRG/xxx/ZLOxxxxP.php ──
         (function handleShortRoute() {
             const path = window.location.pathname;
             const shortRoute = /^\/(?:dev\/)?LovablePHP\/(ZLO[\w-]+?)(?:\.php)?$/i.exec(path);
@@ -25,11 +25,11 @@
                         if (data.code === 200) {
                             const parent = data.data.find((p) => p.CATNOM.toUpperCase() === parentProg);
                             const modulo = parent ? parent.DETC91 : "ZAI";
-                            window.location.replace(`/${isDev}LovablePHP/PRG/${modulo}/${progName}.php`);
+                            window.location.replace(`/${isDev}LovablePHP-Desarrollo/PRG/${modulo}/${progName}.php`);
                         }
                     })
                     .catch(() => {
-                        window.location.replace(`/${isDev}LovablePHP/PRG/ZAI/${progName}.php`);
+                        window.location.replace(`/${isDev}LovablePHP-Desarrollo/PRG/ZAI/${progName}.php`);
                     });
                 return;
             }
@@ -41,7 +41,7 @@
                     if (data.code === 200) {
                         const prog = data.data.find((p) => p.CATNOM.toUpperCase() === progName);
                         if (prog) {
-                            window.location.replace(`/${isDev}LovablePHP/PRG/${prog.DETC91}/${prog.CATNOM}.php`);
+                            window.location.replace(`/${isDev}LovablePHP-Desarrollo/PRG/${prog.DETC91}/${prog.CATNOM}.php`);
                         } else {
                             console.warn(`[Router] Programa "${progName}" no encontrado en el menú del usuario.`);
                         }
@@ -74,11 +74,11 @@
           <div class="fw-semibold">Opciones de administrador</div>
         </div>
         <a class="dropdown-item p-2"
-           href="/${isDev}LovablePHP/PRG/Admin/Usuarios.php">
+           href="/${isDev}LovablePHP-Desarrollo/PRG/Admin/Usuarios.php">
           <i class="fa-solid fa-user me-2"></i>Usuarios
         </a>
         <a class="dropdown-item p-2"
-           href="/${isDev}LovablePHP/PRG/Admin/Opciones.php">
+           href="/${isDev}LovablePHP-Desarrollo/PRG/Admin/Opciones.php">
           <i class="fa-solid fa-bars me-2"></i>Menú
         </a>
       </div>
@@ -134,7 +134,7 @@
         const pathname = window.location.pathname;
         const pathSegments = pathname.split("/").filter(Boolean);
         const prgIdx = pathSegments.findIndex(s => s.toUpperCase() === "PRG");
-        const module  = prgIdx >= 0 ? pathSegments[prgIdx + 1] ?? "" : "";
+        const module = prgIdx >= 0 ? pathSegments[prgIdx + 1] ?? "" : "";
         const program = prgIdx >= 0
             ? (pathSegments[prgIdx + 2] ?? "").replace(/\.php$/i, "").substring(0, 8).toUpperCase()
             : "";
@@ -247,7 +247,7 @@
                                                     `
                                                     <li class="nav-item">
                                                     <a class="nav-link ${isCurrentProg ? "active" : ""} " style="font-size:13px; white-space:normal;"
-                                                        href="/${isDev}LovablePHP/PRG/${p.DETC91}/${p.CATNOM}.php">
+                                                        href="/${isDev}LovablePHP-Desarrollo/PRG/${p.DETC91}/${p.CATNOM}.php">
                                                         <span class="nav-icon"></span>
                                                         <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
                                                         ${descProg(p.CATDE1).toUpperCase()}
@@ -289,6 +289,10 @@
                                                         ".fa-folder, .fa-folder-open"
                                                     );
                                                     if (i) i.classList.replace("fa-folder", "fa-folder-open");
+                                                    
+                                                    setTimeout(() => {
+                                                        this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                                    }, 50); // Small delay to let the animation start
                                                 }
                                             }, 300);
                                         });
@@ -389,7 +393,7 @@
         return null;
     }
     function logOut() {
-        window.location.assign('/<?php echo $_SESSION['DEV'] ?>LovablePHP/index.php?logout=1');
+        window.location.assign('/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/index.php?logout=1');
     }
     function combineNumbers(num1, num2) {
         let combined = num1 + num2;

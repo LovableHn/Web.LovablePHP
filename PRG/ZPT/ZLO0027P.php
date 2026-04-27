@@ -310,143 +310,142 @@
             let usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
             const cbbAgrup = document.getElementById('cbbAgrup');
 
-            fetch(`/API.LOVABLEPHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)       
-            .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
-            .then((data) => {
-                const codigosAceptados = ["10","11","12","13","14","15"];
-
-                if (data.code == 200) {
-                    var options = "";
-                    data.data.forEach(item => {
-                        if(codigosAceptados.includes(item['CODIGO']))
-                        {
-                            options += "<option value='" + item['CODIGO'] + "'>" + item['DESCRI'] + "</option>";
-                        }
-                    });
-                    cbbAgrup.innerHTML += options;  
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(options, "text/html");
-
-                    const firstOption = doc.querySelector("option");
-                    cbbAgrup.value = firstOption.value;
-                }
-            }).finally(() => {
-                fetch(`/API.LovablePHP/Users/FindTbyAgrup/?codusu=${usuario}&cia=${cbbAgrup.value}`)
+            fetch(`/API.LovablePHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)
                 .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
                 .then((data) => {
-                    if (data.code == 200) {
-                        for (let i = 0; i < data.data.length; i++) {
-                            if (data.data[i].COMCOD != 1 && data.data[i].COMCOD != 35) {
-                                tiendasOptions += '<option value="' + data.data[i].COMCOD.padStart(2, '0') + '">' + data.data[i].COMDES + '</option>';
-                            }
-                        }
-                    }
-                })
-                .finally(() => {
-                    cbbTienda.innerHTML = tiendasOptions;
-                    const cbbAno = document.getElementById('cbbAno');
+                    const codigosAceptados = ["10", "11", "12", "13", "14", "15"];
 
-                    cbbAgrup.addEventListener('change',  (event) => {
-                        chargeTable2();
-                        setTimeout(async () => {
-                            let urlTiendas = ' /API.LovablePHP/Users/FindTbyAgrup/?codusu=' + usuario + '&cia=' + cbbAgrup.value
-                            let responseTiendas = await ajaxRequest(urlTiendas).done(function(response){
-                                return response
-                            });
-                            const a = responseTiendas
-                            let tiendasOptions = '';
-                            if (responseTiendas.code == 200) {
-                                for (let i = 0; i < responseTiendas.data.length; i++) {
-                                    if (responseTiendas.data[i].COMCOD != 1 && responseTiendas.data[i].COMCOD != 35) {
-                                        tiendasOptions += '<option value="' + responseTiendas.data[i].COMCOD.padStart(2, '0') +
-                                            '">' +
-                                            responseTiendas.data[
-                                                i].COMDES + '</option>';
+                    if (data.code == 200) {
+                        var options = "";
+                        data.data.forEach(item => {
+                            if (codigosAceptados.includes(item['CODIGO'])) {
+                                options += "<option value='" + item['CODIGO'] + "'>" + item['DESCRI'] + "</option>";
+                            }
+                        });
+                        cbbAgrup.innerHTML += options;
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(options, "text/html");
+
+                        const firstOption = doc.querySelector("option");
+                        cbbAgrup.value = firstOption.value;
+                    }
+                }).finally(() => {
+                    fetch(`/API.LovablePHP/Users/FindTbyAgrup/?codusu=${usuario}&cia=${cbbAgrup.value}`)
+                        .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
+                        .then((data) => {
+                            if (data.code == 200) {
+                                for (let i = 0; i < data.data.length; i++) {
+                                    if (data.data[i].COMCOD != 1 && data.data[i].COMCOD != 35) {
+                                        tiendasOptions += '<option value="' + data.data[i].COMCOD.padStart(2, '0') + '">' + data.data[i].COMDES + '</option>';
                                     }
                                 }
                             }
+                        })
+                        .finally(() => {
                             cbbTienda.innerHTML = tiendasOptions;
+                            const cbbAno = document.getElementById('cbbAno');
+
+                            cbbAgrup.addEventListener('change', (event) => {
+                                chargeTable2();
+                                setTimeout(async () => {
+                                    let urlTiendas = ' /API.LovablePHP/Users/FindTbyAgrup/?codusu=' + usuario + '&cia=' + cbbAgrup.value
+                                    let responseTiendas = await ajaxRequest(urlTiendas).done(function (response) {
+                                        return response
+                                    });
+                                    const a = responseTiendas
+                                    let tiendasOptions = '';
+                                    if (responseTiendas.code == 200) {
+                                        for (let i = 0; i < responseTiendas.data.length; i++) {
+                                            if (responseTiendas.data[i].COMCOD != 1 && responseTiendas.data[i].COMCOD != 35) {
+                                                tiendasOptions += '<option value="' + responseTiendas.data[i].COMCOD.padStart(2, '0') +
+                                                    '">' +
+                                                    responseTiendas.data[
+                                                        i].COMDES + '</option>';
+                                            }
+                                        }
+                                    }
+                                    cbbTienda.innerHTML = tiendasOptions;
+                                    chargeTable();
+                                }, 1000)
+                            });
+                            cbbTienda.addEventListener('change', (event) => {
+                                chargeTable();
+                            });
+                            cbbAno.addEventListener('change', (event) => {
+                                chargeTable();
+                                chargeTable2();
+                            });
+                            const btnExport = document.getElementById('btnExport');
+                            btnExport.addEventListener("click", async () => {
+                                let valAno = parseInt(cbbAno.value);
+                                let valAgrup = cbbTienda.value;
+                                const url = `/API.LovablePHP/ZLO0027P/Export/?anopro=${valAno}&cia=${valAgrup}`;
+
+                                try {
+                                    const response = await fetch(url);
+
+                                    if (!response.ok) {
+                                        throw new Error(`Error en la descarga: ${response.statusText}`);
+                                    }
+
+                                    const blob = await response.blob();
+                                    const fileUrl = window.URL.createObjectURL(blob);
+                                    const a = document.createElement("a");
+
+                                    a.href = fileUrl;
+                                    a.download = `MesesInventario_${cbbTienda.options[cbbTienda.selectedIndex].text}.xlsx`;
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                    window.URL.revokeObjectURL(fileUrl);
+
+                                } catch (error) {
+                                    console.error("Error al descargar el archivo:", error);
+                                }
+                            });
+                            const btnExport2 = document.getElementById('btnExport-2');
+                            btnExport2.addEventListener("click", async () => {
+                                let valAno = parseInt(cbbAno.value);
+                                let valAgrup = cbbAgrup.value;
+                                const url = `/API.LovablePHP/ZLO0027P/Export2/?anopro=${valAno}&cia=${valAgrup}`;
+
+                                try {
+                                    const response = await fetch(url);
+
+                                    if (!response.ok) {
+                                        throw new Error(`Error en la descarga: ${response.statusText}`);
+                                    }
+
+                                    const blob = await response.blob();
+                                    const fileUrl = window.URL.createObjectURL(blob);
+                                    const a = document.createElement("a");
+
+                                    a.href = fileUrl;
+                                    a.download = `MesesInventario_${cbbAgrup.options[cbbAgrup.selectedIndex].text}.xlsx`;
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                    window.URL.revokeObjectURL(fileUrl);
+
+                                } catch (error) {
+                                    console.error("Error al descargar el archivo:", error);
+                                }
+                            });
+
                             chargeTable();
-                        }, 1000)
-                    });
-                    cbbTienda.addEventListener('change', (event) => {
-                        chargeTable();
-                    });
-                    cbbAno.addEventListener('change', (event) => {
-                        chargeTable();
-                        chargeTable2();
-                    });
-                    const btnExport = document.getElementById('btnExport');
-                    btnExport.addEventListener("click", async () => {
-                        let valAno = parseInt(cbbAno.value);
-                        let valAgrup = cbbTienda.value;
-                        const url = `/API.LovablePHP/ZLO0027P/Export/?anopro=${valAno}&cia=${valAgrup}`;
-
-                        try {
-                            const response = await fetch(url);
-
-                            if (!response.ok) {
-                                throw new Error(`Error en la descarga: ${response.statusText}`);
-                            }
-
-                            const blob = await response.blob();
-                            const fileUrl = window.URL.createObjectURL(blob);
-                            const a = document.createElement("a");
-
-                            a.href = fileUrl;
-                            a.download = `MesesInventario_${cbbTienda.options[cbbTienda.selectedIndex].text}.xlsx`;
-                            document.body.appendChild(a);
-                            a.click();
-                            document.body.removeChild(a);
-                            window.URL.revokeObjectURL(fileUrl);
-
-                        } catch (error) {
-                            console.error("Error al descargar el archivo:", error);
-                        }
-                    });
-                    const btnExport2 = document.getElementById('btnExport-2');
-                    btnExport2.addEventListener("click", async () => {
-                        let valAno = parseInt(cbbAno.value);
-                        let valAgrup = cbbAgrup.value;
-                        const url = `/API.LovablePHP/ZLO0027P/Export2/?anopro=${valAno}&cia=${valAgrup}`;
-
-                        try {
-                            const response = await fetch(url);
-
-                            if (!response.ok) {
-                                throw new Error(`Error en la descarga: ${response.statusText}`);
-                            }
-
-                            const blob = await response.blob();
-                            const fileUrl = window.URL.createObjectURL(blob);
-                            const a = document.createElement("a");
-
-                            a.href = fileUrl;
-                            a.download = `MesesInventario_${cbbAgrup.options[cbbAgrup.selectedIndex].text}.xlsx`;
-                            document.body.appendChild(a);
-                            a.click();
-                            document.body.removeChild(a);
-                            window.URL.revokeObjectURL(fileUrl);
-
-                        } catch (error) {
-                            console.error("Error al descargar el archivo:", error);
-                        }
-                    });
-
-                    chargeTable();
-                    chargeTable2();
-                })
+                            chargeTable2();
+                        })
 
 
 
 
-        });
-            })
+                });
+        })
 
 
-            const cbbTienda = document.getElementById('cbbTienda');
-            let tiendasOptions = '';
-            
+        const cbbTienda = document.getElementById('cbbTienda');
+        let tiendasOptions = '';
+
         async function chargeTable() {
             lineMIN06M1 = []; lineMIN06M2 = []; lineMIN06M3 = []; lineMIN06M4 = []; lineMIN06M5 = [];
             let valAno = parseInt(cbbAno.value);

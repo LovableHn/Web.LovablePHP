@@ -31,11 +31,11 @@ const basePortalUrl =
     ? "https://portal.lovable.com.hn"
     : "http://172.16.15.20";
 document.addEventListener("DOMContentLoaded", function () {
-  $("#menuFilter").fadeOut("fast", function () {});
-  $("#loaderScreen").fadeOut("fast", function () {});
+  $("#menuFilter").fadeOut("fast", function () { });
+  $("#loaderScreen").fadeOut("fast", function () { });
 
   btnFilter.addEventListener("click", () => {
-    $("#menuFilter").fadeToggle("slow", function () {});
+    $("#menuFilter").fadeToggle("slow", function () { });
   });
   btnExport.addEventListener("click", () => {
     var excelButton = table.buttons(".buttons-excel");
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   $('input[name="btnOrderValue"]').on("click", () => {
     if (formato == 0) {
-      $("#menuFilter").fadeOut("fast", function () {});
+      $("#menuFilter").fadeOut("fast", function () { });
       btnor = document.querySelector(
         'input[name="btnOrderValue"]:checked'
       ).value;
@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         marca = 900;
       }
-      $("#menuFilter").fadeOut("fast", function () {});
+      $("#menuFilter").fadeOut("fast", function () { });
       searchBox.value = "";
       searchVal = 0;
       handleChange();
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", function () {
       selectedOrder.checked = false;
     }
     $("#btn" + marca).prop("checked", true);
-    $("#menuFilter").fadeOut("fast", function () {});
+    $("#menuFilter").fadeOut("fast", function () { });
     searchBox.value = "";
     searchVal = 0;
     handleChange();
@@ -413,9 +413,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -432,9 +432,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ ‎"
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 0,
-                  maximumFractionDigits: 0,
-                });
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              });
           },
         });
         break;
@@ -449,9 +449,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -466,9 +466,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -483,9 +483,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -500,9 +500,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -517,9 +517,9 @@ document.addEventListener("DOMContentLoaded", function () {
               isNaN(parseFloat(data)) || parseFloat(data) == 0
                 ? 0
                 : parseFloat(data).toLocaleString("es-419", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  });
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                });
             return cantidad != 0
               ? `<button onClick="cantidadesByStyle(this,1,${cantidad})" class="btn btn-light p-0 m-0 fs-14 px-1" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Ver detalles de apartados">${cantidad}</button>`
               : " ";
@@ -535,9 +535,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -551,9 +551,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 0,
-                  maximumFractionDigits: 0,
-                });
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              });
           },
         });
         break;
@@ -568,9 +568,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -588,9 +588,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -606,9 +606,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -622,9 +622,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -639,9 +639,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 0,
-                  maximumFractionDigits: 0,
-                });
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              });
           },
         });
         break;
@@ -655,9 +655,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -672,9 +672,9 @@ document.addEventListener("DOMContentLoaded", function () {
               isNaN(parseFloat(data)) || parseFloat(data) == 0
                 ? 0
                 : parseFloat(data).toLocaleString("es-419", {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  });
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                });
             return cantidad != 0
               ? `<button onClick="cantidadesByStyle(this,0,${cantidad})" class="btn btn-light p-0 m-0 fs-14 px-1" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Ver detalles de apartados">${cantidad}</button>`
               : " ";
@@ -691,9 +691,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -707,9 +707,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -734,9 +734,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return isNaN(parseFloat(data)) || parseFloat(data) == 0
               ? "‎ "
               : parseFloat(data).toLocaleString("es-419", {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                });
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              });
           },
         });
         break;
@@ -747,7 +747,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll("a.toggle-vis").forEach((el) => {
     el.addEventListener("click", function (e) {
       e.preventDefault();
-      $("#loaderScreen").fadeIn("fast", function () {});
+      $("#loaderScreen").fadeIn("fast", function () { });
       setTimeout(() => {
         let columnIdx = e.target.getAttribute("data-column");
         let column = table.column(columnIdx);
@@ -784,7 +784,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         }
         setCookie("columnsVisible", columnsNoVisible, 1);
-        $("#loaderScreen").fadeOut("fast", function () {});
+        $("#loaderScreen").fadeOut("fast", function () { });
       }, 200);
     });
   });
@@ -908,10 +908,10 @@ function chargeTable(
       url: url,
       type: "POST",
       beforeSend: function () {
-        $("#loaderScreen").fadeIn("fast", function () {});
+        $("#loaderScreen").fadeIn("fast", function () { });
       },
       complete: function (xhr) {
-        $("#loaderScreen").fadeOut("fast", function () {});
+        $("#loaderScreen").fadeOut("fast", function () { });
         enabledButtons();
         var registrosMismoEstilo = [];
         var table = $("#myTablePlaneacion").DataTable();
@@ -933,7 +933,7 @@ function chargeTable(
         document
           .getElementById("myTablePlaneacion")
           .addEventListener("dblclick", function (event) {
-            $("#loaderScreen").fadeIn("fast", function () {});
+            $("#loaderScreen").fadeIn("fast", function () { });
             setTimeout(() => {
               var target = event.target.closest(".clickable-row");
               if (target) {
@@ -949,7 +949,7 @@ function chargeTable(
                 });
                 openModalVentas(estiloValue, registrosFiltrados);
               }
-              $("#loaderScreen").fadeOut("fast", function () {});
+              $("#loaderScreen").fadeOut("fast", function () { });
             }, 200);
           });
       },
@@ -984,7 +984,7 @@ function chargeTable(
         className: "d-none",
         title: "ReportePlaneacion",
         action: function (e, dt, button, config) {
-          $("#loaderScreen").fadeIn("fast", function () {});
+          $("#loaderScreen").fadeIn("fast", function () { });
           disabledButtons();
           setTimeout(() => {
             $.fn.dataTable.ext.buttons.excelHtml5.action.call(
@@ -995,7 +995,7 @@ function chargeTable(
               config
             );
             enabledButtons();
-            $("#loaderScreen").fadeOut("fast", function () {});
+            $("#loaderScreen").fadeOut("fast", function () { });
           }, 200);
         },
         messageTop:
@@ -1415,9 +1415,9 @@ function chargeTable(
               if (cellE.text() === "L") {
                 if (
                   parseFloat($('c[r^="R"]', row).text()) <=
-                    parseFloat($('c[r^="Q"]', row).text()) ||
+                  parseFloat($('c[r^="Q"]', row).text()) ||
                   parseFloat($('c[r^="U"]', row).text()) <=
-                    parseFloat($('c[r^="Q"]', row).text()) ||
+                  parseFloat($('c[r^="Q"]', row).text()) ||
                   isNaN(parseFloat($('c[r^="U"]', row).text())) ||
                   isNaN(parseFloat($('c[r^="R"]', row).text()))
                 ) {
@@ -1445,9 +1445,9 @@ function chargeTable(
                 } else {
                   if (
                     parseFloat($('c[r^="R"]', row).text()) <=
-                      parseFloat($('c[r^="Q"]', row).text()) + 1 ||
+                    parseFloat($('c[r^="Q"]', row).text()) + 1 ||
                     parseFloat($('c[r^="U"]', row).text()) <=
-                      parseFloat($('c[r^="Q"]', row).text()) + 1
+                    parseFloat($('c[r^="Q"]', row).text()) + 1
                   ) {
                     $('c[r^="F"], c[r^="R"]', row).attr(
                       "s",
@@ -1499,9 +1499,9 @@ function chargeTable(
               if (cellE.text() === "L") {
                 if (
                   parseFloat($('c[r^="Z"]', row).text()) <=
-                    parseFloat($('c[r^="Y"]', row).text()) ||
+                  parseFloat($('c[r^="Y"]', row).text()) ||
                   parseFloat($('c[r^="AC"]', row).text()) <=
-                    parseFloat($('c[r^="Y"]', row).text()) ||
+                  parseFloat($('c[r^="Y"]', row).text()) ||
                   isNaN(parseFloat($('c[r^="AC"]', row).text())) ||
                   isNaN(parseFloat($('c[r^="Z"]', row).text()))
                 ) {
@@ -1543,9 +1543,9 @@ function chargeTable(
                 } else {
                   if (
                     parseFloat($('c[r^="Z"]', row).text()) <=
-                      parseFloat($('c[r^="Y"]', row).text()) + 1 ||
+                    parseFloat($('c[r^="Y"]', row).text()) + 1 ||
                     parseFloat($('c[r^="AC"]', row).text()) <=
-                      parseFloat($('c[r^="Y"]', row).text()) + 1
+                    parseFloat($('c[r^="Y"]', row).text()) + 1
                   ) {
                     $('c[r^="Y"]', row).attr("s", textgreen1Amarillo);
                     $('c[r^="L"], c[r^="AA"], c[r^="AD"]', row).attr(
@@ -1699,8 +1699,8 @@ function refreshTable(
   formato,
   searchVal
 ) {
-  $("#menuFilter").fadeOut("fast", function () {});
-  $("#loaderScreen").fadeIn("fast", function () {});
+  $("#menuFilter").fadeOut("fast", function () { });
+  $("#loaderScreen").fadeIn("fast", function () { });
   $("#lblOrder1").removeClass("btn-warning");
   $("#lblOrder2").removeClass("btn-warning");
   setTimeout(() => {
@@ -1840,15 +1840,15 @@ function openModalVentas(estilo, data) {
         options +=
           "<td class='text-end'>" +
           (isNaN(parseFloat(responseResumen.data[i]["INGRE"])) ||
-          parseFloat(responseResumen.data[i]["INGRE"]) == 0
+            parseFloat(responseResumen.data[i]["INGRE"]) == 0
             ? "&#160;"
             : parseFloat(responseResumen.data[i]["INGRE"]).toLocaleString(
-                "es-419",
-                {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                }
-              )) +
+              "es-419",
+              {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }
+            )) +
           "</td>";
       } else {
         options += "<td></td>";
@@ -1857,15 +1857,15 @@ function openModalVentas(estilo, data) {
         options +=
           "<td class='text-end'>" +
           (isNaN(parseFloat(responseResumen.data[i]["VENDI"])) ||
-          parseFloat(responseResumen.data[i]["VENDI"]) == 0
+            parseFloat(responseResumen.data[i]["VENDI"]) == 0
             ? "&#160;"
             : parseFloat(responseResumen.data[i]["VENDI"]).toLocaleString(
-                "es-419",
-                {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                }
-              )) +
+              "es-419",
+              {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }
+            )) +
           "</td>";
       } else {
         options += "<td></td>";
@@ -1874,15 +1874,15 @@ function openModalVentas(estilo, data) {
         options +=
           "<td class='text-end'>" +
           (isNaN(parseFloat(responseResumen.data[i]["PERDI"])) ||
-          parseFloat(responseResumen.data[i]["PERDI"]) == 0
+            parseFloat(responseResumen.data[i]["PERDI"]) == 0
             ? "&#160;"
             : parseFloat(responseResumen.data[i]["PERDI"]).toLocaleString(
-                "es-419",
-                {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
-                }
-              )) +
+              "es-419",
+              {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }
+            )) +
           "</td>";
       } else {
         options += "<td></td>";
@@ -2039,279 +2039,279 @@ function chargeDetalles(numano, estilo) {
       options +=
         "<td class='text-end text-info'>" +
         (isNaN(parseFloat(data[i]["UNIVAA"])) ||
-        parseFloat(data[i]["UNIVAA"]) == 0
+          parseFloat(data[i]["UNIVAA"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["UNIVAA"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-info'>" +
         (isNaN(parseFloat(data[i]["UPRMAC"])) ||
-        parseFloat(data[i]["UPRMAC"]) == 0
+          parseFloat(data[i]["UPRMAC"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["UPRMAC"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options += "<td class='text-end'>" + data[i]["NUMMES"] + "</td>";
       options +=
         "<td class='text-end text-darkblue'>" +
         (isNaN(parseFloat(data[i]["UVENRE"])) ||
-        parseFloat(data[i]["UVENRE"]) == 0
+          parseFloat(data[i]["UVENRE"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["UVENRE"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["UVNRPR"])) ||
-        parseFloat(data[i]["UVNRPR"]) == 0
+          parseFloat(data[i]["UVNRPR"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["UVNRPR"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-violet'>" +
         (isNaN(parseFloat(data[i]["INVAPA"])) ||
-        parseFloat(data[i]["INVAPA"]) == 0
+          parseFloat(data[i]["INVAPA"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["INVAPA"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-success'>" +
         (isNaN(parseFloat(data[i]["INVPTE"])) ||
-        parseFloat(data[i]["INVPTE"]) == 0
+          parseFloat(data[i]["INVPTE"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["INVPTE"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V1"])) || parseFloat(data[i]["V1"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V1"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V2"])) || parseFloat(data[i]["V2"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V2"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V3"])) || parseFloat(data[i]["V3"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V3"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V4"])) || parseFloat(data[i]["V4"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V4"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V5"])) || parseFloat(data[i]["V5"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V5"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V6"])) || parseFloat(data[i]["V6"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V6"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown '>" +
         (isNaN(parseFloat(data[i]["V7"])) || parseFloat(data[i]["V7"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V7"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V8"])) || parseFloat(data[i]["V8"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V8"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V9"])) || parseFloat(data[i]["V9"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V9"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V10"])) || parseFloat(data[i]["V10"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V10"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V11"])) || parseFloat(data[i]["V11"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V11"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-brown'>" +
         (isNaN(parseFloat(data[i]["V12"])) || parseFloat(data[i]["V12"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["V12"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger '>" +
         (isNaN(parseFloat(data[i]["PV1"])) || parseFloat(data[i]["PV1"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV1"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV2"])) || parseFloat(data[i]["PV2"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV2"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV3"])) || parseFloat(data[i]["PV3"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV3"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV4"])) || parseFloat(data[i]["PV4"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV4"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV5"])) || parseFloat(data[i]["PV5"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV5"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV6"])) || parseFloat(data[i]["PV6"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV6"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger '>" +
         (isNaN(parseFloat(data[i]["PV7"])) || parseFloat(data[i]["PV7"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV7"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV8"])) || parseFloat(data[i]["PV8"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV8"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV9"])) || parseFloat(data[i]["PV9"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV9"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV10"])) || parseFloat(data[i]["PV10"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV10"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV11"])) || parseFloat(data[i]["PV11"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV11"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options +=
         "<td class='text-end text-danger'>" +
         (isNaN(parseFloat(data[i]["PV12"])) || parseFloat(data[i]["PV12"]) == 0
           ? "&#160;"
           : parseFloat(data[i]["PV12"]).toLocaleString("es-419", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })) +
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })) +
         "</td>";
       options += "</tr>";
     }
@@ -2534,7 +2534,7 @@ function chargeDetalles(numano, estilo) {
           var textpurple = lastXfIndex + 15;
           $("c[r=A1] t", sheet).text(
             "REPORTE DE PLANEACION AGREGADA DE OPERACIONES Y VENTAS DETALLE: " +
-              estilo
+            estilo
           );
           $("row:eq(0) c", sheet).attr("s", greyBoldCentered);
           $("row:eq(1) c", sheet).attr("s", 7);
@@ -2710,30 +2710,25 @@ function cantidadesByStyle(button, vend, total) {
         data.data.forEach((apartado) => {
           const dias = diasTranscurridos(apartado.FECTRA, fec);
           tableCantidadesBody.innerHTML += `<tr>
-                                            <td class="text-center fw-light">${
-                                              apartado.NUMPED
-                                            }</td>
+                                            <td class="text-center fw-light">${apartado.NUMPED
+            }</td>
                                             <td class="text-end fw-light">${parseFloat(
-                                              apartado.CANAPA
-                                            ).toFixed(2)}</td>
-                                            <td class="text-start fw-light">${
-                                              apartado.CODVEN
-                                            } ${apartado.MAENO3}</td>
-                                            <td class="text-start fw-light">${
-                                              apartado.CODCL1
-                                            } ${apartado.CODCL2} ${
-            apartado.MAENO4
-          }</td>
+              apartado.CANAPA
+            ).toFixed(2)}</td>
+                                            <td class="text-start fw-light">${apartado.CODVEN
+            } ${apartado.MAENO3}</td>
+                                            <td class="text-start fw-light">${apartado.CODCL1
+            } ${apartado.CODCL2} ${apartado.MAENO4
+            }</td>
                                             <td class="text-start fw-light">${formatFecha(
-                                              apartado.FECTRA
-                                            )}</td>
+              apartado.FECTRA
+            )}</td>
                                             <td class="text-end fw-light">${dias}</td>
-                                            <td class="text-end fw-light">${
-                                              apartado.TIPMON
-                                            }</td>
+                                            <td class="text-end fw-light">${apartado.TIPMON
+            }</td>
                                             <td class="text-end fw-light">${parseFloat(
-                                              apartado.VALNET
-                                            ).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
+              apartado.VALNET
+            ).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
                                             
                                           </tr>`;
         });
@@ -2741,8 +2736,8 @@ function cantidadesByStyle(button, vend, total) {
                                           <td colspan="6"></td>
                                           <td class="text-end">TOTAL: </td>
                                           <td class="text-end">${parseFloat(
-                                            total
-                                          ).toFixed(2)}</td>
+          total
+        ).toFixed(2)}</td>
                                         </tr>`;
       } else {
         tableCantidadesBody.innerHTML = `<tr>

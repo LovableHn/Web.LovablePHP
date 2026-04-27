@@ -1355,7 +1355,7 @@ function delRow4(index) {
   $("#lblEncasEditA").append(span);
 }
 function addRow5() {
-  let input= document.getElementById("inputDescripB");
+  let input = document.getElementById("inputDescripB");
   if (input.value != "") {
     desTecnicaEdit.push(input.value);
 
@@ -1415,33 +1415,33 @@ function createCase() {
     lblError.innerHTML = "Al menos un encabezado es obligatorio";
   } else {
     lblError.innerHTML = "";
-      const dataSave = {
-        CIA: cia,
-        AREA: area,
-        SERVI: servi,
-        DEPA: depa,
-        SECC: secc,
-        ENCA1: enca1,
-        ENCA2: enca2,
-        FECHA: fecha,
-        SOLI: soli,
-        ESTADO: "A",
-        USUGRA: user,
-        FECGRA: currentDate(),
-        HORGRA: currentTime(),
-        FILE: "",
-        EXTEN: "",
-      };
-      let url = "/API.LovablePHP/ZLO0034P/CreateTask/";
-      if (imagen) {
-        dataSave.EXTEN = imagen.type.split("/")[1];
-        blobToBase64(imagen, (base64) => {
-          dataSave.FILE = base64;
-          fetchData(url, dataSave);
-        });
-      } else {
+    const dataSave = {
+      CIA: cia,
+      AREA: area,
+      SERVI: servi,
+      DEPA: depa,
+      SECC: secc,
+      ENCA1: enca1,
+      ENCA2: enca2,
+      FECHA: fecha,
+      SOLI: soli,
+      ESTADO: "A",
+      USUGRA: user,
+      FECGRA: currentDate(),
+      HORGRA: currentTime(),
+      FILE: "",
+      EXTEN: "",
+    };
+    let url = "/API.LovablePHP/ZLO0034P/CreateTask/";
+    if (imagen) {
+      dataSave.EXTEN = imagen.type.split("/")[1];
+      blobToBase64(imagen, (base64) => {
+        dataSave.FILE = base64;
         fetchData(url, dataSave);
-      }
+      });
+    } else {
+      fetchData(url, dataSave);
+    }
   }
 }
 
@@ -1476,51 +1476,50 @@ function editCasoA() {
   } else {
     lblErrorEditA.innerHTML = "";
     const dataSave = {
-        CIA: cia,
-        CASO: caso,
-        AREA: area,
-        SERVI: servi,
-        DEPA: depa,
-        SECC: secc,
-        ENCA1: enca1,
-        ENCA2: enca2,
-        FECHA: fecha,
-        SOLI: soli,
-        ESTADO: "A",
-        USUGRA: user,
-        FECGRA: currentDate(),
-        HORGRA: currentTime(),
-        ISNEW: "",
-        FILE: "",
-        EXTEN: "",
-      };
-      let url = "/API.LovablePHP/ZLO0034P/EditarTask/";
-      if (urlImage != "") {
-        dataSave.ISNEW = "N";
-        fetchDataU(url, dataSave);
-      } else {
-        dataSave.ISNEW = "S";
-        let imagen = document.getElementById("imagenInputEditA");
-        if (imagen === null) {
-          return;
-        }
-        if (imagen.files && imagen.files.length > 0) {
-          imagen = imagen.files[0];
-          dataSave.EXTEN = imagen.type.split("/")[1];
-          blobToBase64(imagen, (base64) => {
-            dataSave.FILE = base64;
-            fetchDataU(url, dataSave);
-          });
-        } else {
-          imagen = null;
-          fetchDataU(url, dataSave);
-        }
+      CIA: cia,
+      CASO: caso,
+      AREA: area,
+      SERVI: servi,
+      DEPA: depa,
+      SECC: secc,
+      ENCA1: enca1,
+      ENCA2: enca2,
+      FECHA: fecha,
+      SOLI: soli,
+      ESTADO: "A",
+      USUGRA: user,
+      FECGRA: currentDate(),
+      HORGRA: currentTime(),
+      ISNEW: "",
+      FILE: "",
+      EXTEN: "",
+    };
+    let url = "/API.LovablePHP/ZLO0034P/EditarTask/";
+    if (urlImage != "") {
+      dataSave.ISNEW = "N";
+      fetchDataU(url, dataSave);
+    } else {
+      dataSave.ISNEW = "S";
+      let imagen = document.getElementById("imagenInputEditA");
+      if (imagen === null) {
+        return;
       }
+      if (imagen.files && imagen.files.length > 0) {
+        imagen = imagen.files[0];
+        dataSave.EXTEN = imagen.type.split("/")[1];
+        blobToBase64(imagen, (base64) => {
+          dataSave.FILE = base64;
+          fetchDataU(url, dataSave);
+        });
+      } else {
+        imagen = null;
+        fetchDataU(url, dataSave);
+      }
+    }
   }
 }
-function editCasoB()
-{
- let usuasi = cbbUsuasiEditB.value;
+function editCasoB() {
+  let usuasi = cbbUsuasiEditB.value;
   let priori = inputProriB.value;
   let fecLimit = inputfecLimitB.value;
   let descrip = desTecnicaEdit;
@@ -1776,7 +1775,7 @@ function editarCasoB(caso) {
     .then((data) => {
       if (data.code == 200) {
         $("#lblDescripB").empty();
-        const response= data.data;
+        const response = data.data;
         response.forEach((ficha, i) => {
           desTecnicaEdit.push(ficha.DESCRI);
           $("#lblDescripB").append(`<div class="d-flex" style="width:100%;">

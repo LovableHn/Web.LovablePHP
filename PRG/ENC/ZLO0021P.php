@@ -89,9 +89,9 @@
                 sendingEmail.classList.remove("d-none");
                 let url = "/API.LovablePHP/ZLO0021P/SEND/?numped=" + value + "&sendclie=" + valueCk;
                 fetch(url)
-                   .then((response) => response.json())
+                    .then((response) => response.json())
                     .then((data) => {
-                        if(data.code==200){
+                        if (data.code == 200) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Correo enviado',
@@ -101,12 +101,12 @@
                             clienteck.checked = false;
                             bgLoader.classList.add("d-none");
                             sendingEmail.classList.add("d-none");
-                        }else{
+                        } else {
                             Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'El correo no se envió correctamente',
-                            }); 
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'El correo no se envió correctamente',
+                            });
                             bgLoader.classList.add("d-none");
                             sendingEmail.classList.add("d-none");
                         }
@@ -116,9 +116,9 @@
                             icon: 'error',
                             title: 'Error',
                             text: 'El correo no se envió correctamente',
-                            }); 
-                            bgLoader.classList.add("d-none");
-                            sendingEmail.classList.add("d-none");
+                        });
+                        bgLoader.classList.add("d-none");
+                        sendingEmail.classList.add("d-none");
                     });
             }
         }

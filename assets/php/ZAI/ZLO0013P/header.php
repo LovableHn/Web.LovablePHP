@@ -15,6 +15,10 @@
         integrity="sha512-hZL8cWjOAFfWZza/p0uD0juwMeIuyLhAd5QDodiK4sBp1sG7BIeE1TbMGIbnUcUgwm3lVSWJzBK6KxqYTiDGkg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
+        body.dark-mode .table> :not(caption)>*>* {
+            background-color: #1e293b !important;
+        }
+
         html,
         body {
             height: 100%;
@@ -183,22 +187,30 @@
             font-size: 14px !important;
         }
 
-        .total-row  button {
+        .total-row button {
             display: none;
 
         }
 
 
         .total-row .subclass button {
-            display: inline;       /* que se muestre como texto */
-            background: none;      /* sin fondo */
-            border: none;          /* sin borde */
-            padding: 0;            /* sin relleno extra */
+            display: inline;
+            /* que se muestre como texto */
+            background: none;
+            /* sin fondo */
+            border: none;
+            /* sin borde */
+            padding: 0;
+            /* sin relleno extra */
             margin: 0;
-            color: #9538ff;         /* texto morado */
-            font: inherit;         /* usa la misma tipografía que el resto del texto */
-            cursor: default;       /* no parece clickeable */
-            pointer-events: none;  /* evita que sea interactivo */
+            color: #9538ff;
+            /* texto morado */
+            font: inherit;
+            /* usa la misma tipografía que el resto del texto */
+            cursor: default;
+            /* no parece clickeable */
+            pointer-events: none;
+            /* evita que sea interactivo */
         }
 
         .gray-letters {
@@ -389,6 +401,14 @@
             padding: 5px 4%;
         }
 
+        body.dark-mode .dataTables_wrapper .dataTable thead th {
+            background-color: #1e293b !important;
+        }
+
+        body.dark-mode .dataTables_wrapper .dataTable thead th {
+            background-color: #1e293b !important;
+        }
+
         .dataTables_wrapper .dataTable thead th {
             background-color: white !important;
         }
@@ -463,7 +483,8 @@
             opacity: 0.5;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
-        #photosModal .carousel-images button img.active{
+
+        #photosModal .carousel-images button img.active {
             transform: scale(1.2);
             opacity: 1;
         }
@@ -472,8 +493,8 @@
             transform: scale(1.2);
             opacity: 1;
         }
-
-    </style>  </style>
+    </style>
+    </style>
 </head>
 
 <body>

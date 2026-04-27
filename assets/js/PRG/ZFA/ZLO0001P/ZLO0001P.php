@@ -48,18 +48,18 @@
     function getVisibleColumns() {
         var visibleColumns = [2]; // Siempre incluir la columna "Punto de venta" (índice 2)
         var table = $("#myTable");
-        
+
         // Verificar cada columna del thead
-        table.find('thead th').each(function(index) {
+        table.find('thead th').each(function (index) {
             if (index < 2) return; // Saltar las primeras 2 columnas (ocultas)
-            
+
             var $th = $(this);
             // Si no tiene la clase d-none, está visible
             if (!$th.hasClass('d-none')) {
                 visibleColumns.push(index);
             }
         });
-        
+
         return visibleColumns;
     }
 
@@ -103,8 +103,8 @@
                             mon = responseDiayMes.data[i]['MON'] + '.';
                         }
                         var creciAnual = (aAnio2 != 0) ? (((aAnio1 / aAnio2) - 1) * 100) : 0;
-                        
-                        
+
+
                         var creciPromedio = 0,
                             varPromedios = 0;
                         if (case1 != 2) {
@@ -113,11 +113,11 @@
                         }
                         if (responseDiayMes.data[i]['VENDEDOR'] == '1' || responseDiayMes.data[i]['VENDEDOR'] == '2') {
                             $("#myTableBody").append(
-                                `<tr class="bg-secondary2" id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ?>LovablePHP/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
+                                `<tr class="bg-secondary2" id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
                             );
                         } else {
                             $("#myTableBody").append(
-                                `<tr id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ?>LovablePHP/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
+                                `<tr id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
                             );
                         }
 
@@ -245,8 +245,8 @@
                             }
 
                         }
-              
-              
+
+
                         if (parseFloat(aVario) <= 0) {
                             tdAnual = "<td class='text-end responsive-font-example d-none text-danger' id='tdanual3'><b>" +
                                 mon + aVario.toLocaleString('es-419', {
@@ -260,7 +260,7 @@
                                     maximumFractionDigits: 2
                                 }) + "</b></td>";
                         }
-              
+
                         if (parseFloat(creciAnual) <= 0) {
                             tdCreciAnual =
                                 "<td class='text-end responsive-font-example d-none text-danger' id='tdanual4'><b>" +
@@ -649,7 +649,7 @@
                 $('#' + button + '').prop('checked', true);
                 $('input[type="radio"]').click(function () {
                     tab = tab != null ? tab : <?php echo isset($_SESSION['opcion']) ? $_SESSION['opcion'] : "1"; ?>;
-                    window.location.href = "/<?php echo $_SESSION['DEV'] ?>LovablePHP/PRG/ZFA/ZLO0001P.php?opc=" +
+                    window.location.href = "/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php?opc=" +
                         tab + "&fil=" + ($(this).attr('id')).substring(8, 9) + "";
                 });
 
@@ -731,7 +731,7 @@
         $("#thpro1, #thpro2, #thpro3, #thpro4, #thpro5, #thpro6").addClass("d-none");
         $("#tdpro1, #tdpro2, #tdpro3, #tdpro4, #tdpro5, #tdpro6").addClass("d-none");
         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden");
+            $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 
@@ -747,7 +747,7 @@
         $("#thpro1, #thpro2, #thpro3, #thpro4, #thpro5, #thpro6").addClass("d-none");
         $("#tdpro1, #tdpro2, #tdpro3, #tdpro4, #tdpro5, #tdpro6").addClass("d-none");
         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden");
+            $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 
@@ -763,7 +763,7 @@
         $("#thdia1, #thdia2,#thdia3,#thdia5,#thdia6, #thdia4,#thdia7,#thdia8").addClass("d-none");
         $("#tddia1, #tddia2,#tddia3,#tddia5,#tddia6, #tddia4,#tddia7,#tddia8").addClass("d-none");
         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden");
+            $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 
@@ -771,7 +771,7 @@
     $("#tab4").click(function () {
         // Nota: Este tab parece ser para consulta histórica, ajustar según sea necesario
         setTimeout(() => {
-           $("#panel1").removeClass("is-hidden");
+            $("#panel1").removeClass("is-hidden");
         }, 50);
     });
 </script>

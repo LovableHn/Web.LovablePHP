@@ -583,7 +583,7 @@ $(document).ready(function () {
       }
     });
 
-  fetch(`/API.LOVABLEPHP/ZLO0015P/ListDepas/`)
+  fetch(`/API.LovablePHP/ZLO0015P/ListDepas/`)
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
     .then((data) => {
       if (data.code == 200) {

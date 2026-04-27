@@ -44,8 +44,11 @@
                                                 </select>
                                             </div>
                                             <div class="col-12 col-lg-4">
-                                                <label class="mt-2 text-start w-100">Punto de venta: <br><span class="text-muted fw-normal" style="font-size: 11px;">(Ctrl + click para selección multiple)</span></label>
-                                                <select class="form-select mt-1 fw-bold" id="cbbAgrup" multiple size="6">
+                                                <label class="mt-2 text-start w-100">Punto de venta: <br><span
+                                                        class="text-muted fw-normal" style="font-size: 11px;">(Ctrl +
+                                                        click para selección multiple)</span></label>
+                                                <select class="form-select mt-1 fw-bold" id="cbbAgrup" multiple
+                                                    size="6">
                                                 </select>
                                             </div>
                                             <div class="col-12 col-lg-3">
@@ -134,8 +137,8 @@
         function getSelectedAgrup() {
             const cbbAgrup = document.getElementById('cbbAgrup');
             let selectedOptions = Array.from(cbbAgrup.selectedOptions).map(opt => opt.value);
-            if(selectedOptions.length === 0) return 'none';
-            if(selectedOptions.length === cbbAgrup.options.length) return '0';
+            if (selectedOptions.length === 0) return 'none';
+            if (selectedOptions.length === cbbAgrup.options.length) return '0';
             return selectedOptions.join(',');
         }
 
@@ -198,7 +201,7 @@
                                     const a = document.createElement("a");
 
                                     a.href = fileUrl;
-                                    a.download = `MesesInventario_Tiendas_${cbbLinea.options[cbbLinea.selectedIndex].text}_${valAgrup=='0' ? 'TODAS' : valAgrup=='none'? 'NINGUNA' : 'VARIAS'}.xlsx`;
+                                    a.download = `MesesInventario_Tiendas_${cbbLinea.options[cbbLinea.selectedIndex].text}_${valAgrup == '0' ? 'TODAS' : valAgrup == 'none' ? 'NINGUNA' : 'VARIAS'}.xlsx`;
                                     document.body.appendChild(a);
                                     a.click();
                                     document.body.removeChild(a);
@@ -285,7 +288,7 @@
                     downloadPDF: "Descargar en PDF",
                 },
                 title: {
-                    text: 'Meses inventario 6 meses <br>' + cbbLinea.options[cbbLinea.selectedIndex].text + ' - ' + (valAgrup=='0'? 'TODAS LAS TIENDAS' : (valAgrup=='none'?'NINGUNA TIENDA' : 'VARIAS TIENDAS')),
+                    text: 'Meses inventario 6 meses <br>' + cbbLinea.options[cbbLinea.selectedIndex].text + ' - ' + (valAgrup == '0' ? 'TODAS LAS TIENDAS' : (valAgrup == 'none' ? 'NINGUNA TIENDA' : 'VARIAS TIENDAS')),
                     align: 'center',
                     style: {
                         color: '#FFFFFF' // Color blanco para el título

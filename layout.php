@@ -15,7 +15,7 @@
     }
     $_SESSION['DEV'] = "";
 
-    $baseUrl = '/' . $_SESSION['DEV'] . 'LovablePHP/';
+    $baseUrl = '/' . $_SESSION['DEV'] . 'LovablePHP-Desarrollo/';
     include __DIR__ . '/assets/php/conn.php';
 
     $url = $_SERVER["REQUEST_URI"];
@@ -138,13 +138,15 @@
         <span class="loader p-0 mb-5 me-4 "></span>
     </div>
 
-    <div class="sidebar bg-blck sidebar-fixed" id="sidebar">
+    <div class="sidebar sidebar-light bg-white sidebar-fixed border-end" id="sidebar">
         <div class="sidebar-brand d-none d-md-flex p-4"><a
                 href="<?php echo $baseUrl; ?><?php echo isset($_SESSION['INDEX']) ? $_SESSION['INDEX'] : ''; ?>">
-                <img src="<?php echo $baseUrl; ?>assets/img/lovableLogoDark.jpg" class="img-fluid"
+                <img src="<?php echo $baseUrl; ?>assets/img/lovableLogo.png" class="img-fluid logo-light"
+                    alt="Lovable Logo">
+                <img src="<?php echo $baseUrl; ?>assets/img/lovableLogoNoBG.png" class="img-fluid logo-dark"
                     alt="Lovable Logo"></a>
         </div>
-        <ul class="sidebar-nav bg-blck2 mt-3" data-coreui="navigation" data-simplebar="">
+        <ul class="sidebar-nav bg-white mt-3" data-coreui="navigation" data-simplebar="">
             <li class="nav-item mt-3"><a class="nav-link"
                     href="<?php echo $baseUrl; ?><?php echo isset($_SESSION['INDEX']) ? $_SESSION['INDEX'] : ''; ?>">
                     <svg class="nav-icon">
@@ -202,16 +204,24 @@
                             </div>
                         </div>
                     </div>
-                    <div class="">
-
-                        <button type="button" class="btn btn-light ms-2" onclick="logOut()" style="height:50px;"
-                            data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Salir">
-                            <svg class="icon me-2">
-                                <use
-                                    xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-account-logout">
-                                </use>
-                            </svg>
-                        </button>
+                    <div class="row">
+                        <div class="col-6">
+                            <button type="button" class="btn btn-light ms-2" onclick="toggleDarkMode()"
+                                style="height:50px;" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                data-bs-title="Modo Oscuro">
+                                <i id="darkModeIcon" class="fa-solid fa-moon fs-5"></i>
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" class="btn btn-light ms-2" onclick="logOut()" style="height:50px;"
+                                data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Salir">
+                                <svg class="icon me-2">
+                                    <use
+                                        xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-account-logout">
+                                    </use>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </ul>
             </div>
@@ -263,7 +273,39 @@
                             btn.classList.add('theme-blue');
                         }
                     }
+
+                    /* Restaurar preferencia de modo oscuro */
+                    var isDarkMode = localStorage.getItem('darkMode') === 'true';
+                    if (isDarkMode) {
+                        document.body.classList.add('dark-mode');
+                        var icon = document.getElementById('darkModeIcon');
+                        if (icon) {
+                            icon.classList.remove('fa-moon');
+                            icon.classList.add('fa-sun');
+                        }
+                    }
                 })();
+
+                /* ===== Modo Oscuro ===== */
+                function toggleDarkMode() {
+                    var body = document.body;
+                    var icon = document.getElementById('darkModeIcon');
+                    body.classList.toggle('dark-mode');
+
+                    if (body.classList.contains('dark-mode')) {
+                        localStorage.setItem('darkMode', 'true');
+                        if (icon) {
+                            icon.classList.remove('fa-moon');
+                            icon.classList.add('fa-sun-bright');
+                        }
+                    } else {
+                        localStorage.setItem('darkMode', 'false');
+                        if (icon) {
+                            icon.classList.remove('fa-sun-bright    ');
+                            icon.classList.add('fa-moon');
+                        }
+                    }
+                }
             </script>
             <script src="<?php echo $baseUrl; ?>assets/js/Layout/script.js?v=<?php echo time(); ?>"></script>
 </body>

@@ -169,7 +169,7 @@
                         Facto3Tot = Facto3Tot + Facto3;
 
                         $("#myTable2").append(
-                            `<tr id="tr${i}" onclick="location.href=\'/<?php echo $_SESSION['DEV']; ?>LovablePHP/PRG/ZFA/ZLO0001PRT.php?id=${data.data[i]['FACCO4']}&fac=${data.data[i]['FACNU3']}\';">`
+                            `<tr id="tr${i}" onclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PRT.php?id=${data.data[i]['FACCO4']}&fac=${data.data[i]['FACNU3']}\';">`
                         );
                         $('#tr' + i + '').append("<td class='text-center'><b>" + data.data[i]['FACCO4'] +
                             "</b></td>");

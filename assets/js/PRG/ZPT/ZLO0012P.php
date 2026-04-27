@@ -3,7 +3,7 @@
     var filtroP = "";
     document.addEventListener('DOMContentLoaded', function () {
         var usuario = '<?php echo $_SESSION['CODUSU']; ?>';
-        fetch(`/API.LOVABLEPHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)
+        fetch(`/API.LovablePHP/ZLO0012P/ListAgrupacion/?user=${usuario}`)
             .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
             .then((data) => {
                 if (data.code == 200) {
@@ -56,7 +56,7 @@
                         },
                         "pageLength": 20,
                         "ajax": {
-                            "url": "/API.LOVABLEPHP/ZLO0012P/List/?agrup=" + agrupSelect +
+                            "url": "/API.LovablePHP/ZLO0012P/List/?agrup=" + agrupSelect +
                                 "&cond=1&filtro=" + filtroP + "",
                             "type": "POST",
                             "complete": function (xhr) {
@@ -518,7 +518,7 @@
         var lastcolor = null;
         var color = ' ';
         var count = 0;
-        fetch(`/API.LOVABLEPHP/ZLO0012P/GetDeta/?agrup=${agrup}&estilo=${estilo}`)
+        fetch(`/API.LovablePHP/ZLO0012P/GetDeta/?agrup=${agrup}&estilo=${estilo}`)
             .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
             .then((data) => {
                 if (data.code == 200) {

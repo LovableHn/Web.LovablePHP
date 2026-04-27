@@ -50,7 +50,7 @@
     </div>
   </div>
   </header>
-  <div id="body-div" class="flex-grow-1 bg-white">
+  <div id="body-div" class="flex-grow-1 ps-4 pe-4">
     <div id="loaderScreen">
       <div class="position-absolute top-50 start-50">
         <i class="fa-solid fa-gear fa-spin text-white" style="font-size:200px;"></i>
@@ -536,88 +536,72 @@
         </div>
       </div>
     </div>
-    <div class="table-frame">
-      <table class="table table-sm " id="myTablePlaneacion">
-        <thead>
-          <tr style="position: sticky; z-index: 1021; top:0;">
-            <th colspan="5" style="text-align: end;"><span>INDICACIONES:</span></th>
-            <th colspan="4" style="text-align: start;"><span>1. Presione doble clic sobre la fila para ver sus
-                Ventas</span></th>
-            <th colspan="4" style="text-align: start;"><span>2. Presione clic sobre el estilo para ser sus
-                imágenes</span></th>
-            <th colspan="4" style="text-align: start;"><span>3. Presione clic sobre el apartado para ser sus
-                detalles</span></th>
-          </tr>
-          <tr class="sticky-top bg-white" style="top: 33px;">
-            <th>N.</th>
-            <th>MARCA</th>
-            <th>ESTILO</th>
-            <th>COLOR</th>
-            <th>TALLA</th>
-            <th>T/INV</th>
-            <th>DOC. VEN. <br>AÑO/ACT</th>
-            <th>VAL. VEN. <br>AÑO/ACT</th>
-            <th>PROM. MES</th>
-            <th># <br>MESES</th>
-            <th>UND VTAS. <br>MES/ANT</th>
-            <th>PERDIDA. <br>VTAS</th>
-            <th>PROM. <br>PERDIDA VTAS</th>
-            <th>APARTADO <br>VENDEDOR</th>
-            <th>APARTADO <br>VENTA X CATALOGO</th>
-            <th>INVENTARIO <br>DISPONBLE</th>
-            <th>INVENTARIO <br>PROCESO</th>
-            <th>INVENTARIO <br>CORTADO</th>
-            <th>CORTE</th>
-            <th>MESES INV ANTES MTP</th>
-            <th>INV. MTP</th>
-            <th>MESES INV</th>
-            <th>PROGRAMA 1</th>
-            <th>PROGRAMA 2</th>
-            <th>PROGRAMA TOTAL</th>
-            <th>LEAD TIME</th>
-            <th>MESES <br>PRG 12M</th>
-            <th>PROM.MEN. <br>12M</th>
-            <th># <br>MESES 12M</th>
-            <th>MESES <br>INV. 6M</th>
-            <th>PROM. <br>MEN. 6M</th>
-            <th># <br>MESES 6M</th>
-            <th>PROM X MES <br>AÑO/ANT</th>
-            <th># <br>MESES AÑO/ANT</th>
-            <th>DOC. VEND. <br>AÑO/ANT.</th>
-            <th>VALOR VENDIDO <br>AÑO/ANT</th>
-            <th>CODIGO <br> CATÁLOGO</th>
-            <th>IMPORTADO</th>
-            <th>DOC. <br>TOTALES</th>
-            <th>NUEVO INV.</th>
-            <th>NUEVO <br>BALANCE</th>
-            <th>MAT. PRIMA <br>EN ALMACEN</th>
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-sm " id="myTablePlaneacion">
+          <thead>
+            <tr style="position: sticky; z-index: 1021; top:0;">
+              <th colspan="5" style="text-align: end;"><span>INDICACIONES:</span></th>
+              <th colspan="4" style="text-align: start;"><span>1. Presione doble clic sobre la fila para ver sus
+                  Ventas</span></th>
+              <th colspan="4" style="text-align: start;"><span>2. Presione clic sobre el estilo para ser sus
+                  imágenes</span></th>
+              <th colspan="4" style="text-align: start;"><span>3. Presione clic sobre el apartado para ser sus
+                  detalles</span></th>
+            </tr>
+            <tr class="sticky-top bg-white" style="top: 33px;">
+              <th>N.</th>
+              <th>MARCA</th>
+              <th>ESTILO</th>
+              <th>COLOR</th>
+              <th>TALLA</th>
+              <th>T/INV</th>
+              <th>DOC. VEN. <br>AÑO/ACT</th>
+              <th>VAL. VEN. <br>AÑO/ACT</th>
+              <th>PROM. MES</th>
+              <th># <br>MESES</th>
+              <th>UND VTAS. <br>MES/ANT</th>
+              <th>PERDIDA. <br>VTAS</th>
+              <th>PROM. <br>PERDIDA VTAS</th>
+              <th>APARTADO <br>VENDEDOR</th>
+              <th>APARTADO <br>VENTA X CATALOGO</th>
+              <th>INVENTARIO <br>DISPONBLE</th>
+              <th>INVENTARIO <br>PROCESO</th>
+              <th>INVENTARIO <br>CORTADO</th>
+              <th>CORTE</th>
+              <th>MESES INV ANTES MTP</th>
+              <th>INV. MTP</th>
+              <th>MESES INV</th>
+              <th>PROGRAMA 1</th>
+              <th>PROGRAMA 2</th>
+              <th>PROGRAMA TOTAL</th>
+              <th>LEAD TIME</th>
+              <th>MESES <br>PRG 12M</th>
+              <th>PROM.MEN. <br>12M</th>
+              <th># <br>MESES 12M</th>
+              <th>MESES <br>INV. 6M</th>
+              <th>PROM. <br>MEN. 6M</th>
+              <th># <br>MESES 6M</th>
+              <th>PROM X MES <br>AÑO/ANT</th>
+              <th># <br>MESES AÑO/ANT</th>
+              <th>DOC. VEND. <br>AÑO/ANT.</th>
+              <th>VALOR VENDIDO <br>AÑO/ANT</th>
+              <th>CODIGO <br> CATÁLOGO</th>
+              <th>IMPORTADO</th>
+              <th>DOC. <br>TOTALES</th>
+              <th>NUEVO INV.</th>
+              <th>NUEVO <br>BALANCE</th>
+              <th>MAT. PRIMA <br>EN ALMACEN</th>
 
-          </tr>
-        </thead>
-        <tbody id="tableBody">
+            </tr>
+          </thead>
+          <tbody id="tableBody">
 
-        </tbody>
-      </table>
-    </div>
-    <div class="bg-white" style="width:99%;" id="divTableInfo">
-      <div class="row">
-        <div class="col-4">
-          <div id="divRows" class="ms-3 mt-1">
+          </tbody>
+        </table>
 
-          </div>
-        </div>
-        <div class="col-4">
-
-        </div>
-        <div class="col-4">
-          <div id="divPagination" class="me-3 mt-1">
-
-          </div>
-        </div>
       </div>
     </div>
-  </div>
-  </div>
   </div>
   <div class="modal fade" id="ventasModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">

@@ -5,8 +5,8 @@ $dominioActual = $_SERVER['HTTP_HOST'];
 
 
 if ($dominioActual === 'https://programalealtad.lovable.com.hn') {
-    header("Location: http://172.16.15.20:4200/formularios/programalealtad/1");
-    exit();
+  header("Location: http://172.16.15.20:4200/formularios/programalealtad/1");
+  exit();
 }
 
 echo "Dominio actual: " . $dominioActual;
@@ -22,14 +22,17 @@ session_set_cookie_params([
 // Iniciar la sesión
 session_start();
 // Inicializar la variable de sesión 'DEV' a vacío
-$_SESSION['DEV'] ="";
+$_SESSION['DEV'] = "";
+
+$uri_parts = explode('/', trim($_SERVER['REQUEST_URI'], '/'));
+$_SESSION['PROJECT_DIR'] = isset($uri_parts[0]) && $uri_parts[0] !== '' ? $uri_parts[0] : 'LovablePHP-Desarrollo';
 
 // Recoger los datos del usuario y la contraseña del formulario
 $name = $_POST['user'];
 $ps = $_POST['password'];
 
 // Construir la URL para la petición a la API
-$url = $_SERVER["HTTP_ORIGIN"] ."/API.LovablePHP/Access/GetAccess/?user=".trim($name)."&ps=".trim($ps)."";
+$url = $_SERVER["HTTP_ORIGIN"] . "/API.LovablePHP/Access/GetAccess/?user=" . trim($name) . "&ps=" . trim($ps) . "";
 echo $url;
 
 // Inicializar cURL
@@ -44,7 +47,7 @@ curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 $reponse = curl_exec($ch);
 
 // Comprobar si hay errores en la petición
-if ($e = curl_error($ch)){
+if ($e = curl_error($ch)) {
   echo $e;
 } else {
   // Decodificar la respuesta JSON
@@ -84,9 +87,9 @@ if ($name != '' && $ps != '') {
     ?>
     <script>
       // Establecer las cookies con los datos del usuario
-      var prove1 = "<?php echo isset($_SESSION['PROVE1'])? $_SESSION['PROVE1']: ''; ?>";
-      var prove2 = "<?php echo isset($_SESSION['PROVE2'])? $_SESSION['PROVE2']: ''; ?>";
-      var user = "<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>";
+      var prove1 = "<?php echo isset($_SESSION['PROVE1']) ? $_SESSION['PROVE1'] : ''; ?>";
+      var prove2 = "<?php echo isset($_SESSION['PROVE2']) ? $_SESSION['PROVE2'] : ''; ?>";
+      var user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
       var fechaExpiracion = new Date();
       fechaExpiracion.setTime(fechaExpiracion.getTime() + 1 * 24 * 60 * 60 * 1000);
       var cookie1 = "prove1" + "=" + encodeURIComponent(prove1) + ";expires=" + fechaExpiracion.toUTCString() + ";path=/";
@@ -96,8 +99,8 @@ if ($name != '' && $ps != '') {
       var cookie3 = "codusu" + "=" + encodeURIComponent(user) + ";expires=" + fechaExpiracion.toUTCString() + ";path=/";
       document.cookie = cookie3;
       // Redirigir al usuario
-      location.href ="/Lovablehn.proveedores/";
-     </script>
+      location.href = "/Lovablehn.proveedores/";
+    </script>
     <?php
   } else {
     // Si 'PROVE1' y 'PROVE2' son 0, comprobar el valor de la variable de sesión 'val'
@@ -105,27 +108,27 @@ if ($name != '' && $ps != '') {
       // Si 'val' es 1, comprobar el nivel del usuario y redirigirlo en consecuencia
       if ($_SESSION['NIVEL'] == 1) {
         $_SESSION['INDEX'] = 'index.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/');
+        header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/');
         $_SESSION['INDEX'] = "index.php";
-      } elseif ($_SESSION['NIVEL'] == 2){
+      } elseif ($_SESSION['NIVEL'] == 2) {
         $_SESSION['INDEX'] = 'homepage.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/homepage.php');
+        header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepage.php');
         $_SESSION['INDEX'] = "homepage.php";
-      } elseif ($_SESSION['NIVEL'] == 3){
+      } elseif ($_SESSION['NIVEL'] == 3) {
         $_SESSION['INDEX'] = 'homepag.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/homepag.php');
-      } elseif ($_SESSION['NIVEL'] == 0){
+        header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepag.php');
+      } elseif ($_SESSION['NIVEL'] == 0) {
         $_SESSION['INDEX'] = 'home.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/home.php');
+        header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/home.php');
       }
     } else {
       // Si 'val' no es 1, redirigir al usuario a la página de login
       $_SESSION['val'] = "2";
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/login.php');
+      header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/login.php');
     }
   }
 } else {
   // Si el usuario o la contraseña están vacíos, redirigir al usuario a la página de login
-      header('Location: /'.$_SESSION['DEV'].'LovablePHP/login.php');
+  header('Location: /' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/login.php');
 }
 ?>

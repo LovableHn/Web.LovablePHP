@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
 </head>
+
 <body>
     <?php
 
@@ -25,7 +27,7 @@
         $_SESSION['anioanterior'] = $anio;
     }
     if ($_GET['dat'] == "19700101") {
-        echo "<script>window.location = '/" . $_SESSION['DEV'] . "LovablePHP/PRG/ZFA/ZLO0001PA.php?id=" . $_SESSION['comppro2'] . "&dat='</script>";
+        echo "<script>window.location = '/" . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . "/PRG/ZFA/ZLO0001PA.php?id=" . $_SESSION['comppro2'] . "&dat='</script>";
     }
     $ckProductos1 = isset($_SESSION['productosCk1']) ? $_SESSION['productosCk1'] : "0";
     $ckProductos2 = isset($_SESSION['productosCk2']) ? $_SESSION['productosCk2'] : "0";
@@ -69,7 +71,7 @@
                                     </div>
                                     <div class="col-1 ">
                                         <a class='btn btn-light mt-2'
-                                            href="/<?php echo $_SESSION['DEV'] ?>LovablePHP/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
+                                            href="/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
                                     </div>
                                 </div>
 
@@ -129,7 +131,7 @@
                                     </div>
                                     <div class="col-1 ">
                                         <a class='btn btn-light mt-2'
-                                            href="/<?php echo $_SESSION['DEV'] ?>LovablePHP/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
+                                            href="/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
                                     </div>
                                 </div>
 

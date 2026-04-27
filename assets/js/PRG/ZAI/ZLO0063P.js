@@ -17,7 +17,7 @@ let formato = 0;
 document.addEventListener("DOMContentLoaded", function () {
   console.log("DOMContentLoaded");
 
-  // Cargar select de compañías
+  // Cargar select de compañías. 
   const selectCompania = document.getElementById("selectCompania");
   fetch(`${basePortalUrl}/lovableAdmin/api/companias`)
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
@@ -207,10 +207,9 @@ function chargeDetalles(numano, estilo, codcia) {
   const myTableDetallesBody = $("#myTableDetallesBody");
   myTableDetallesBody.empty();
   var options = "";
-
-  fetch(
-    `${basePortalUrl}/API.LovablePHP/ZLO0063P/ListDeta/?marca=${marcaStablished}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${estilo}&ano=${numano}&codcia=${codcia}`
-  )
+  const url = `${basePortalUrl}/API.LovablePHP/ZLO0063P/ListDeta/?marca=${marcaStablished}&plan=${plan}&estado=${estado}&btnor=${btnor}&inventarios=${inventarios}&clasificacion=${clasificacion}&orden=${orden}&filtro=${filtro}&repro=${repro}&formato=${formato}&searchVal=${estilo}&ano=${numano}&codcia=${codcia}`;
+  console.log(url);
+  fetch(url)
     .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
     .then((data) => {
       document.getElementById("loaderTable2").classList.add("d-none");

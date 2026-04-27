@@ -529,9 +529,9 @@
             var seccod = value.split("-")[1];
             codsec = seccod;
             coddep = secdep;
-            if(documentosSeleccionados.length==0){
-                 $(".btnSend").click();
-            }else{
+            if (documentosSeleccionados.length == 0) {
+                $(".btnSend").click();
+            } else {
                 saveDocRel()
             }
             $("#departModal").modal('hide');
@@ -671,19 +671,19 @@
                         prv = tipo + '-' + prov;
                         codigo = prv;
                         $("#2" + tipoweb + i + "").val(tipo + ' ' + prov + ' ' + descripcion);
-                    }else if (data[0] == 'compañia') {
+                    } else if (data[0] == 'compañia') {
                         var companialbl = $("#CompaniaSelect option[value='" + data[1] + "']").text();
                         $("#2" + tipoweb + i + "").val(companialbl);
                         $("#codigoCompania").val(data[1]);
                         $("#inputIdCompania").val(tipoweb);
-                    }else if (data[0] == 'tienda') {
+                    } else if (data[0] == 'tienda') {
                         var tiendalbl = $("#TiendasSelect option[value='" + data[1] + "']").text();
                         $("#2" + tipoweb + i + "").val(tiendalbl);
                         $("#codigoTienda").val(data[1]);
                         $("#inputIdTienda").val(tipoweb);
-                    }else if (data[0]=='numero doc. fiscal'){
+                    } else if (data[0] == 'numero doc. fiscal') {
                         console.log(data[0]);
-                        $("#2" + tipoweb + (i+1) + "").val(data[1]);
+                        $("#2" + tipoweb + (i + 1) + "").val(data[1]);
                     }
                 }
                 searchF();
@@ -1027,84 +1027,84 @@
         }
         function saveDocRel() {
 
-            if(codsec!=0 && coddep!=0){
-            var fecgra = currentDate();
-            var horgra = currentTime();
-            var fileExtension = documentosSeleccionados[0].nomcard.split('.')[1];
-            var campos = {
-                "CAM0": "",
-                "CAM1": "",
-                "CAM2": "",
-                "CAM3": "",
-                "CAM4": "",
-                "CAM5": "",
-                "CAM6": "",
-                "CAM7": "",
-                "CAM8": "",
-                "CAM9": ""
-            };
-            const inputs = $(".inputsDoc");
-            var tipo = $("#tipDocs").val();
-            var length = inputs.length;
-            for (let i = 0; i < length; i++) {
-                if ($("#lbl" + i).text().toLowerCase().includes("proveedor:")) {
-                    campos["CAM" + i] = codigo;
-                } else {
-                    campos["CAM" + i] = $("#" + tipo + i + "").val();
-                }
-            }
-
-            var nameFile = documentosSeleccionados[0].nomcard;
-            var fecha = $("#fechaDoc").val();
-            var descrip = $("#descrpDoc").val();
-            var dataSave = {
-                "NOMDOC": nameFile,
-                "EXTDOC": fileExtension,
-                "ANOING": anoing,
-                "NUMEMP": numemp,
-                "CODSEC": codsec,
-                "CODDEP": coddep,
-                "USUGRA": codusu,
-                "FECGRA": fecgra,
-                "HORGRA": horgra,
-                "ARCHIVO": documentosSeleccionados[0].urldoc,
-                "TIPDOC": tipo,
-                "DESCRP": descrip,
-                "FECHA": fecha.replace(/-/g, ''),
-                "CAM1": campos['CAM0'],
-                "CAM2": campos['CAM1'],
-                "CAM3": campos['CAM2'],
-                "CAM4": campos['CAM3'],
-                "CAM5": campos['CAM4'],
-                "CAM6": campos['CAM5'],
-                "CAM7": campos['CAM6'],
-                "CAM8": campos['CAM7'],
-                "CAM9": campos['CAM8'],
-                "CAM10": campos['CAM9']
-            };
-            var urlSave =
-                "/API.LovablePHP/ZLO0015P/SaveDocument/";
-            var responseSave = ajaxRequest(urlSave, dataSave, "POST");
-            if (responseSave.code == 200) {
-                Swal.fire(
-                    'Realizado',
-                    'Archivos subidos correctamente.',
-                    'success'
-                ).then((result) => {
-                    if (result.isConfirmed) {
-                       location.href = '/LovablePHP/PRG/ZDD/ZLO0015P2.php';
+            if (codsec != 0 && coddep != 0) {
+                var fecgra = currentDate();
+                var horgra = currentTime();
+                var fileExtension = documentosSeleccionados[0].nomcard.split('.')[1];
+                var campos = {
+                    "CAM0": "",
+                    "CAM1": "",
+                    "CAM2": "",
+                    "CAM3": "",
+                    "CAM4": "",
+                    "CAM5": "",
+                    "CAM6": "",
+                    "CAM7": "",
+                    "CAM8": "",
+                    "CAM9": ""
+                };
+                const inputs = $(".inputsDoc");
+                var tipo = $("#tipDocs").val();
+                var length = inputs.length;
+                for (let i = 0; i < length; i++) {
+                    if ($("#lbl" + i).text().toLowerCase().includes("proveedor:")) {
+                        campos["CAM" + i] = codigo;
+                    } else {
+                        campos["CAM" + i] = $("#" + tipo + i + "").val();
                     }
                 }
-                )
+
+                var nameFile = documentosSeleccionados[0].nomcard;
+                var fecha = $("#fechaDoc").val();
+                var descrip = $("#descrpDoc").val();
+                var dataSave = {
+                    "NOMDOC": nameFile,
+                    "EXTDOC": fileExtension,
+                    "ANOING": anoing,
+                    "NUMEMP": numemp,
+                    "CODSEC": codsec,
+                    "CODDEP": coddep,
+                    "USUGRA": codusu,
+                    "FECGRA": fecgra,
+                    "HORGRA": horgra,
+                    "ARCHIVO": documentosSeleccionados[0].urldoc,
+                    "TIPDOC": tipo,
+                    "DESCRP": descrip,
+                    "FECHA": fecha.replace(/-/g, ''),
+                    "CAM1": campos['CAM0'],
+                    "CAM2": campos['CAM1'],
+                    "CAM3": campos['CAM2'],
+                    "CAM4": campos['CAM3'],
+                    "CAM5": campos['CAM4'],
+                    "CAM6": campos['CAM5'],
+                    "CAM7": campos['CAM6'],
+                    "CAM8": campos['CAM7'],
+                    "CAM9": campos['CAM8'],
+                    "CAM10": campos['CAM9']
+                };
+                var urlSave =
+                    "/API.LovablePHP/ZLO0015P/SaveDocument/";
+                var responseSave = ajaxRequest(urlSave, dataSave, "POST");
+                if (responseSave.code == 200) {
+                    Swal.fire(
+                        'Realizado',
+                        'Archivos subidos correctamente.',
+                        'success'
+                    ).then((result) => {
+                        if (result.isConfirmed) {
+                            location.href = '/$_SESSION['PROJECT_DIR'] . "/PRG/ZDD/ZLO0015P2.php';
+                        }
+                    }
+                    )
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Ha ocurrido un error.',
+                        text: 'Porfavor notifiquelo al administrador del sistema.',
+                    });
+                }
             } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Ha ocurrido un error.',
-                    text: 'Porfavor notifiquelo al administrador del sistema.',
-                });
-            }
-           }else{
-                var urlDepas = "/API.LOVABLEPHP/ZLO0015P/ListDepas/";
+                var urlDepas = "/API.LovablePHP/ZLO0015P/ListDepas/";
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200) {
                     const departamentos = $("#cbbDepartamentos2");
@@ -1117,7 +1117,7 @@
                     $("#cbbDepartamentos2").flexselect();
                 }
                 $("#departModal").modal('show');
-           }
+            }
         }
         var contador = 1;
         function renderCards(data) {
@@ -1872,7 +1872,7 @@
                         });
                     });
             } else {
-                var urlDepas = "/API.LOVABLEPHP/ZLO0015P/ListDepas/";
+                var urlDepas = "/API.LovablePHP/ZLO0015P/ListDepas/";
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200) {
                     const departamentos = $("#cbbDepartamentos2");

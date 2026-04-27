@@ -150,38 +150,38 @@
                 sendingEmail.classList.remove("d-none");
                 let url = "/API.LovablePHP/ZLO0030P/SEND/?codcli=" + value + "&sendclie=" + valueCk;
                 fetch(url)
-                   .then((response) => response.json())
+                    .then((response) => response.json())
                     .then((data) => {
-                        if(data.code==200){
+                        if (data.code == 200) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Correo enviado',
                                 text: 'El correo se envió correctamente',
                             });
-                           numClie.value = "";
-                        clienteck.checked = false;
-                        bgLoader.classList.add("d-none");
-                        sendingEmail.classList.add("d-none");
-                        $("#clieId").val('');
-                        $("#lblCliente").val('');
-                        }else{
+                            numClie.value = "";
+                            clienteck.checked = false;
+                            bgLoader.classList.add("d-none");
+                            sendingEmail.classList.add("d-none");
+                            $("#clieId").val('');
+                            $("#lblCliente").val('');
+                        } else {
                             Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'El correo no se envió correctamente',
-                            }); 
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'El correo no se envió correctamente',
+                            });
                             bgLoader.classList.add("d-none");
                             sendingEmail.classList.add("d-none");
                         }
                     })
                     .catch(() => {
-                          Swal.fire({
+                        Swal.fire({
                             icon: 'error',
                             title: 'Error',
                             text: 'El correo no se envió correctamente',
-                            }); 
-                            bgLoader.classList.add("d-none");
-                            sendingEmail.classList.add("d-none");
+                        });
+                        bgLoader.classList.add("d-none");
+                        sendingEmail.classList.add("d-none");
                     });
             }
         }

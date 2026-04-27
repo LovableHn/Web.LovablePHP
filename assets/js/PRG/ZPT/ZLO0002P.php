@@ -1,5 +1,5 @@
-    <link rel="stylesheet" href="../../assets/css/vendors/highcharts.css">
-    <link rel="stylesheet" href="../../assets/css/prg/zlo0002p/style.css">
+<link rel="stylesheet" href="../../assets/css/vendors/highcharts.css">
+<link rel="stylesheet" href="../../assets/css/prg/zlo0002p/style.css">
 <script>
   var gra1 = null;
   var gra2 = null;

@@ -29,9 +29,11 @@
         </nav>
       </div>
     </div>
-    <div class="card mt-3 shadow-sm border-0" style="width:100%;">
+    </header>
 
-      <div class="card-header bg-primary text-white fs-5 fw-bold">
+    <div class="card shadow-sm border-0 overflow-auto" style="margin: 0 1.25rem; max-height: calc(100vh - 250px);">
+
+      <div class="card-header fs-5 fw-bold sticky-top" style="z-index: 2;">
         <i class="fa-solid fa-chart-line"></i> Detalle de Ventas por Estilo
       </div>
       <div class="card-body">

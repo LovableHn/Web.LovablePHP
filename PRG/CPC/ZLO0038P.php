@@ -552,7 +552,7 @@
                 let total = 0;
                 let promedio = 0;
                 let mesesConValor = 0;
-                
+
                 // Array de meses para iterar
                 const meses = [
                   parseFloat(element.ENE), parseFloat(element.FEB), parseFloat(element.MAR), parseFloat(element.ABR),
@@ -567,7 +567,7 @@
                     mesesConValor++;
                   }
                 });
-                
+
                 // Calcular promedio solo con meses que tengan valores
                 promedio = mesesConValor > 0 ? total / mesesConValor : 0;
                 totales[0] += parseFloat(element.ENE);
@@ -601,7 +601,7 @@
                     <td class="border border-dark bgOrangeSoft text-darkblue fnumber">${(promedio == 0) ? "" : parseFloat(promedio).toLocaleString('es-419', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                   </tr>`);
               });
-              
+
               // Calcular promedio de totales basado en meses con valores
               let mesesConValorTotales = 0;
               for (let i = 0; i < 12; i++) {
@@ -1379,21 +1379,21 @@
                 });
               }
               else {
+                $(`#${id}`).empty();
+                icon.removeClass('fa-caret-down');
+                icon.addClass('fa-caret-right');
+              }
+            });
+        } else {
           $(`#${id}`).empty();
           icon.removeClass('fa-caret-down');
           icon.addClass('fa-caret-right');
         }
-        });
-        }else {
-          $(`#${id}`).empty();
-          icon.removeClass('fa-caret-down');
-          icon.addClass('fa-caret-right');
-        } 
       } else {
-          $(`#${id}`).empty();
-          icon.removeClass('fa-caret-down');
-          icon.addClass('fa-caret-right');
-        }
+        $(`#${id}`).empty();
+        icon.removeClass('fa-caret-down');
+        icon.addClass('fa-caret-right');
+      }
     }
 
     async function showClients() {

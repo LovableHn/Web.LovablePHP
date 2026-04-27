@@ -466,7 +466,7 @@
                 if (currentText.text().includes('Encontrar')) {
                     currentText.empty();
                     currentText.html(`<i class="fa-solid fa-arrow-rotate-left"></i><span class="ms-3">Regresar a digitalizar documento</span>`)
-                    
+
                 } else {
                     currentText.empty();
                     currentText.html(`<i class="fa-solid fa-paste"></i>
@@ -1065,7 +1065,7 @@
                         'success'
                     ).then((result) => {
                         if (result.isConfirmed) {
-                            location.href = '/LovablePHP/PRG/ZDD/ZLO0015P.php';
+                            location.href = '/$_SESSION['PROJECT_DIR'] . "/PRG/ZDD/ZLO0015P.php';
                         }
                     }
                     )
@@ -1077,7 +1077,7 @@
                     });
                 }
             } else {
-                var urlDepas = "/API.LOVABLEPHP/ZLO0015P/ListDepas/";
+                var urlDepas = "/API.LovablePHP/ZLO0015P/ListDepas/";
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200) {
                     const departamentos = $("#cbbDepartamentos2");
@@ -1798,64 +1798,64 @@
                                 }
                             }
                             //Validando si ya lo subió
-                            fetch('/API.LovablePHP/ZLO0015P/ValidateDoc',{
-                                 method: 'POST',
-                                 headers: { 'Content-Type': 'application/json' },
-                                 body: JSON.stringify({
-                                        "TIPDOC": tipo,
-                                        "CAM1":campos['CAM0'],
-                                        "CAM2":campos['CAM1'],
-                                        "CAM3":campos['CAM2'],
-                                        "CAM4":campos['CAM3'],
-                                        "CAM5":campos['CAM4'],
-                                        "CAM6":campos['CAM5']
-                                    })
+                            fetch('/API.LovablePHP/ZLO0015P/ValidateDoc', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    "TIPDOC": tipo,
+                                    "CAM1": campos['CAM0'],
+                                    "CAM2": campos['CAM1'],
+                                    "CAM3": campos['CAM2'],
+                                    "CAM4": campos['CAM3'],
+                                    "CAM5": campos['CAM4'],
+                                    "CAM6": campos['CAM5']
                                 })
-                              .then(response => response.json())
-                              .then(data => {
-                                if (data.code == 200) {
-                                    var nameFile = file.name;
-                                    nameFile = nameFile.normalize('NFD').replace(/[\u0300-\u036f]/g, "");
-                                    nameFile = nameFile.replace(/#/g, '').trim();
-                                    var fecha = $("#fechaDoc").val();
-                                    var descrip = $("#descrpDoc").val();
-                                    var dataSave = {
-                                        "NOMDOC": nameFile,
-                                        "EXTDOC": fileExtension,
-                                        "ANOING": anoing,
-                                        "NUMEMP": numemp,
-                                        "CODSEC": codsec,
-                                        "CODDEP": coddep,
-                                        "USUGRA": codusu,
-                                        "FECGRA": fecgra,
-                                        "HORGRA": horgra,
-                                        "ARCHIVO": base64,
-                                        "TIPDOC": tipo,
-                                        "DESCRP": descrip,
-                                        "FECHA": fecha.replace(/-/g, ''),
-                                        "CAM1": campos['CAM0'],
-                                        "CAM2": campos['CAM1'],
-                                        "CAM3": campos['CAM2'],
-                                        "CAM4": campos['CAM3'],
-                                        "CAM5": campos['CAM4'],
-                                        "CAM6": campos['CAM5'],
-                                        "CAM7": campos['CAM6'],
-                                        "CAM8": campos['CAM7'],
-                                        "CAM9": campos['CAM8'],
-                                        "CAM10": campos['CAM9']
-                                    };
-                                    var urlSave =
-                                        "/API.LovablePHP/ZLO0015P/SaveDocument/";
-                                    var responseSave = ajaxRequest(urlSave, dataSave, "POST");
-                                    if (responseSave.code == 200) {
-                                        resolve(responseSave.code);
+                            })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.code == 200) {
+                                        var nameFile = file.name;
+                                        nameFile = nameFile.normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+                                        nameFile = nameFile.replace(/#/g, '').trim();
+                                        var fecha = $("#fechaDoc").val();
+                                        var descrip = $("#descrpDoc").val();
+                                        var dataSave = {
+                                            "NOMDOC": nameFile,
+                                            "EXTDOC": fileExtension,
+                                            "ANOING": anoing,
+                                            "NUMEMP": numemp,
+                                            "CODSEC": codsec,
+                                            "CODDEP": coddep,
+                                            "USUGRA": codusu,
+                                            "FECGRA": fecgra,
+                                            "HORGRA": horgra,
+                                            "ARCHIVO": base64,
+                                            "TIPDOC": tipo,
+                                            "DESCRP": descrip,
+                                            "FECHA": fecha.replace(/-/g, ''),
+                                            "CAM1": campos['CAM0'],
+                                            "CAM2": campos['CAM1'],
+                                            "CAM3": campos['CAM2'],
+                                            "CAM4": campos['CAM3'],
+                                            "CAM5": campos['CAM4'],
+                                            "CAM6": campos['CAM5'],
+                                            "CAM7": campos['CAM6'],
+                                            "CAM8": campos['CAM7'],
+                                            "CAM9": campos['CAM8'],
+                                            "CAM10": campos['CAM9']
+                                        };
+                                        var urlSave =
+                                            "/API.LovablePHP/ZLO0015P/SaveDocument/";
+                                        var responseSave = ajaxRequest(urlSave, dataSave, "POST");
+                                        if (responseSave.code == 200) {
+                                            resolve(responseSave.code);
+                                        } else {
+                                            reject(responseSave.code);
+                                        }
                                     } else {
-                                        reject(responseSave.code);
+                                        reject(500);
                                     }
-                                }else{
-                                    reject(500);
-                                }
-                              })
+                                })
                         });
                     });
                     promises.push(promise);
@@ -1888,23 +1888,23 @@
                         });
                     })
                     .catch((errorCode) => {
-                        if(errorCode==500){
+                        if (errorCode == 500) {
                             Swal.fire({
-                            icon: 'error',
-                            title: 'Acción realizada previamente',
-                            text: 'El documento ya ha sido digitalizado.',
-                        });
-                        }else{
+                                icon: 'error',
+                                title: 'Acción realizada previamente',
+                                text: 'El documento ya ha sido digitalizado.',
+                            });
+                        } else {
                             Swal.fire({
-                            icon: 'error',
-                            title: 'Ha ocurrido un error.',
-                            text: 'Porfavor notifiquelo al administrador del sistema.',
-                        });
+                                icon: 'error',
+                                title: 'Ha ocurrido un error.',
+                                text: 'Porfavor notifiquelo al administrador del sistema.',
+                            });
                         }
-                        
+
                     });
             } else {
-                var urlDepas = "/API.LOVABLEPHP/ZLO0015P/ListDepas/";
+                var urlDepas = "/API.LovablePHP/ZLO0015P/ListDepas/";
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200) {
                     const departamentos = $("#cbbDepartamentos2");

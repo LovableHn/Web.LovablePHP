@@ -59,13 +59,13 @@ switch ($_SESSION['NIVEL']) {
         $_SESSION['INDEX'] = "index.php";
         break;
     case 2:
-        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . 'LovablePHP/homepage.php' . "';</script>";
+        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepage.php' . "';</script>";
         break;
     case 3:
-        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . 'LovablePHP/homepag.php' . "';</script>";
+        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepag.php' . "';</script>";
         break;
     default:
-        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . 'LovablePHP/home.php' . "';</script>";
+        echo "<script>location.href='" . '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/home.php' . "';</script>";
         break;
 }
 ?>
@@ -177,7 +177,7 @@ switch ($_SESSION['NIVEL']) {
         ])
             .then(responses => {
                 const [responseDia, responseMes, responseComp1, responseComp2, responseAnual, responsePromedios] = responses;
-                
+
                 $("#cbbMesgra").val(compFiltro);
                 $("#tituloGraficasVentas").empty();
                 $("#tituloGraficasVentas").append($("#cbbMesgra option:selected").text());
@@ -480,7 +480,7 @@ switch ($_SESSION['NIVEL']) {
                 }
                 $('#dolaresCk').prop('checked', <?php echo $dolarescheck; ?>);
                 $('#fechaCk').prop('checked', <?php echo $fechacheck ?>);
-                
+
 
                 Chart.register(ChartDataLabels);
                 //GRAFICOS VENTAS
@@ -584,7 +584,7 @@ switch ($_SESSION['NIVEL']) {
                         }
                     });
                 }
-                
+
                 if (responseMes.code == 200) {
                     var ciaMesArray = [];
                     var mesArray = [];

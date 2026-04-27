@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ── Routing: /LovablePHP/ZLOxxxxP  →  /LovablePHP/PRG/xxx/ZLOxxxxP.php ──
+  // ── Routing: /LovablePHP-Desarrollo/ZLOxxxxP  →  /LovablePHP-Desarrollo/PRG/xxx/ZLOxxxxP.php ──
   (function handleShortRoute() {
-    const path = window.location.pathname; // e.g. "/LovablePHP/ZLO0013P"
+    const path = window.location.pathname; // e.g. "/LovablePHP-Desarrollo/ZLO0013P"
     const shortRoute = /^\/(?:dev\/)?LovablePHP\/(ZLO\w+?)(?:\.php)?$/i.exec(path);
     if (!shortRoute) return; // no es ruta corta, nada que hacer
 
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const modulo = parent ? parent.DETC91 : "ZAI"; // fallback
             const devPrefix = isDev ? "dev/" : "";
             window.location.replace(
-              `/${devPrefix}LovablePHP/PRG/${modulo}/${progName}.php`
+              `/${devPrefix}${window.PROJECT_DIR}/PRG/${modulo}/${progName}.php`
             );
           }
         })
@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // fallback sin módulo conocido
           const devPrefix = isDev ? "dev/" : "";
           window.location.replace(
-            `/${devPrefix}LovablePHP/PRG/ZAI/${progName}.php`
+            `/${devPrefix}${window.PROJECT_DIR}/PRG/ZAI/${progName}.php`
           );
         });
       return;
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (prog) {
             const devPrefix = isDev ? "dev/" : "";
             window.location.replace(
-              `/${devPrefix}LovablePHP/PRG/${prog.DETC91}/${prog.CATNOM}.php`
+              `/${devPrefix}${window.PROJECT_DIR}/PRG/${prog.DETC91}/${prog.CATNOM}.php`
             );
           } else {
             console.warn(`[Router] Programa "${progName}" no encontrado en el menú del usuario.`);
@@ -84,11 +84,11 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="fw-semibold">Opciones de administrador</div>
         </div>
         <a class="dropdown-item p-2"
-           href="/${isDev}LovablePHP/PRG/Admin/Usuarios.php">
+           href="/${isDev}${window.PROJECT_DIR}/PRG/Admin/Usuarios.php">
           <i class="fa-solid fa-user me-2"></i>Usuarios
         </a>
         <a class="dropdown-item p-2"
-           href="/${isDev}LovablePHP/PRG/Admin/Opciones.php">
+           href="/${isDev}${window.PROJECT_DIR}/PRG/Admin/Opciones.php">
           <i class="fa-solid fa-bars me-2"></i>Menú
         </a>
       </div>
@@ -140,10 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const pathname = window.location.pathname;
   const pathSegments = pathname.split("/").filter(Boolean);
   const prgIdx = pathSegments.findIndex(s => s.toUpperCase() === "PRG");
-  const currentModule  = prgIdx >= 0 ? (pathSegments[prgIdx + 1] || "").toUpperCase() : "";
+  const currentModule = prgIdx >= 0 ? (pathSegments[prgIdx + 1] || "").toUpperCase() : "";
   const currentProgram = prgIdx >= 0
-      ? (pathSegments[prgIdx + 2] || "").replace(/\.php$/i, "").substring(0, 8).toUpperCase()
-      : "";
+    ? (pathSegments[prgIdx + 2] || "").replace(/\.php$/i, "").substring(0, 8).toUpperCase()
+    : "";
   // ────────────────────────────────────────────────────────────────────
 
   // Módulos
@@ -245,14 +245,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
                     try {
                       const isCurrentProg = currentProgram !== "" &&
-                          currentProgram === p.CATNOM.toUpperCase().substring(0, 8);
+                        currentProgram === p.CATNOM.toUpperCase().substring(0, 8);
 
                       container.insertAdjacentHTML(
                         "beforeend",
                         `
                     <li class="nav-item">
                       <a class="nav-link ${isCurrentProg ? "active" : ""}" style="font-size:13px; white-space:normal;"
-                         href="/${isDev}LovablePHP/PRG/${p.DETC91}/${p.CATNOM}.php">
+                         href="/${isDev}${window.PROJECT_DIR}/PRG/${p.DETC91}/${p.CATNOM}.php">
                         <span class="nav-icon"></span>
                         <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
                         ${descProg(p.CATDE1).toUpperCase()}
@@ -294,6 +294,10 @@ document.addEventListener("DOMContentLoaded", () => {
                           ".fa-folder, .fa-folder-open"
                         );
                         if (i) i.classList.replace("fa-folder", "fa-folder-open");
+                        
+                        setTimeout(() => {
+                          this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 50); // Small delay to let the animation start
                       }
                     }, 300);
                   });

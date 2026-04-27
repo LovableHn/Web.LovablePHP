@@ -171,7 +171,7 @@
                                         </select>
                                     </div>`);
 
-                var urlDepas = "/API.LOVABLEPHP/ZLO0015P/ListDepas/";
+                var urlDepas = "/API.LovablePHP/ZLO0015P/ListDepas/";
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200) {
                     const departamentos = $("#cbbDepartamentos");
@@ -183,7 +183,7 @@
                     }
                 }
             } else {
-                var urlDepas = '/API.LOVABLEPHP/ZLO0015P/ListDepasUsers/?user=' + usuario + '';
+                var urlDepas = '/API.LovablePHP/ZLO0015P/ListDepasUsers/?user=' + usuario + '';
                 var responseDepas = ajaxRequest(urlDepas);
                 if (responseDepas.code == 200 && responseDepas.data.length > 1) {
                     $("#isGerencia").append(`<div class="col-12 col-lg-6">
@@ -1191,29 +1191,29 @@
             }
         }
         function findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo) {
-            console.log(nomcard,"nomcard", 
-            usugra,"usugra",
-            fecgra,"fecgra", 
-            horgra,"horgra", 
-            extdoc,"extdoc", 
-            urldoc,"urldoc", 
-            tipdoc,"tipdoc", 
-            descrp,"descrp", 
-            fecha,"fecha", 
-            cam0,"cam0", 
-            cam1,"cam1", 
-            cam2,"cam2", 
-            cam3,"cam3", 
-            cam4,"cam4", 
-            cam5,"cam5", 
-            cam6,"cam6", 
-            cam7,"cam7", 
-            cam8,"cam8", 
-            cam9,"cam9", 
-            coddep,"coddep", 
-            codsec,"codsec", 
-            apr,"apr", 
-            modulo,"modulo");
+            console.log(nomcard, "nomcard",
+                usugra, "usugra",
+                fecgra, "fecgra",
+                horgra, "horgra",
+                extdoc, "extdoc",
+                urldoc, "urldoc",
+                tipdoc, "tipdoc",
+                descrp, "descrp",
+                fecha, "fecha",
+                cam0, "cam0",
+                cam1, "cam1",
+                cam2, "cam2",
+                cam3, "cam3",
+                cam4, "cam4",
+                cam5, "cam5",
+                cam6, "cam6",
+                cam7, "cam7",
+                cam8, "cam8",
+                cam9, "cam9",
+                coddep, "coddep",
+                codsec, "codsec",
+                apr, "apr",
+                modulo, "modulo");
             document.body.classList.add('no-scroll');
             //FACTURA
             $("#downloadFrame1").empty();
@@ -1988,25 +1988,25 @@
                 for (let i = 0; i < length; i++) {
                     var descripcion = "";
                     if (camposDes[i].toLowerCase() == "tienda" || camposDes[i].toLowerCase() == "compañia") {
-                         try{
-                        var urlDes = "/API.LovablePHP/ZLO0001P/FindComarc/?compFiltro=" + campos['cam' + i] + "";
-                        var responseDes = ajaxRequest(urlDes);
-                        descripcion = (responseDes.code == 200) ? responseDes.data[0]['COMDES'] : "";
-                        }catch(error){
-                        console.error(error.message)
-                       }
+                        try {
+                            var urlDes = "/API.LovablePHP/ZLO0001P/FindComarc/?compFiltro=" + campos['cam' + i] + "";
+                            var responseDes = ajaxRequest(urlDes);
+                            descripcion = (responseDes.code == 200) ? responseDes.data[0]['COMDES'] : "";
+                        } catch (error) {
+                            console.error(error.message)
+                        }
                     } else if (camposDes[i].toLowerCase() == "proveedor") {
-                       try{
-                         var id = campos['cam' + i].split("-");
-                        var tipo = id[0];
-                        var prov = id[1];
-                        var urlFind = "/API.LovablePHP/ZLO0015P/ProveedoresFind/?tipo=" + tipo +
-                            "&proveedor=" + prov + "";
-                        var responseFind = ajaxRequest(urlFind);
-                        descripcion = (responseFind.code == 200) ? responseFind.data[0]['ARCNOM'] : "";
-                       }catch(error){
-                        console.error(error.message)
-                       }
+                        try {
+                            var id = campos['cam' + i].split("-");
+                            var tipo = id[0];
+                            var prov = id[1];
+                            var urlFind = "/API.LovablePHP/ZLO0015P/ProveedoresFind/?tipo=" + tipo +
+                                "&proveedor=" + prov + "";
+                            var responseFind = ajaxRequest(urlFind);
+                            descripcion = (responseFind.code == 200) ? responseFind.data[0]['ARCNOM'] : "";
+                        } catch (error) {
+                            console.error(error.message)
+                        }
                     } else if (camposDes[i].toLowerCase() == "numero doc. fiscal") {
 
                         if (campos['cam' + i] == '99999999999999999999') {

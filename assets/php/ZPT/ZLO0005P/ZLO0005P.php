@@ -804,8 +804,8 @@
       "ano": $("#cbbAno").val(),
       "mes": $("#cbbMes").val()
     };
-    let inven = []; let lblmeses=[];
-    let vend = []; let exis=[];
+    let inven = []; let lblmeses = [];
+    let vend = []; let exis = [];
     fetch(url, {
       method: 'POST',
       headers: {
@@ -826,7 +826,7 @@
         exis = dataResponse.map((vend) => {
           return vend.UNIEXI
         })
-        lblmeses=obtenerUltimosMeses(parseInt($("#cbbMes").val()),parseInt($("#cbbAno").val()))
+        lblmeses = obtenerUltimosMeses(parseInt($("#cbbMes").val()), parseInt($("#cbbAno").val()))
       }
     }).then(() => {
       Highcharts.chart('container4', {
@@ -851,7 +851,7 @@
           }
         },
         xAxis: {
-          categories:lblmeses,
+          categories: lblmeses,
           labels: {
             style: {
               color: '#FFFFFF'
@@ -948,7 +948,7 @@
           }
         },
         xAxis: {
-          categories:lblmeses,
+          categories: lblmeses,
           labels: {
             style: {
               color: '#FFFFFF'
@@ -1020,33 +1020,33 @@
       });
     })
     function obtenerUltimosMeses(mesInicial, anioInicial) {
-    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
+      const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio',
         'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-    ];
+      ];
 
-    const resultado = [];
-    let mesActual = mesInicial % 12;
-    let anioActual = anioInicial;
-    let cambia = false;
-    for (let i = 0; i < 12; i++) {
+      const resultado = [];
+      let mesActual = mesInicial % 12;
+      let anioActual = anioInicial;
+      let cambia = false;
+      for (let i = 0; i < 12; i++) {
         mesActual = (mesActual + 1) % 12;
         if (mesActual === 0) {
-          cambia=true;
+          cambia = true;
         }
-    }
-    if(cambia){
-       anioActual = anioInicial-1;
-    }
-    for (let i = 0; i < 12; i++) {
+      }
+      if (cambia) {
+        anioActual = anioInicial - 1;
+      }
+      for (let i = 0; i < 12; i++) {
         resultado.push(`${meses[mesActual]} ${anioActual}`);
         mesActual = (mesActual + 1) % 12;
         if (mesActual === 0) {
-            anioActual += 1;
+          anioActual += 1;
         }
-    }
+      }
 
-    return resultado;
-}
+      return resultado;
+    }
   });
 
 
