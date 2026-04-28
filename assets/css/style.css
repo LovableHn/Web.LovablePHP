@@ -9897,6 +9897,11 @@ html:not([dir=rtl]) .sidebar-nav .nav-icon:first-child .active {
   background-color: rgba(226, 51, 46, 0.12);
 }
 
+.dark-mode .sidebar-nav .nav-group.show .nav-group-toggle {
+  color: var(--cui-sidebar-nav-group-toggle-show-color);
+  background-color: transparent;
+}
+
 .sidebar-nav .nav-group.show>.nav-group-toggle::before {
   transform: rotate(90deg);
 }

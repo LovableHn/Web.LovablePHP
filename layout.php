@@ -15,7 +15,16 @@
     }
     $_SESSION['DEV'] = "";
 
-    $baseUrl = '/' . $_SESSION['DEV'] . 'LovablePHP-Desarrollo/';
+    if (!isset($_SESSION['PROJECT_DIR'])) {
+        $uri_parts = explode('/', trim($_SERVER['REQUEST_URI'], '/'));
+        $_SESSION['PROJECT_DIR'] = isset($uri_parts[0]) && $uri_parts[0] !== '' ? $uri_parts[0] : 'LovablePHP-Desarrollo';
+    }
+    $baseUrl = '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/';
+    ?>
+    <script>
+        window.PROJECT_DIR = "<?php echo $_SESSION['PROJECT_DIR']; ?>";
+    </script>
+    <?php
     include __DIR__ . '/assets/php/conn.php';
 
     $url = $_SERVER["REQUEST_URI"];
@@ -296,12 +305,12 @@
                         localStorage.setItem('darkMode', 'true');
                         if (icon) {
                             icon.classList.remove('fa-moon');
-                            icon.classList.add('fa-sun-bright');
+                            icon.classList.add('fa-sun');
                         }
                     } else {
                         localStorage.setItem('darkMode', 'false');
                         if (icon) {
-                            icon.classList.remove('fa-sun-bright    ');
+                            icon.classList.remove('fa-sun');
                             icon.classList.add('fa-moon');
                         }
                     }

@@ -289,7 +289,7 @@
                                                         ".fa-folder, .fa-folder-open"
                                                     );
                                                     if (i) i.classList.replace("fa-folder", "fa-folder-open");
-                                                    
+
                                                     setTimeout(() => {
                                                         this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                                                     }, 50); // Small delay to let the animation start
@@ -393,7 +393,7 @@
         return null;
     }
     function logOut() {
-        window.location.assign('/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/index.php?logout=1');
+        window.location.assign("<?= $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] ?>/index.php?logout=1");
     }
     function combineNumbers(num1, num2) {
         let combined = num1 + num2;

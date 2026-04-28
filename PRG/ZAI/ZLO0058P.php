@@ -96,17 +96,17 @@
                                         <th class="text-end">T/Inv</th>
                                         <th class="text-end" style="padding-left: 50px">Descuento</th>
                                         <th class="text-end">Precio en Lempiras</th>
-                                        <th class="text-end">Precio convertido a dólares</th>
-                                        <th class="text-end">Precio en dólares</th>
+                                        <th class="text-end dark-text-info">Precio convertido a dólares</th>
+                                        <th class="text-end dark-text-info">Precio en dólares</th>
                                         <th class="text-end">Diferencia en dólares</th>
                                         <th class="text-end">Costo unitario en Lempiras</th>
-                                        <th class="text-end">Costo unitario en Dólares</th>
+                                        <th class="text-end dark-text-info">Costo unitario en Dólares</th>
                                         <th class="text-end">Ganancia en Lempiras</th>
-                                        <th class="text-end">Ganancia en Dólares</th>
+                                        <th class="text-end dark-text-info">Ganancia en Dólares</th>
                                         <th class="text-end">Margen Antes ISR Lempiras</th>
                                         <th class="text-end">Margen Después ISR Lempiras</th>
-                                        <th class="text-end">Margen Antes ISR Dólares</th>
-                                        <th class="text-end">Margen Después ISR Dólares</th>
+                                        <th class="text-end dark-text-info">Margen Antes ISR Dólares</th>
+                                        <th class="text-end dark-text-info">Margen Después ISR Dólares</th>
                                         <th class="text-start">Descripcion de Marca</th>
                                         <th class="text-start">Descripcion de Genero</th>
                                         <th class="text-start">Composicion</th>
@@ -234,17 +234,17 @@
                     { "targets": 5, "orderable": true, },
                     { "targets": 6, "orderable": true, },
                     { "targets": 7, "orderable": true, },
-                    { "targets": 8, "orderable": true, },
-                    { "targets": 9, "orderable": true, },
+                    { "targets": 8, "orderable": true, "className": "text-end dark-text-info" },
+                    { "targets": 9, "orderable": true, "className": "text-end dark-text-info" },
                     { "targets": 10, "orderable": true, },
                     { "targets": 11, "orderable": true, },
-                    { "targets": 12, "orderable": true, },
+                    { "targets": 12, "orderable": true, "className": "text-end dark-text-info" },
                     { "targets": 13, "orderable": true, },
-                    { "targets": 14, "orderable": true, },
+                    { "targets": 14, "orderable": true, "className": "text-end dark-text-info" },
                     { "targets": 15, "orderable": true, },
                     { "targets": 16, "orderable": true, },
-                    { "targets": 17, "orderable": true, },
-                    { "targets": 18, "orderable": true, },
+                    { "targets": 17, "orderable": true, "className": "text-end dark-text-info" },
+                    { "targets": 18, "orderable": true, "className": "text-end dark-text-info" },
                     { "targets": 19, "orderable": true, },
                     { "targets": 20, "orderable": true, },
                     { "targets": 21, "orderable": true, },
