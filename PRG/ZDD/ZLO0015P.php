@@ -1065,7 +1065,7 @@
                         'success'
                     ).then((result) => {
                         if (result.isConfirmed) {
-                            location.href = '/$_SESSION['PROJECT_DIR'] . "/PRG/ZDD/ZLO0015P.php';
+                            location.href = '/<?= $_SESSION["DEV"] . $_SESSION["PROJECT_DIR"] ?>/PRG/ZDD/ZLO0015P.php';
                         }
                     }
                     )
