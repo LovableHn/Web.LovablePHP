@@ -359,6 +359,7 @@ document.addEventListener("DOMContentLoaded", function () {
           data: columnDataValues[i],
           className: "bg-white text-transparent",
           orderable: false,
+          visible: false,
         });
         break;
       case "MARCA":
@@ -908,10 +909,17 @@ function chargeTable(
       left: columnsFixed,
     },
     autoWidth: true,
-    scrollX: true,
     scrollCollapse: true,
     lengthChange: false,
     searching: false,
+    dom: 'Brt<"sticky-bottom"ip>',
+    buttons: [
+      {
+        extend: 'excelHtml5',
+        className: 'buttons-excel d-none',
+        title: 'Planeacion',
+      }
+    ],
     ajax: {
       url: url,
       type: "POST",
@@ -965,10 +973,6 @@ function chargeTable(
     },
     columns: columnsConfig,
     initComplete: function () {
-      let column = table.column(0);
-      column.visible(!column.visible());
-      $("#divPagination").append($(".dataTables_paginate"));
-      $("#divRows").append($(".dataTables_info"));
       setTimeout(() => {
         const tooltipTriggerList = document.querySelectorAll(
           '[data-bs-toggle="tooltip"]'

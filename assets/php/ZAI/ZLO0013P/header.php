@@ -19,6 +19,38 @@
             background-color: #1e293b !important;
         }
 
+        #myTablePlaneacion_wrapper {
+            overflow-x: auto;
+            container-type: inline-size;
+        }
+
+        .dark-mode .alert {
+            color: var(--cui-alert-bg);
+            background-color: var(--cui-alert-color);
+            border: var(--cui-alert-bg);
+
+        }
+
+
+
+        .sticky-bottom {
+            position: sticky;
+            left: 0;
+            width: 100cqi;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            z-index: 10;
+            padding: 10px;
+        }
+
+        body.dark-mode .sticky-bottom {
+            background-color: #1e293b !important;
+            color: white;
+        }
+
+
         html,
         body {
             height: 100%;
@@ -288,8 +320,16 @@
             color: #5B2503;
         }
 
+        .dark-mode .text-brown {
+            color: #c55008cc;
+        }
+
         .text-darkblue {
             color: #003C97;
+        }
+
+        .dark-mode .text-darkblue {
+            color: #8db3ed;
         }
 
         .text-violet {
