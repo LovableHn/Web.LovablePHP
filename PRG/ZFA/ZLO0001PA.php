@@ -71,7 +71,7 @@
                                     </div>
                                     <div class="col-1 ">
                                         <a class='btn btn-light mt-2'
-                                            href="/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
+                                            href="/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
                                     </div>
                                 </div>
 
@@ -131,7 +131,7 @@
                                     </div>
                                     <div class="col-1 ">
                                         <a class='btn btn-light mt-2'
-                                            href="/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
+                                            href="/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php"><b>Regresar</b></a>
                                     </div>
                                 </div>
 

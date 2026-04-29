@@ -113,11 +113,11 @@
                         }
                         if (responseDiayMes.data[i]['VENDEDOR'] == '1' || responseDiayMes.data[i]['VENDEDOR'] == '2') {
                             $("#myTableBody").append(
-                                `<tr class="bg-secondary2" id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
+                                `<tr class="bg-secondary2" id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
                             );
                         } else {
                             $("#myTableBody").append(
-                                `<tr id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
+                                `<tr id="tr${i}" ondblclick="location.href=\'/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001PA.php?id=${responseDiayMes.data[i]['ID']}&dat=<?php echo $_SESSION['FechaFiltro']; ?>\';">`
                             );
                         }
 
@@ -649,7 +649,7 @@
                 $('#' + button + '').prop('checked', true);
                 $('input[type="radio"]').click(function () {
                     tab = tab != null ? tab : <?php echo isset($_SESSION['opcion']) ? $_SESSION['opcion'] : "1"; ?>;
-                    window.location.href = "/<?php echo $_SESSION['DEV'] ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php?opc=" +
+                    window.location.href = "/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0001P.php?opc=" +
                         tab + "&fil=" + ($(this).attr('id')).substring(8, 9) + "";
                 });
 

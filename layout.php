@@ -141,7 +141,7 @@
 
 </head>
 
-<body>
+<body class="min-vh-100">
     <div class="spinner-wrapper">
         <img src="<?php echo $baseUrl; ?>assets/img/lovableLoader.png" alt="loader" style="width:250px;">
         <span class="loader p-0 mb-5 me-4 "></span>
@@ -170,8 +170,8 @@
             </div>
         </ul>
     </div>
-    <div class="wrapper d-flex flex-column min-vh-100  bg-light">
-        <header class="header header-sticky mb-4">
+    <div class="wrapper d-flex flex-column  bg-light">
+        <header class="header header-sticky mb-3">
             <div class="container-fluid">
                 <button class="header-toggler px-md-0 me-md-3" type="button"
                     onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">

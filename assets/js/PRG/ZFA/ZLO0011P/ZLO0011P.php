@@ -60,8 +60,8 @@
                     ]
                 };
                 options +=
-                    '<tr onclick="location.href=\'/<?php echo $_SESSION['DEV']; ><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0011PA.php?id=' +
-                    (j + 1) + '\'">';
+                    '<tr onclick="location.href=\'/<?php echo $_SESSION['DEV']; ?><?php echo $_SESSION['PROJECT_DIR']; ?>/PRG/ZFA/ZLO0011PA.php?id=' +
+                        (j + 1) + '\'">';
                 options += '<td>' + 1 + '</td>';
                 options += '<td class="fw-bold">' + paises[j] + '</td>';
                 if (sidesc == 0)

@@ -538,18 +538,16 @@
     </div>
     <div class="card">
       <div class="card-body">
+        <div class="alert alert-info py-2 mb-2 d-flex flex-wrap justify-content-between fw-bold"
+          style="font-size: 13px;">
+          <span class="text-end pe-3">INDICACIONES:</span>
+          <span>1. Presione doble clic sobre la fila para ver sus Ventas</span>
+          <span>2. Presione clic sobre el estilo para ver sus imágenes</span>
+          <span>3. Presione clic sobre el apartado para ver sus detalles</span>
+        </div>
         <table class="table table-sm " id="myTablePlaneacion">
           <thead>
-            <tr style="position: sticky; z-index: 1021; top:0;">
-              <th colspan="5" style="text-align: end;"><span>INDICACIONES:</span></th>
-              <th colspan="4" style="text-align: start;"><span>1. Presione doble clic sobre la fila para ver sus
-                  Ventas</span></th>
-              <th colspan="4" style="text-align: start;"><span>2. Presione clic sobre el estilo para ser sus
-                  imágenes</span></th>
-              <th colspan="4" style="text-align: start;"><span>3. Presione clic sobre el apartado para ser sus
-                  detalles</span></th>
-            </tr>
-            <tr class="sticky-top bg-white" style="top: 33px;">
+            <tr class="sticky-top bg-white">
               <th>N.</th>
               <th>MARCA</th>
               <th>ESTILO</th>
