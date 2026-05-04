@@ -111,7 +111,7 @@
     let urlTable = "";
     document.addEventListener('DOMContentLoaded', async function () {
       user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
-      
+
       // Obtener permisos desde la API
       try {
         const response = await fetch(`/API.LovablePHP/Users/FIND/?codusu=${user}`);
@@ -590,22 +590,23 @@
                                             </svg></span>
                                             </div>`);
       $('#datepicker2').daterangepicker({
-          autoUpdateInput: false,
-          showDropdowns: true,
-          locale: {
-              cancelLabel: 'Limpiar',
-              applyLabel: 'Aplicar',
-              format: 'DD/MM/YYYY',
-              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
-              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-              firstDay: 1
-          }
+        autoUpdateInput: false,
+        showDropdowns: true,
+        locale: {
+          cancelLabel: 'Limpiar',
+          applyLabel: 'Aplicar',
+          format: 'DD/MM/YYYY',
+          daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+          monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          firstDay: 1
+        }
       });
-      $('#datepicker2').on('apply.daterangepicker', function(ev, picker) {
-          $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+      $('#datepicker2').on('apply.daterangepicker', function (ev, picker) {
+        console.log(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+        $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
       });
-      $('#datepicker2').on('cancel.daterangepicker', function(ev, picker) {
-          $(this).val('');
+      $('#datepicker2').on('cancel.daterangepicker', function (ev, picker) {
+        $(this).val('');
       });
 
       $("#modalRangeDocumento").modal('show');
@@ -933,13 +934,13 @@
       if (fecha == '' || fecha == null || fecha == 0) {
         return '';
       }
-      
+
       // Convertir a string si no lo es
       fecha = fecha.toString();
-      
+
       // Validar que la fecha tenga el formato correcto
       let year, month, day;
-      
+
       // Si la fecha está en formato ISO (YYYY-MM-DD)
       if (fecha.includes('-')) {
         const parts = fecha.split('-');
@@ -950,13 +951,13 @@
         } else {
           return '';
         }
-      } 
+      }
       // Si la fecha está en formato YYYYMMDD
       else if (fecha.length === 8) {
         year = fecha.substring(0, 4);
         month = fecha.substring(4, 6);
         day = fecha.substring(6, 8);
-      } 
+      }
       // Si la fecha está en formato DD/MM/YYYY
       else if (fecha.includes('/')) {
         const parts = fecha.split('/');
@@ -970,12 +971,12 @@
       } else {
         return '';
       }
-      
+
       // Validar que los valores sean números válidos
       if (isNaN(year) || isNaN(month) || isNaN(day)) {
         return '';
       }
-      
+
       switch (formato) {
         case 1:
           return year + "-" + month + "-" + day;
@@ -1185,7 +1186,7 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-danger fw-bold text-white" onclick="deleteDate()">Cancelar</button>
           <button type="button" class="btn btn-primary fw-bold text-white"
-            onclick="$('#modalRangeDocumento').modal('hide')">Aceptar</button>
+            onclick="sendForm(); $('#modalRangeDocumento').modal('hide')">Aceptar</button>
         </div>
       </div>
     </div>
