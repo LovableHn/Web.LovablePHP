@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
-    <link rel="stylesheet" href="../../assets/vendors/dayrangepicker/index.css">
+
     <link rel="stylesheet" href="../../assets/css/vendors/select2.min.css">
 </head>
 <body>
@@ -325,7 +325,7 @@
             $("#formFiltros").submit();
         }
     </script>
-    <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+
     <script src="../../assets/js/vendors/select2.min.js"></script>
     <?php include '../../assets/js/PRG/ZFA/ZLO0007P/ZLO0007P.php'; ?>
 </body>

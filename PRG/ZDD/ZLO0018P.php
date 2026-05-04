@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
     <link href="../../assets/vendors/uppyjs/uppy.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../../assets/vendors/dayrangepicker/index.css">
+
 </head>
 
 <body>
@@ -84,7 +84,7 @@
     </div>
     </div>
     </div>
-    <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+
     <script>
         var codigo = "";
         var comarcOptions = "";
@@ -849,11 +849,23 @@
                                         <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
                                         </svg></span>
                                         </div>`);
-            const picker2 = new easepick.create({
-                element: "#datepicker2",
-                css: ["../../assets/vendors/dayrangepicker/index.css"],
-                zIndex: 10,
-                plugins: ["RangePlugin"]
+            $('#datepicker2').daterangepicker({
+                autoUpdateInput: false,
+                showDropdowns: true,
+                locale: {
+                    cancelLabel: 'Limpiar',
+                    applyLabel: 'Aplicar',
+                    format: 'DD/MM/YYYY',
+                    daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    firstDay: 1
+                }
+            });
+            $('#datepicker2').on('apply.daterangepicker', function(ev, picker) {
+                $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+            });
+            $('#datepicker2').on('cancel.daterangepicker', function(ev, picker) {
+                $(this).val('');
             });
 
             $("#modalRangeDocumento").modal('show');

@@ -107,6 +107,7 @@
     <link href="<?php echo $baseUrl; ?>assets/css/fixedColumns.dataTables.min.css?v=<?php echo time(); ?>"
         rel="stylesheet">
     <link href="<?php echo $baseUrl; ?>assets/css/flexselect.css?v=<?php echo time(); ?>" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
     <script src="<?php echo $baseUrl; ?>assets/js/jquery.js?v=<?php echo time(); ?>"></script>
     <script
@@ -138,6 +139,7 @@
         src="<?php echo $baseUrl; ?>assets/js/Layout/dataTables.fixedColumns.min.js?v=<?php echo time(); ?>"></script>
     <script src="<?php echo $baseUrl; ?>assets/js/jquery.flexselect.js"></script>
     <script src="<?php echo $baseUrl; ?>assets/js/liquidmetal.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
 </head>
 

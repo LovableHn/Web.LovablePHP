@@ -352,11 +352,25 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   Date1 = formatFecha(d1ini);
   Date2 = formatFecha(d1fin);
-  const picker1 = new easepick.create({
-    element: "#datepicker1",
-    css: ["../../assets/vendors/dayrangepicker/index.css"],
-    zIndex: 10,
-    plugins: ["RangePlugin"],
+  $('#datepicker1').daterangepicker({
+      autoUpdateInput: false,
+      showDropdowns: true,
+      locale: {
+          cancelLabel: 'Limpiar',
+          applyLabel: 'Aplicar',
+          format: 'DD/MM/YYYY',
+          daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+          monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          firstDay: 1
+      }
+  });
+  
+  $('#datepicker1').on('apply.daterangepicker', function(ev, picker) {
+      $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+  });
+
+  $('#datepicker1').on('cancel.daterangepicker', function(ev, picker) {
+      $(this).val('');
   });
 });
 
