@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
   <link rel="stylesheet" href="../../assets/css/vendors/highcharts.css">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
   <style>
     .bg-secondary2 {
       background-color: #E7E7E7 !important;
@@ -173,7 +174,8 @@
   <div class="footer bg-blck flex-grow-1 d-flex justify-content-center">
     <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
   </div>
-  <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
   <script>
 
 
@@ -239,21 +241,50 @@
         d2ini = currentDateString.replace(/-/g, '').slice(0, -2) + "01";
         d2fin = currentDateString.replace(/-/g, '');
       }
-      Date1 = formatFecha(d1ini);
-      Date2 = formatFecha(d1fin);
-      const picker1 = new easepick.create({
-        element: "#datepicker1",
-        css: ["../../assets/vendors/dayrangepicker/index.css"],
-        zIndex: 10,
-        plugins: ["RangePlugin"]
+      let Date1 = formatFecha(d1ini).replace(/-/g, '/');
+      let Date2 = formatFecha(d1fin).replace(/-/g, '/');
+      $('#datepicker1').val(Date1 + ' - ' + Date2);
+      $('#datepicker1').daterangepicker({
+          autoUpdateInput: false,
+          showDropdowns: true,
+          locale: {
+              cancelLabel: 'Limpiar',
+              applyLabel: 'Aplicar',
+              format: 'DD/MM/YYYY',
+              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+              firstDay: 1
+          }
       });
-      Date1 = formatFecha(d2ini);
-      Date2 = formatFecha(d2fin);
-      const picker2 = new easepick.create({
-        element: "#datepicker2",
-        css: ["../../assets/vendors/dayrangepicker/index.css"],
-        zIndex: 10,
-        plugins: ["RangePlugin"]
+
+      let Date3 = formatFecha(d2ini).replace(/-/g, '/');
+      let Date4 = formatFecha(d2fin).replace(/-/g, '/');
+      $('#datepicker2').val(Date3 + ' - ' + Date4);
+      $('#datepicker2').daterangepicker({
+          autoUpdateInput: false,
+          showDropdowns: true,
+          locale: {
+              cancelLabel: 'Limpiar',
+              applyLabel: 'Aplicar',
+              format: 'DD/MM/YYYY',
+              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+              firstDay: 1
+          }
+      });
+
+      $('#datepicker1, #datepicker2').on('apply.daterangepicker', function(ev, picker) {
+          $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+          sendForm();
+      });
+
+      $('#datepicker1, #datepicker2').on('cancel.daterangepicker', function(ev, picker) {
+          $(this).val('');
+          sendForm();
+      });
+
+      $('#datepicker1, #datepicker2').on('change', function() {
+          sendForm();
       });
       let optgroups = ``;
       const urlVal = "/API.LovablePHP/Users/FindAgrupP/?codusu=" + usuario + "";

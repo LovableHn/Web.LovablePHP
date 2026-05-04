@@ -108,7 +108,7 @@
     <div class="footer bg-blck flex-grow-1 d-flex justify-content-center">
         <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
     </div>
-    <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const btnExport = document.getElementById('btnExport');
@@ -119,34 +119,26 @@
             var currentDate = new Date().toISOString().split('T')[0];
             Date1 = currentDate.substr(0, 10);
             Date2 = currentDate.substr(13, 10);
-            const startPicker = new easepick.create({
-                element: "#datepicker",
-                css: ["../../assets/vendors/dayrangepicker/index.css"],
-                zIndex: 10,
-                AmpPlugin: {
-                    dropdown: {
-                        months: true,
-                        years: true,
-                    },
-                    darkMode: false
-                },
-                plugins: ["AmpPlugin"],
-                format: "DD/MM/YYYY"
+            $('#datepicker').daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                locale: {
+                    format: 'DD/MM/YYYY',
+                    daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    firstDay: 1
+                }
             });
             
-            const endPicker = new easepick.create({
-                element: "#datepicker2",
-                css: ["../../assets/vendors/dayrangepicker/index.css"],
-                zIndex: 10,
-                AmpPlugin: {
-                    dropdown: {
-                        months: true,
-                        years: true,
-                    },
-                    darkMode: false
-                },
-                plugins: ["AmpPlugin"],
-                format: "DD/MM/YYYY"
+            $('#datepicker2').daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                locale: {
+                    format: 'DD/MM/YYYY',
+                    daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    firstDay: 1
+                }
             });
             btnExport.addEventListener('click', function () {
                 const date1 = dates.value;

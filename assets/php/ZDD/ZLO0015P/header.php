@@ -7,7 +7,7 @@
   <title>Document</title>
   <link href="../../assets/vendors/uppyjs/uppy.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/flexselect.css">
-  <link rel="stylesheet" href="../../assets/vendors/dayrangepicker/index.css">
+
   <style>
     .space-cards {
       width: 20%;
@@ -404,7 +404,7 @@
       background-color: #7f8a9a;
     }
   </style>
-  <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+
 
 </head>
 

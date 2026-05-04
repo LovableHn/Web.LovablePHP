@@ -105,7 +105,7 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.6.6/dragula.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
+
   <script src="../../assets/js/jquery.flexselect.js"></script>
   <script src="../../assets/js/liquidmetal.js"></script>
   <script>
@@ -500,11 +500,25 @@
       let d2fin = currentDate.toISOString().split("T")[0].replace(/-/g, "");
       Date1 = formatFecha(d1ini, 2);
       Date2 = formatFecha(d2fin, 2);
-      picker1 = new easepick.create({
-        element: "#datepicker1",
-        css: ["../../assets/vendors/dayrangepicker/index.css"],
-        zIndex: 10,
-        plugins: ["RangePlugin"],
+      $('#datepicker1').daterangepicker({
+          autoUpdateInput: false,
+          showDropdowns: true,
+          locale: {
+              cancelLabel: 'Limpiar',
+              applyLabel: 'Aplicar',
+              format: 'DD/MM/YYYY',
+              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+              firstDay: 1
+          }
+      });
+      
+      $('#datepicker1').on('apply.daterangepicker', function(ev, picker) {
+          $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+      });
+
+      $('#datepicker1').on('cancel.daterangepicker', function(ev, picker) {
+          $(this).val('');
       });
       
       // Inicializar modal de Excel
@@ -521,13 +535,17 @@
         if (excelPicker) {
           excelPicker.destroy();
         }
-        excelPicker = new easepick.create({
-          element: "#excelFecha",
-          css: ["../../assets/vendors/dayrangepicker/index.css"],
-          zIndex: 10,
-          plugins: ["RangePlugin"],
-          setup(picker) {
-            picker.setDateRange(fechaInicio, fechaFin);
+        $('#excelFecha').daterangepicker({
+          startDate: moment(fechaInicio),
+          endDate: moment(fechaFin),
+          showDropdowns: true,
+          locale: {
+              cancelLabel: 'Limpiar',
+              applyLabel: 'Aplicar',
+              format: 'DD/MM/YYYY',
+              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+              firstDay: 1
           }
         });
       });

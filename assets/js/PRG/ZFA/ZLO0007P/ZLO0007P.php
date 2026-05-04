@@ -1,9 +1,21 @@
 <script>
-  const picker2 = new easepick.create({
-    element: "#datepicker2",
-    css: ["../../assets/vendors/dayrangepicker/index.css"],
-    zIndex: 10,
-    plugins: ["RangePlugin"]
+  $('#datepicker2').daterangepicker({
+      autoUpdateInput: false,
+      showDropdowns: true,
+      locale: {
+          cancelLabel: 'Limpiar',
+          applyLabel: 'Aplicar',
+          format: 'DD/MM/YYYY',
+          daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+          monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          firstDay: 1
+      }
+  });
+  $('#datepicker2').on('apply.daterangepicker', function(ev, picker) {
+      $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+  });
+  $('#datepicker2').on('cancel.daterangepicker', function(ev, picker) {
+      $(this).val('');
   });
   $(document).ready(function () {
     var compfiltro = ("<?php echo $arrayConversion; ?>").split(",")
