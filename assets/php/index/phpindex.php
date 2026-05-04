@@ -139,7 +139,9 @@ switch ($_SESSION['NIVEL']) {
             $("#lblFechaCk2").text(`día ${diagrafica}`)
         }
 
-        $("#fechagra , #cbbMesgra, #fechaCk, #dolaresCk").change(function () {
+        // #cbbMesgra, #fechaCk y #dolaresCk siguen usando submit normal
+        // #fechagra es manejado por el daterangepicker en index.php
+        $("#cbbMesgra, #fechaCk, #dolaresCk").change(function () {
             var state = $("#fechaCk").is(":checked");
             $("#fechaCk10").val(state);
             $("#formGraficas").submit();
@@ -158,13 +160,32 @@ switch ($_SESSION['NIVEL']) {
                     }
                 }
             })
-        // URLs de las solicitudes
-        const urlDia = `/API.LovablePHP/Index/ValorDia/?fechaGraficas=${fechasGraficas}&compFiltro=${compFiltro}&dck=${dolaresck}`;
-        const urlMes = `/API.LovablePHP/Index/ValorMes/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&dck=${dolaresck}`;
-        const urlComp1 = `/API.LovablePHP/Index/comp1/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&diagrafica=${diagrafica}&compFiltro=${compFiltro}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
-        const urlComp2 = `/API.LovablePHP/Index/comp2/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
-        const urlAnual = `/API.LovablePHP/Index/compAnual/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
-        const urlPromedios = `/API.LovablePHP/Index/promedios/?fechaGraficas=${fechasGraficas}&compFiltro=${compFiltro}&dck=${dolaresck}&mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}`;
+        // Función global de carga del dashboard: permite llamarla con fechas dinámicas
+        window.cargarDashboard = function(urlDia, urlMes, urlComp1, urlComp2, urlAnual, urlPromedios, anio1Param, anio2Param) {
+            // Actualizar variables globales de año si se pasan nuevos valores
+            if (anio1Param) { Anio1 = anio1Param; Anio2 = anio2Param; }
+
+            // Limpiar contenedores dinámicos antes de re-renderizar
+            $('#promediosVal').empty();
+            $('#var1').empty().append('<h6 class="text-center">Variación</h6>');
+            $('#cre1').empty().append('<h6 class="text-center">Crecimiento</h6>');
+            $('#var2').empty();
+            $('#cre2').empty();
+            $('#varAnual1').empty().append('<h5 class="mt-md-2 text-center">Variación Anual</h5>');
+            $('#varAnual2').empty().append('<h5 class="mt-2 text-center">Crecimiento Anual</h5>');
+            $('#colHonDia label').remove();
+            $('#colHonMes label').remove();
+
+            // Destruir gráficas Chart.js existentes para evitar conflictos
+            ['HonDia','HonMes1','HonMes2','HonMes3','AnualGrafica','gaugeChart','gaugeChart2','gaugeChart3']
+                .forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) { var chart = Chart.getChart(el); if (chart) chart.destroy(); }
+                });
+
+            // Mostrar spinner
+            var spinner = document.querySelector('.spinner-wrapper');
+            if (spinner) spinner.style.display = 'flex';
 
         // Realizar todas las solicitudes simultáneamente
         Promise.all([
@@ -181,7 +202,6 @@ switch ($_SESSION['NIVEL']) {
                 $("#cbbMesgra").val(compFiltro);
                 $("#tituloGraficasVentas").empty();
                 $("#tituloGraficasVentas").append($("#cbbMesgra option:selected").text());
-                $("#fechagra").val(formatoFecha("<?php echo $fechaGraficas; ?>"));
 
                 var mon = "";
                 if (responsePromedios.code == 200) {
@@ -1411,7 +1431,17 @@ switch ($_SESSION['NIVEL']) {
             })
             .finally(() => {
                 const spinner = document.querySelector(".spinner-wrapper");
-                spinner.style.display = "none";
+                if (spinner) spinner.style.display = "none";
             })
+        }; // fin window.cargarDashboard
+
+        // Carga inicial con las URLs generadas por PHP
+        var urlDia       = `/API.LovablePHP/Index/ValorDia/?fechaGraficas=${fechasGraficas}&compFiltro=${compFiltro}&dck=${dolaresck}`;
+        var urlMes       = `/API.LovablePHP/Index/ValorMes/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&dck=${dolaresck}`;
+        var urlComp1     = `/API.LovablePHP/Index/comp1/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&diagrafica=${diagrafica}&compFiltro=${compFiltro}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
+        var urlComp2     = `/API.LovablePHP/Index/comp2/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
+        var urlAnual     = `/API.LovablePHP/Index/compAnual/?mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&compFiltro=${compFiltro}&anoGraficas2=${Anio2}&dck=${dolaresck}`;
+        var urlPromedios = `/API.LovablePHP/Index/promedios/?fechaGraficas=${fechasGraficas}&compFiltro=${compFiltro}&dck=${dolaresck}&mesGraficas1=${Mes1Num}&anoGraficas1=${Anio1}&mesGraficas2=${Mes2Num}&anoGraficas2=${Anio2}`;
+        cargarDashboard(urlDia, urlMes, urlComp1, urlComp2, urlAnual, urlPromedios);
     });
 </script>

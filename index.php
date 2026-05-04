@@ -12,6 +12,7 @@
             }
             ?>
         }
+
         @media (min-width: 1600px) {
             <?php $FiltroDiv = (float) (isset($_GET['c']) ? $_GET['c'] : 1);
             if ($FiltroDiv == 2 || $FiltroDiv == 3 || $FiltroDiv == 4 || $FiltroDiv == 5 || $FiltroDiv == 6 || $FiltroDiv == 7) {
@@ -21,6 +22,7 @@
         }
     </style>
 </head>
+
 <body>
     <?php
     include 'layout.php';
@@ -44,8 +46,8 @@
                     <div class="row mb-2">
                         <div class="col-sm-12 col-lg-6 mt-2">
                             <label>Fecha:</label>
-                            <input type="date" class="form-control" name="fechagra" id="fechagra"
-                                data-date-format="dd/mm/yyyy" onfocus="(this.type='date')" onkeydown="return false;">
+                            <input type="text" class="form-control" name="fechagra" id="fechagra"
+                                placeholder="dd/mm/yyyy" autocomplete="off">
                         </div>
                         <div class="col-sm-12 col-lg-6 mt-2">
                             <label>Vista por:</label>
@@ -87,7 +89,7 @@
                                 <div class="card-body row align-items-center">
                                     <div class="row justify-content-evenly">
                                         <?php
-                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7|| $compFiltroP == 8) {
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7 || $compFiltroP == 8) {
                                             echo '<div id="colHonDia" class="col-12 col-lg-6">
                                                             <h5 class="mt-2 mb-1 text-center">Ventas del día</h5>
                                                             <canvas id="HonDia"></canvas>
@@ -100,7 +102,7 @@
                                             echo '<script>$("#HonDia").hide()</script>';
                                         }
 
-                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7|| $compFiltroP == 8) {
+                                        if ($compFiltroP == 2 || $compFiltroP == 3 || $compFiltroP == 4 || $compFiltroP == 5 || $compFiltroP == 6 || $compFiltroP == 7 || $compFiltroP == 8) {
                                             echo '<div id="colHonMes" class="col-12 col-lg-6">
                                                             <h5 class="mt-2 mb-1 text-center">Ventas del Mes</h5>
                                                             <canvas id="HonMes1"></canvas>
@@ -315,5 +317,67 @@
     <script src="./assets/js/Layout/chartjs-plugin-datalabels.js"></script>
     <script src="./assets/js/Layout/html2canvas.min.js"></script>
     <script src="./assets/js/Layout/jspdf.umd.min.js"></script>
+    <script>
+        $(function () {
+            $('#fechagra').daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                autoUpdateInput: true,
+                autoApply: true,
+                minYear: 2000,
+                locale: {
+                    cancelLabel: 'Limpiar',
+                    applyLabel: 'Aplicar',
+                    format: 'DD/MM/YYYY',
+                    daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    firstDay: 1
+                }
+            });
+
+            $('#fechagra').on('apply.daterangepicker', function (ev, picker) {
+                $(this).val(picker.startDate.format('YYYY/MM/DD'));
+
+                var fechaYMD = picker.startDate.format('YYYYMMDD');
+                var newAnio = parseInt(picker.startDate.format('YYYY'));
+                var newMes = parseInt(picker.startDate.format('MM'));
+                var newDia = parseInt(picker.startDate.format('DD'));
+                var newMes1Num = newMes < 10 ? '0' + newMes : '' + newMes;
+                var newMes2Num = (newMes - 1) === 0 ? '12' : ((newMes - 1) < 10 ? '0' + (newMes - 1) : '' + (newMes - 1));
+                var newAnio1 = newAnio;
+                var newAnio2 = newAnio - 1;
+                var newDiagraf = newDia < 10 ? '0' + newDia : '' + newDia;
+                var comp = $('#cbbMesgra').val() || compFiltro;
+                var dck = $('#dolaresCk').is(':checked') ? 1 : dolaresck;
+
+                var newUrlDia = `/API.LovablePHP/Index/ValorDia/?fechaGraficas=${fechaYMD}&compFiltro=${comp}&dck=${dck}`;
+                var newUrlMes = `/API.LovablePHP/Index/ValorMes/?mesGraficas1=${newMes1Num}&anoGraficas1=${newAnio1}&compFiltro=${comp}&dck=${dck}`;
+                var newUrlComp1 = `/API.LovablePHP/Index/comp1/?mesGraficas1=${newMes1Num}&anoGraficas1=${newAnio1}&diagrafica=${newDiagraf}&compFiltro=${comp}&mesGraficas2=${newMes2Num}&anoGraficas2=${newAnio2}&dck=${dck}`;
+                var newUrlComp2 = `/API.LovablePHP/Index/comp2/?mesGraficas1=${newMes1Num}&anoGraficas1=${newAnio1}&compFiltro=${comp}&mesGraficas2=${newMes2Num}&anoGraficas2=${newAnio2}&dck=${dck}`;
+                var newUrlAnual = `/API.LovablePHP/Index/compAnual/?mesGraficas1=${newMes1Num}&anoGraficas1=${newAnio1}&compFiltro=${comp}&anoGraficas2=${newAnio2}&dck=${dck}`;
+                var newUrlPromed = `/API.LovablePHP/Index/promedios/?fechaGraficas=${fechaYMD}&compFiltro=${comp}&dck=${dck}&mesGraficas1=${newMes1Num}&anoGraficas1=${newAnio1}&mesGraficas2=${newMes2Num}&anoGraficas2=${newAnio2}`;
+
+                // Persistir seleccion en sesion PHP (sin esperar respuesta)
+                var fd = new FormData();
+                fd.append('fechagra', picker.startDate.format('YYYY-MM-DD'));
+                fd.append('cbbMesgra', comp);
+                if ($('#dolaresCk').is(':checked')) fd.append('dolaresChk', '1');
+                fd.append('fechaCk10', $('#fechaCk10').val() || '');
+                fetch('assets/php/index/grafica-filtro.php', { method: 'POST', body: fd });
+
+                // Recargar dashboard con nuevas URLs sin navegar
+                if (typeof cargarDashboard === 'function') {
+                    cargarDashboard(newUrlDia, newUrlMes, newUrlComp1, newUrlComp2, newUrlAnual, newUrlPromed, newAnio1, newAnio2);
+                } else {
+                    location.reload();
+                }
+            });
+
+            $('#fechagra').on('cancel.daterangepicker', function (ev, picker) {
+                $(this).val('');
+            });
+        });
+    </script>
 </body>
+
 </html>
