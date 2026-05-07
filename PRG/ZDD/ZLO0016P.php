@@ -94,14 +94,12 @@
         var inputs = "";
         var cor = "";
         var tipoWeb = "";
-        var usuario = "";
         let cons2 = false;
         var depas = "";
         var secs = "";
         $(document).ready(function () {
             var anoing = "<?php echo isset($_SESSION['ANOING']) ? $_SESSION['ANOING'] : ''; ?>";
             var numemp = "<?php echo isset($_SESSION['NUMEMP']) ? $_SESSION['NUMEMP'] : ''; ?>";
-            usuario = '<?php echo $_SESSION["CODUSU"]; ?>';
 
             const currentUrl = window.location.href;
             var url = new URL(currentUrl);
