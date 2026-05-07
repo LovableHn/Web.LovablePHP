@@ -46,8 +46,8 @@
                     <div class="row mb-2">
                         <div class="col-sm-12 col-lg-6 mt-2">
                             <label>Fecha:</label>
-                            <input type="date" class="form-control" name="fechagra" id="fechagra"
-                                data-date-format="dd/mm/yyyy" onfocus="(this.type='date')" onkeydown="return false;">
+                            <input type="text" class="form-control" name="fechagra" id="fechagra"
+                                placeholder="dd/mm/yyyy" autocomplete="off">
                         </div>
                         <div class="col-sm-12 col-lg-6 mt-2">
                             <label>Vista por:</label>
@@ -325,5 +325,33 @@
     <script src="./assets/js/Layout/chartjs-plugin-datalabels.js"></script>
     <script src="./assets/js/Layout/html2canvas.min.js"></script>
     <script src="./assets/js/Layout/jspdf.umd.min.js"></script>
+    <script>
+        $(function () {
+            $('#fechagra').daterangepicker({
+                singleDatePicker: true,
+                showDropdowns: true,
+                autoUpdateInput: false,
+                minYear: 2000,
+                maxYear: parseInt(moment().format('YYYY'), 10),
+                locale: {
+                    cancelLabel: 'Limpiar',
+                    applyLabel: 'Aplicar',
+                    format: 'DD/MM/YYYY',
+                    daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                    firstDay: 1
+                }
+            });
+            $('#fechagra').on('apply.daterangepicker', function (ev, picker) {
+                // Guarda en formato YYYYMMDD para que el backend lo reciba igual que antes
+                $(this).val(picker.startDate.format('DD/MM/YYYY'));
+                $('#formGraficas').submit();
+            });
+            $('#fechagra').on('cancel.daterangepicker', function (ev, picker) {
+                $(this).val('');
+            });
+        });
+    </script>
 </body>
+
 </html>
