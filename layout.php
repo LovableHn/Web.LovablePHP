@@ -10,10 +10,19 @@
     <?php
     date_default_timezone_set('America/Tegucigalpa');
     if (session_status() === PHP_SESSION_NONE) {
-        session_set_cookie_params(604800);
+        session_set_cookie_params([
+            'lifetime' => 604800,
+            'path'     => '/',
+            'domain'   => '',
+            'secure'   => false,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
         session_start();
     }
-    $_SESSION['DEV'] = "";
+    if (!isset($_SESSION['DEV'])) {
+        $_SESSION['DEV'] = "";
+    }
 
     $baseUrl = '/' . $_SESSION['DEV'] . 'LovablePHP/';
     include __DIR__ . '/assets/php/conn.php';
