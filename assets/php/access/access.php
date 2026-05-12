@@ -4,12 +4,12 @@
 $dominioActual = $_SERVER['HTTP_HOST'];
 
 
-if ($dominioActual === 'https://programalealtad.lovable.com.hn') {
+if ($dominioActual === 'programalealtad.lovable.com.hn') {
   header("Location: http://172.16.15.20:4200/formularios/programalealtad/1");
   exit();
 }
 
-echo "Dominio actual: " . $dominioActual;
+// Debug eliminado de producción
 
 session_set_cookie_params([
   'lifetime' => 604800, // 7 días en segundos
@@ -21,8 +21,10 @@ session_set_cookie_params([
 ]);
 // Iniciar la sesión
 session_start();
-// Inicializar la variable de sesión 'DEV' a vacío
-$_SESSION['DEV'] = "";
+// Solo inicializar DEV si no existe todavía
+if (!isset($_SESSION['DEV'])) {
+  $_SESSION['DEV'] = "";
+}
 
 $uri_parts = explode('/', trim($_SERVER['REQUEST_URI'], '/'));
 $_SESSION['PROJECT_DIR'] = isset($uri_parts[0]) && $uri_parts[0] !== '' ? $uri_parts[0] : 'LovablePHP-Desarrollo';
@@ -32,8 +34,9 @@ $name = $_POST['user'];
 $ps = $_POST['password'];
 
 // Construir la URL para la petición a la API
-$url = $_SERVER["HTTP_ORIGIN"] . "/API.LovablePHP/Access/GetAccess/?user=" . trim($name) . "&ps=" . trim($ps) . "";
-echo $url;
+$protocolo = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$origen = $protocolo . '://' . $_SERVER['HTTP_HOST'];
+$url = $origen . "/API.LovablePHP/Access/GetAccess/?user=" . urlencode(trim($name)) . "&ps=" . urlencode(trim($ps));
 
 // Inicializar cURL
 $ch = curl_init();
