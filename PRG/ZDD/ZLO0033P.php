@@ -16,6 +16,7 @@
 <body>
   <?php
   include '../../layout.php';
+  include '../../assets/php/ZDD/ZLO0033P/header.php';
   ?>
   <div class="container-fluid">
     <nav aria-label="breadcrumb">
@@ -28,7 +29,7 @@
     </nav>
   </div>
   </header>
-  <div id="body-div" class="body flex-grow-3">
+  <div id="body-div" class="body flex-grow-3 ps-3 pe-3">
     <div class="card">
       <div class="card-header">
         <div class="row w-100">
@@ -68,8 +69,8 @@
               class="fa-solid fa-square-plus ms-2"></i></button>
         </div>
       </div>
-      <table id="mainTable" class="table border border-1 shadow mt-3" style="width:100%">
-        <thead class="table-light fw-semibold">
+      <table id="mainTable" class="table border border-1 mt-3" style="width:100%">
+        <thead class="table fw-semibold">
           <tr>
             <th style="width:10%;">No. Factura</th>
             <th>No. Orden</th>
@@ -92,10 +93,10 @@
   </div>
 
   </div>
-  <div class="footer bg-blck flex-grow-1 d-flex justify-content-center">
+  <footer class="footer bg-blck flex-grow-1 d-flex justify-content-center">
     <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
-  </div>
-
+  </footer>
+  <script src="../../assets/vendors/dayrangepicker/index.umd.min.js"></script>
   <script>
     let table = null;
     let table2 = null;
@@ -584,11 +585,16 @@
         Date2 = fechasActual.substr(13, 10);
       }
       $("#dayRange").append(`<div class="input-group mt-1">
-                                            <input class="form-control" id="datepicker2" name="datepicker2"/>
+                                            <input class="form-control" id="datepicker2" name="datepicker2" autocomplete="off"/>
                                             <span class="input-group-text" id="basic-addon2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar" viewBox="0 0 16 16">
                                             <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
                                             </svg></span>
                                             </div>`);
+      // Restaurar el valor que ya tenía el filtro de fecha
+      var fechaActualFiltro = $("#FechasDocs").val();
+      if (fechaActualFiltro != "") {
+        $('#datepicker2').val(fechaActualFiltro);
+      }
       $('#datepicker2').daterangepicker({
         autoUpdateInput: false,
         showDropdowns: true,
@@ -602,7 +608,6 @@
         }
       });
       $('#datepicker2').on('apply.daterangepicker', function (ev, picker) {
-        console.log(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
         $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
       });
       $('#datepicker2').on('cancel.daterangepicker', function (ev, picker) {
