@@ -572,10 +572,10 @@
                     firstDay: 1
                 }
             });
-            $('#datepicker2').on('apply.daterangepicker', function(ev, picker) {
+            $('#datepicker2').on('apply.daterangepicker', function (ev, picker) {
                 $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
             });
-            $('#datepicker2').on('cancel.daterangepicker', function(ev, picker) {
+            $('#datepicker2').on('cancel.daterangepicker', function (ev, picker) {
                 $(this).val('');
             });
 
@@ -610,10 +610,10 @@
                     firstDay: 1
                 }
             });
-            $('#datepicker3').on('apply.daterangepicker', function(ev, picker) {
+            $('#datepicker3').on('apply.daterangepicker', function (ev, picker) {
                 $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
             });
-            $('#datepicker3').on('cancel.daterangepicker', function(ev, picker) {
+            $('#datepicker3').on('cancel.daterangepicker', function (ev, picker) {
                 $(this).val('');
             });
 
@@ -1034,7 +1034,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/excel.png"
                                                 width="50" alt="">
@@ -1059,7 +1059,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/word.png"
                                                 width="50" alt="">
@@ -1084,7 +1084,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/pdf.png"
                                                 width="50" alt="">
@@ -1109,7 +1109,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/txt.png"
                                                 width="50" alt="">
@@ -1134,7 +1134,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/pp.png"
                                                 width="50" alt="">
@@ -1160,7 +1160,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/folder.png"
                                                 width="50" alt="">
@@ -1183,7 +1183,7 @@
                             'CAM7'
                             ] + `','` + data['CAM8'] + `','` + data['CAM9'] + `','` +
                             data['CAM10'] + `','` + data['CODDEP'] + `','` + data['CODSEC'] +
-                            `','` + data['APR'] + `','` + data['MODULO'] + `')">
+                            `','` + data['APR'] + `','` + data['MODULO'] + `','` + data['MRPDELETE'] + `')">
                                         <div class="card-body text-center">
                                             <img src="../../assets/img/icons/file.png"
                                                 width="50" alt="">
@@ -1199,20 +1199,20 @@
             }
             contador++;
         }
-
-
-        function showCard(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo) {
+        function showCard(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo, mrpdelete) {
+            console.log(cons2, "cons2")
             if (cons2) {
-                findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo)
                 $("#docInfo2").modal('show');
+                findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo, mrpdelete)
+
                 cons2 = false;
             } else {
-                findCons1(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr)
                 $("#docInfo").modal('show');
+                findCons1(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, mrpdelete)
 
             }
         }
-        function findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo) {
+        function findCons2(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, modulo, mrpdelete) {
             console.log(nomcard, "nomcard",
                 usugra, "usugra",
                 fecgra, "fecgra",
@@ -1825,7 +1825,36 @@
             })
 
         }
-        function findCons1(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr) {
+        function findCons1(nomcard, usugra, fecgra, horgra, extdoc, urldoc, tipdoc, descrp, fecha, cam0, cam1, cam2, cam3, cam4, cam5, cam6, cam7, cam8, cam9, coddep, codsec, apr, mrpdelete) {
+            $("#trashDoc").empty();
+            // Si no hay URL del documento, mostrar aviso y salir
+            if (!urldoc || urldoc.trim() === '') {
+                $("#downloadFrame").empty();
+                $("#downloadFrame").append(`
+                    <div class="text-center py-4 px-3">
+                        <i class="fa-solid fa-triangle-exclamation fa-3x text-warning mb-3"></i>
+                        <h5 class="text-danger fw-bold mt-2">URL del documento no encontrada</h5>
+                        <p class="text-muted mb-0">No se encontró la URL asociada a este documento.<br>Por favor consulte con el administrador del sistema.</p>
+                    </div>`);
+                $("#downloadCard").empty();
+                $("#AuthDoc").empty();
+                $("#AuthDiv").addClass('d-none');
+                $("#trashDoc").empty();
+                let titleDoc = apr === 'A' ? `${nomcard}<span class="badge text-bg-success text-white ms-4">Aprobado</span>` : nomcard;
+                $("#titleDoc").html(titleDoc);
+                var selectElement = document.getElementById('tiposDoc');
+                var optionText = Array.from(selectElement.options).find(option => option.value === tipdoc);
+                $("#tipDoc").text(optionText ? (optionText.textContent || optionText.innerText) : '');
+                $("#fechaDoc").text(formatFecha(fecha));
+                $("#descrpDoc").text(descrp === 'S-N' ? '' : descrp);
+                var depaUrl = "/API.LovablePHP/ZLO0016P/GetDepa/?coddep=" + coddep + "&secdep=" + codsec;
+                var responseDepa = ajaxRequest(depaUrl);
+                $("#depaDoc").text(coddep + " - " + codsec + (responseDepa.code == 200 ? " " + responseDepa.data['SECDES'] : ''));
+                $("#usuaGra").text(usugra);
+                $("#horaGra").text(formatFecha(fecgra) + ' ' + formatTime(horgra));
+                $("#extraInfo").empty();
+                return;
+            }
 
             $("#downloadFrame").empty();
             switch (extdoc) {
@@ -1892,15 +1921,27 @@
                 var responsePermisos = ajaxRequest(urlPermisos);
                 if (responsePermisos.code == 200) {
                     var data = responsePermisos.data;
+                    let hasDeleteAction = false;
                     for (let i = 0; i < data.length; i++) {
                         if (data[i]['ACCION'] == 'E') {
+                            hasDeleteAction = true;
                             if (apr != 'A') {
-                                $("#trashDoc").empty();
-                                $("#trashDoc").append(
-                                    ` <button type="button" class="btn btn-danger m-0 mt-2 me-3  text-white" onclick="deleteCard('` +
-                                    nomcard +
-                                    `','` + usugra + `','` + fecgra + `','` + horgra + `','` + extdoc + `','` + urldoc +
-                                    `','` + tipdoc + `')" ><i class="fa-solid fa-trash-can fw-bold"></i></button>`);
+                                var showDelete = true;
+                                if (tipdoc === 'MRP' && String(mrpdelete) === 'false') {
+                                    showDelete = false;
+                                    console.log("Card " + nomcard + ": No se muestra botón eliminar. El tipo es MRP y MRPDELETE es false.");
+                                }
+                                if (showDelete) {
+                                    console.log("Card " + nomcard + ": Se muestra botón eliminar. Cumple todos los requisitos.");
+                                    $("#trashDoc").empty();
+                                    $("#trashDoc").append(
+                                        ` <button type="button" class="btn btn-danger m-0 mt-2 me-3  text-white" onclick="deleteCard('` +
+                                        nomcard +
+                                        `','` + usugra + `','` + fecgra + `','` + horgra + `','` + extdoc + `','` + urldoc +
+                                        `','` + tipdoc + `')" ><i class="fa-solid fa-trash-can fw-bold"></i></button>`);
+                                }
+                            } else {
+                                console.log("Card " + nomcard + ": No se muestra botón eliminar. El documento está aprobado (apr == 'A').");
                             }
                         } else {
                             if (data[i]['ACCION'] == 'A') {
@@ -1925,7 +1966,13 @@
                             }
                         }
                     }
+                    if (!hasDeleteAction) {
+                        console.log("Card " + nomcard + ": No se muestra botón eliminar. El usuario no tiene acción 'E' asignada.");
+                    }
+                } else {
+                    console.log("Card " + nomcard + ": No se muestra botón eliminar. Error al consultar permisos (código != 200).");
                 }
+                
                 fetch('/API.LovablePHP/ZLO0016P/GetTipos')
                     .then(response => response.json())
                     .then(data => {
@@ -1943,6 +1990,7 @@
                         }
                     });
             } else {
+                console.log("Card " + nomcard + ": No se muestra botón eliminar. PERESP no es 'S'.");
                 fetch('/API.LovablePHP/ZLO0016P/GetTipos')
                     .then(response => response.json())
                     .then(data => {
