@@ -123,6 +123,17 @@ body.dark-mode .dropdown-header {
   border-bottom-color: #334155 !important;
 }
 
+body.dark-mode .modal-content {
+  background-color: #1e293b !important;
+  border-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+  border-color: #0f172a !important;
+}
+
 body.dark-mode .table,
 body.dark-mode table.dataTable,
 body.dark-mode table.dataTable tbody tr {
@@ -191,16 +202,6 @@ body:not(.dark-mode) .card {
   border-color: #e5e7eb !important;
 }
 
-body:not(.dark-mode) .table,
-body:not(.dark-mode) table.dataTable,
-body:not(.dark-mode) table.dataTable tbody tr,
-body:not(.dark-mode) .table-secondary,
-body:not(.dark-mode) .bg-white,
-body:not(.dark-mode) th.bg-white,
-body:not(.dark-mode) td.bg-white {
-  background-color: #ffffff !important;
-  color: #25343F !important;
-}
 
 body:not(.dark-mode) .sidebar,
 body:not(.dark-mode) .sidebar-nav,

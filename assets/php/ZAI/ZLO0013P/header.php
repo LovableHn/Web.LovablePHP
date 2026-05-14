@@ -215,6 +215,13 @@
             color: white !important;
         }
 
+
+        .dark-mode .total-row {
+            background-color: #0f172a !important;
+            color: white !important;
+        }
+
+
         .fs-14 {
             font-size: 14px !important;
         }
@@ -246,7 +253,7 @@
         }
 
         .gray-letters {
-            color: transparent !important;
+            color: #383838;
         }
 
         #isPhone {
@@ -441,13 +448,6 @@
             padding: 5px 4%;
         }
 
-        body.dark-mode .dataTables_wrapper .dataTable thead th {
-            background-color: #1e293b !important;
-        }
-
-        body.dark-mode .dataTables_wrapper .dataTable thead th {
-            background-color: #1e293b !important;
-        }
 
         .dataTables_wrapper .dataTable thead th {
             background-color: white !important;

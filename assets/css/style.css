@@ -5690,7 +5690,7 @@ html:not([dir=rtl]) .card-link+.card-link {
   padding: var(--cui-card-cap-padding-y) var(--cui-card-cap-padding-x);
   margin-bottom: 0;
   color: var(--cui-card-cap-color);
-  background-color: var(--cui-card-cap-bg);
+  background-color: rgb(247 247 247);
   border-bottom: var(--cui-card-border-width) solid var(--cui-card-border-color);
 }
 

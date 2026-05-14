@@ -125,6 +125,16 @@
       border-right: 2px solid #ccc;
     }
 
+
+    .dark-mode .styled-input.multi>div {
+      border-right: 0;
+    }
+
+    .dark-mode .styled-input {
+      background-color: transparent;
+      border: 0;
+    }
+
     .styled-input.multi>div:nth-last-of-type(1) {
       border-right: 0;
     }

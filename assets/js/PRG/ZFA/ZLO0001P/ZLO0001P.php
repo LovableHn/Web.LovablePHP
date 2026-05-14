@@ -80,11 +80,25 @@
                 }
             })
 
-        Promise.all([
-            fetchData(url1),
-            fetchData(url2),
-            fetchData(url3)
-        ])
+        console.log(url1)
+        console.log(url2)
+        console.log(url3)
+
+        window.cargarDatos = function(urlFetch1, urlFetch2, urlFetch3) {
+            const spinner = document.querySelector(".spinner-wrapper");
+            if (spinner) spinner.style.display = "flex";
+            
+            if ($.fn.DataTable.isDataTable("#myTable")) {
+                $("#myTable").DataTable().destroy();
+                $("#myTable caption").remove();
+            }
+            $("#myTableBody").empty();
+
+            Promise.all([
+                urlFetch1 ? fetch(urlFetch1).then(res => res.ok ? res.json() : Promise.reject(res.statusText)) : Promise.resolve({ code: 200, data: [] }),
+                urlFetch2 ? fetch(urlFetch2).then(res => res.ok ? res.json() : Promise.reject(res.statusText)) : Promise.resolve({ code: 200, data: [] }),
+                urlFetch3 ? fetch(urlFetch3).then(res => res.ok ? res.json() : Promise.reject(res.statusText)) : Promise.resolve({ code: 200, data: [] })
+            ])
             .then(responses => {
                 const [responseDiayMes, responseAnual, responsePromedios] = responses;
                 if (responseDiayMes.code == 200 && responseAnual.code == 200) {
@@ -701,8 +715,12 @@
             })
             .finally(() => {
                 const spinner = document.querySelector(".spinner-wrapper");
-                spinner.style.display = "none";
-            })
+                if (spinner) spinner.style.display = "none";
+            });
+        }
+
+        // Cargar datos al iniciar la página
+        cargarDatos(url1, url2, url3);
     });
 
 
@@ -767,11 +785,116 @@
         }, 50);
     });
 
-    // Cuando se hace clic en el elemento con id "tab4", se realizan varias operaciones de adición y eliminación de clases.
-    $("#tab4").click(function () {
-        // Nota: Este tab parece ser para consulta histórica, ajustar según sea necesario
-        setTimeout(() => {
-            $("#panel1").removeClass("is-hidden");
-        }, 50);
+    // ---- CONSULTA HISTORICA ----
+
+    // Variables para los datepickers (se inicializan solo al abrir el panel)
+    var picker1 = null;
+    var picker2 = null;
+
+    // Toggle del panel historico al hacer clic en btnHistorico
+    $("#btnHistorico").click(function () {
+        var panel = $("#panelHistorico");
+        if (panel.hasClass("d-none")) {
+            panel.removeClass("d-none");
+            $(this).addClass("active");
+
+            // Inicializar daterangepicker (fecha unica) solo la primera vez
+            if (!picker1) {
+                var fechaAnioAnterior = moment().subtract(1, 'year');
+                $('#datepicker1').daterangepicker({
+                    singleDatePicker: true,
+                    startDate: fechaAnioAnterior.format('DD/MM/YYYY'),
+                    showDropdowns: true,
+                    autoUpdateInput: true,
+                    autoApply: true,
+                    minYear: 2000,
+                    maxYear: parseInt(moment().format('YYYY'), 10),
+                    locale: {
+                        cancelLabel: 'Limpiar',
+                        applyLabel: 'Aplicar',
+                        format: 'DD/MM/YYYY',
+                        daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                        monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                        firstDay: 1
+                    }
+                });
+                $('#datepicker1').on('apply.daterangepicker', function (ev, picker) {
+                    $(this).val(picker.startDate.format('DD/MM/YYYY'));
+                });
+                $('#datepicker1').on('cancel.daterangepicker', function (ev, picker) {
+                    $(this).val('');
+                });
+                picker1 = true;
+            }
+            if (!picker2) {
+                $('#datepicker2').daterangepicker({
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    autoUpdateInput: true,
+                    autoApply: true,
+                    minYear: 2000,
+                    maxYear: parseInt(moment().format('YYYY'), 10),
+                    locale: {
+                        cancelLabel: 'Limpiar',
+                        applyLabel: 'Aplicar',
+                        format: 'DD/MM/YYYY',
+                        daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+                        monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+                        firstDay: 1
+                    }
+                });
+                $('#datepicker2').on('apply.daterangepicker', function (ev, picker) {
+                    $(this).val(picker.startDate.format('DD/MM/YYYY'));
+                });
+                $('#datepicker2').on('cancel.daterangepicker', function (ev, picker) {
+                    $(this).val('');
+                });
+                picker2 = true;
+            }
+
+            // Buscar automaticamente con los valores default al abrir el panel
+            buscarHistorico();
+
+        } else {
+            panel.addClass("d-none");
+            $(this).removeClass("active");
+            // Volver a la consulta normal sin rangos
+            cargarDatos(url1, url2, url3);
+        }
     });
+
+    // Funcion reutilizable: ejecuta la busqueda historica con las fechas actuales de los pickers
+    function buscarHistorico() {
+        var fecha1 = $("#datepicker1").val();
+        var fecha2 = $("#datepicker2").val();
+
+        if (!fecha1 || !fecha2) {
+            return; // Si los pickers no tienen valor aun, no buscar
+        }
+
+        // Formato DD/MM/YYYY -> YYYYMMDD (ej: 04/05/2024 -> 20240504)
+        function parseFecha(val) {
+            var p = val.split('/');
+            return p[2] + p[1] + p[0];
+        }
+
+        var rango1 = parseFecha(fecha1);
+        var rango2 = parseFecha(fecha2);
+
+        console.log('Consulta Historica rango1=' + rango1 + ' rango2=' + rango2);
+
+        // Agregamos los parámetros de rango a las URLs estándar
+        var urlR1 = url1 + "&rango1=" + rango1 + "&rango2=" + rango2;
+        var urlR2 = url2 + "&rango1=" + rango1 + "&rango2=" + rango2;
+        var urlR3 = url3 ? (url3 + "&rango1=" + rango1 + "&rango2=" + rango2) : "";
+
+        // Llamamos a la función cargarDatos para actualizar la tabla
+        cargarDatos(urlR1, urlR2, urlR3);
+    }
+
+    // Boton buscar historico: reutiliza la misma funcion
+    $("#btnBuscarHistorico").click(function () {
+        buscarHistorico();
+    });
+
 </script>
