@@ -210,15 +210,21 @@
             border-radius: 20px;
         }
 
-        .total-row {
-            background-color: rgba(0, 0, 0, 0.2) !important;
+        .total-row,
+        .total-row td,
+        .total-row th {
+            background-color: #cecece !important;
             color: white !important;
+            border-bottom: 1px solid #dee2e6 !important;
         }
 
 
-        .dark-mode .total-row {
-            background-color: #0f172a !important;
+        body.dark-mode .total-row,
+        body.dark-mode .total-row td,
+        body.dark-mode .total-row th {
+            background-color: #4c6185 !important;
             color: white !important;
+            border-bottom: 1px solid #334155 !important;
         }
 
 
@@ -461,6 +467,39 @@
         .detaHead {
             z-index: 9999 !important;
             background-color: white !important;
+        }
+
+        body.dark-mode .dataTables_wrapper .dataTable thead th,
+        body.dark-mode .sorting_disabled,
+        body.dark-mode .detaHead,
+        body.dark-mode .sticky-top,
+        body.dark-mode .sticky-top th {
+            background-color: #1e293b !important;
+            color: #f8f9fa !important;
+            border-bottom: 1px solid #334155 !important;
+        }
+
+        .dataTables_scrollBody {
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+        }
+
+        #myTablePlaneacion thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        #myTablePlaneacion thead th.dtfc-fixed-left {
+            z-index: 12 !important;
+        }
+
+        #myTablePlaneacion tbody tr:not(.total-row):hover td {
+            background-color: rgba(0, 0, 0, 0.1) !important;
+        }
+
+        body.dark-mode #myTablePlaneacion tbody tr:not(.total-row):hover td {
+            background-color: rgba(255, 255, 255, 0.1) !important;
         }
 
         .dtfc-fixed-left {

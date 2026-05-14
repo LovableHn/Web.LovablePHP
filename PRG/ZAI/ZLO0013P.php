@@ -547,7 +547,7 @@
         </div>
         <table class="table table-sm " id="myTablePlaneacion">
           <thead>
-            <tr class="sticky-top bg-white">
+            <tr>
               <th>N.</th>
               <th>MARCA</th>
               <th>ESTILO</th>

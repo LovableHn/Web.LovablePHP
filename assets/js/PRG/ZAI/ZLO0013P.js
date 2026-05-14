@@ -911,6 +911,7 @@ function chargeTable(
     autoWidth: true,
     scrollCollapse: true,
     scrollY: "calc(100vh - 400px)",
+    scrollX: true,
     paging: false,
     lengthChange: false,
     searching: false,
