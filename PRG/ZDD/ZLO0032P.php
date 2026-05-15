@@ -22,7 +22,7 @@
     </nav>
   </div>
   </header>
-  <div id="body-div" class="body flex-grow-3">
+  <div id="body-div" class="body flex-grow-3 ps-3 pe-3">
     <div class="card">
       <div class="card-header">
         <h4 class="card-title text-center">Entrega de requisiciones</h4>
@@ -52,7 +52,7 @@
         </div>
       </div>
       <table id="mainTable" class="table border border-1 shadow mt-3" style="width:100%">
-        <thead class="table-light fw-semibold">
+        <thead class="table fw-semibold">
           <tr>
             <th style="width:9%;">No. Requisición</th>
             <th style="width:16%;">Fecha entregado</th>

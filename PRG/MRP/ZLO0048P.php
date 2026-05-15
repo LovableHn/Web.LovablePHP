@@ -67,7 +67,7 @@
                         <th>Total Material</th>
                         <th>Costo Unitario</th>
                         <th>Costo Total</th>
-                        <th class="d-none">Existencia</th>
+                        <th>Disponible</th>
                         <th>Fecha Ult. Ingreso</th>
                         <th>Transito</th>
                         <th>Cantidad Ordenes</th>
@@ -263,7 +263,6 @@
                         "data": null, "render": function (data, type, row) {
                             return parseFloat(row.EXISTE).toLocaleString('en-US', { minimumFractionDigits: 2 });
                         },
-                        "class": "d-none"
                     },
                     {
                         "data": null, "render": function (data, type, row) {

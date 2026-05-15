@@ -22,7 +22,7 @@
     </nav>
   </div>
   </header>
-  <div id="body-div" class="body ">
+  <div id="body-div" class="body ps-4 pe-4">
     <div class="card border border-0 m-0 p-3" id="body-page">
       <div class="card-body border border-0  m-0 p-0 overflow-auto table-container">
         <div class="row mb-2">
@@ -60,7 +60,7 @@
                 style="z-index: 9998; height:1500px !important; margin-top:150px;"></div>
             </div>
             <div class="demo">
-              <ul class="tablist" role="tablist">
+              <ul class="tablist" role="tablist" style="border-bottom: 1px solid rgba(159, 166, 178, 0.7);">
                 <li id="tab1" class="tablist__tab text-center p-3  is-active" aria-controls="panel1"
                   aria-selected="true" role="tab" tabindex="0">Facturación</li>
                 <li id="tab2" class="tablist__tab text-center p-3" aria-controls="panel2" aria-selected="false"

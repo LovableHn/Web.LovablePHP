@@ -9,7 +9,7 @@
 <body>
   <?php
   include '../../layout.php';
-  include '../../assets/php/ZAI/ZLO0013P/header.php';
+  include '../../assets/php/ZAI/ZLO0063P/header.php';
   ?>
   <div class="container-fluid mt-3">
     <div id="loaderScreen" style="display:none;">
@@ -71,8 +71,8 @@
               </div>
             </div>
             <div class="table-responsive mt-3 rounded" style="width:100%; height:200px;">
-              <table id="tableResumen" class="table stripe table-secondary table-hover " style="width:100%">
-                <thead class="sticky-top" style="z-index: 1;">
+              <table id="tableResumen" class="table stripe table-hover " style="width:100%">
+                <thead class="sticky-top bg-white" style="z-index: 1;">
                   <tr>
                     <th class='text-end'>Año</th>
                     <th class='text-end'>Docenas ingresadas</th>
