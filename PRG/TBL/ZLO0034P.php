@@ -502,24 +502,24 @@
       Date1 = formatFecha(d1ini, 2);
       Date2 = formatFecha(d2fin, 2);
       $('#datepicker1').daterangepicker({
-          autoUpdateInput: false,
-          showDropdowns: true,
-          locale: {
-              cancelLabel: 'Limpiar',
-              applyLabel: 'Aplicar',
-              format: 'DD/MM/YYYY',
-              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
-              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-              firstDay: 1
-          }
-      });
-      
-      $('#datepicker1').on('apply.daterangepicker', function(ev, picker) {
-          $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+        autoUpdateInput: false,
+        showDropdowns: true,
+        locale: {
+          cancelLabel: 'Limpiar',
+          applyLabel: 'Aplicar',
+          format: 'DD/MM/YYYY',
+          daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+          monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+          firstDay: 1
+        }
       });
 
-      $('#datepicker1').on('cancel.daterangepicker', function(ev, picker) {
-          $(this).val('');
+      $('#datepicker1').on('apply.daterangepicker', function (ev, picker) {
+        $(this).val(picker.startDate.format('DD/MM/YYYY') + ' - ' + picker.endDate.format('DD/MM/YYYY'));
+      });
+
+      $('#datepicker1').on('cancel.daterangepicker', function (ev, picker) {
+        $(this).val('');
       });
 
       // Inicializar modal de Excel
@@ -541,12 +541,12 @@
           endDate: moment(fechaFin),
           showDropdowns: true,
           locale: {
-              cancelLabel: 'Limpiar',
-              applyLabel: 'Aplicar',
-              format: 'DD/MM/YYYY',
-              daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
-              monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
-              firstDay: 1
+            cancelLabel: 'Limpiar',
+            applyLabel: 'Aplicar',
+            format: 'DD/MM/YYYY',
+            daysOfWeek: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa'],
+            monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+            firstDay: 1
           }
         });
       });
@@ -980,8 +980,7 @@
             let widthColumn = 100 / totalColumn;
             divHeader = document.createElement("div");
             divHeader.className =
-              "p-2 rounded fw-bold text-title border border-2 shadow text-white d-flex justify-content-center align-items-center";
-            divHeader.style.backgroundColor = "rgba(61, 11, 13,1)";
+              "p-2 rounded fw-bold text-title border border-2 shadow text-white d-flex justify-content-center align-items-center bg-theme-custom";
             divHeader.style.width = `${widthColumn - 0.5}%`;
             divHeader.innerHTML = header.DESCRI;
             tableHeader.appendChild(divHeader);

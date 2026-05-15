@@ -173,7 +173,7 @@
                         <use xlink:href="<?php echo $baseUrl; ?>assets/vendors/@coreui/icons/svg/free.svg#cil-home">
                         </use>
                     </svg>
-                    Página principall</a>
+                    Página principal</a>
             </li>
             <hr>
             <div id="menu-display">

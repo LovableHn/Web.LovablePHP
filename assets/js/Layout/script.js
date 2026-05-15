@@ -159,8 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
             `
             <li class="nav-group me-2 ms-2 mt-1 ${isActiveModule ? "show" : ""}">
               <a class="nav-link nav-group-toggle"
-                 style="font-size:13px; white-space:normal;" href="#">
-                <i class="fa-solid fa-folder me-2 ms-2"></i>${APLDES}
+                 style="font-size:13px;" href="#">
+                <i class="fa-solid fa-folder me-2 ms-2" style="flex-shrink: 0;"></i>
+                <span style="white-space: normal; flex: 1;">${APLDES}</span>
               </a>
               <ul class="nav-group-items">
                 <div id="${DETC91}"></div>
@@ -200,9 +201,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         `
                           <li class="nav-group ${isActive ? "show" : ""}" aria-expanded="false">
                             <a class="nav-link nav-group-toggle"
-                               style="font-size:13px; white-space:normal;" href="#">
-                              <i class="fa-solid fa-folder me-2 ms-2"></i>
-                              ${s.CATDES.toUpperCase()}
+                               style="font-size:13px;" href="#">
+                              <i class="fa-solid fa-folder me-2 ms-2" style="flex-shrink: 0;"></i>
+                              <span style="white-space: normal; flex: 1;">${s.CATDES.toUpperCase()}</span>
                             </a>
                             <ul class="nav-group-items">
                               <div id="${sm.DETC91}-${s.CATSE1}">
@@ -251,11 +252,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         "beforeend",
                         `
                     <li class="nav-item">
-                      <a class="nav-link ${isCurrentProg ? "active" : ""}" style="font-size:13px; white-space:normal;"
+                      <a class="nav-link ${isCurrentProg ? "active" : ""}" style="font-size:13px;"
                          href="/${isDev}${window.PROJECT_DIR}/PRG/${p.DETC91}/${p.CATNOM}.php">
-                        <span class="nav-icon"></span>
-                        <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px;"></i>
-                        ${descProg(p.CATDE1).toUpperCase()}
+                        <span class="nav-icon" style="flex-shrink: 0;"></span>
+                        <i class="fa-solid fa-circle me-2 ms-2" style="font-size:8px; flex-shrink: 0;"></i>
+                        <span style="white-space: normal; flex: 1; word-break: break-word;">${descProg(p.CATDE1).toUpperCase()}</span>
                       </a>
                     </li>
                   `
