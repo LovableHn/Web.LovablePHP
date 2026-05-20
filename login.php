@@ -97,13 +97,70 @@
     nextBg();
     document.querySelectorAll(".needs-validation").forEach((form) => {
       form.addEventListener("submit", (e) => {
-        if (!form.checkValidity()) {
-          e.preventDefault();
-          e.stopPropagation();
-          const err = document.getElementById("Labelerror");
-          if (err) err.remove();
+        e.preventDefault();
+        
+        const errLabel = document.getElementById("Labelerror");
+        if (errLabel) {
+          errLabel.textContent = "";
         }
+
+        if (!form.checkValidity()) {
+          e.stopPropagation();
+          form.classList.add("was-validated");
+          return;
+        }
+
         form.classList.add("was-validated");
+
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Ingresando...';
+        }
+
+        const formData = new FormData(form);
+        formData.append('ajax', '1');
+
+        fetch(form.getAttribute('action'), {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Error en la respuesta del servidor');
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.success) {
+            if (data.set_cookies) {
+              const fechaExpiracion = new Date();
+              fechaExpiracion.setTime(fechaExpiracion.getTime() + 1 * 24 * 60 * 60 * 1000);
+              for (const [key, val] of Object.entries(data.set_cookies)) {
+                document.cookie = key + "=" + encodeURIComponent(val) + ";expires=" + fechaExpiracion.toUTCString() + ";path=/";
+              }
+            }
+            window.location.href = data.redirect;
+          } else {
+            if (errLabel) {
+              errLabel.textContent = data.message || "El usuario y/o la contraseña son incorrectos.";
+            }
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Ingresar';
+            }
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          if (errLabel) {
+            errLabel.textContent = "Error de comunicación con el servidor. Inténtelo de nuevo.";
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Ingresar';
+          }
+        });
       });
     });
     function uppercase(el) {
