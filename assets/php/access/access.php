@@ -21,6 +21,8 @@ session_set_cookie_params([
 ]);
 // Iniciar la sesión
 session_start();
+
+$isAjax = isset($_POST['ajax']) && $_POST['ajax'] == '1';
 // Solo inicializar DEV si no existe todavía
 if (!isset($_SESSION['DEV'])) {
   $_SESSION['DEV'] = "";
@@ -48,17 +50,20 @@ curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
 // Ejecutar la petición a la API
 $reponse = curl_exec($ch);
+$curlError = curl_error($ch);
 
 // Comprobar si hay errores en la petición
-if ($e = curl_error($ch)) {
-  echo $e;
+if ($curlError) {
+  if (!$isAjax) {
+    echo $curlError;
+  }
 } else {
   // Decodificar la respuesta JSON
   $registros[0] = json_decode($reponse, true);
 }
 
 // Recoger el código de respuesta
-$code = $registros[0]['code'];
+$code = isset($registros[0]['code']) ? $registros[0]['code'] : null;
 
 // Comprobar si el código de respuesta es 200 (éxito)
 if ($code == 200) {
@@ -81,6 +86,59 @@ if ($code == 200) {
 
 // Cerrar la conexión cURL
 curl_close($ch);
+
+if ($isAjax) {
+  header('Content-Type: application/json');
+  if ($curlError) {
+    echo json_encode([
+      'success' => false,
+      'message' => 'Error de conexión: ' . $curlError
+    ]);
+    exit;
+  }
+
+  if ($code == 200) {
+    if ($_SESSION['PROVE1'] != 0 && $_SESSION['PROVE2'] != 0) {
+      echo json_encode([
+        'success' => true,
+        'redirect' => '/Lovablehn.proveedores/',
+        'set_cookies' => [
+          'prove1' => $_SESSION['PROVE1'],
+          'prove2' => $_SESSION['PROVE2'],
+          'codusu' => $_SESSION['CODUSU']
+        ]
+      ]);
+      exit;
+    } else {
+      $redirect = '';
+      if ($_SESSION['NIVEL'] == 1) {
+        $_SESSION['INDEX'] = 'index.php';
+        $redirect = '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/';
+      } elseif ($_SESSION['NIVEL'] == 2) {
+        $_SESSION['INDEX'] = 'homepage.php';
+        $redirect = '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepage.php';
+      } elseif ($_SESSION['NIVEL'] == 3) {
+        $_SESSION['INDEX'] = 'homepag.php';
+        $redirect = '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/homepag.php';
+      } elseif ($_SESSION['NIVEL'] == 0) {
+        $_SESSION['INDEX'] = 'home.php';
+        $redirect = '/' . $_SESSION['DEV'] . $_SESSION['PROJECT_DIR'] . '/home.php';
+      }
+      echo json_encode([
+        'success' => true,
+        'redirect' => $redirect
+      ]);
+      exit;
+    }
+  } else {
+    $msg = isset($registros[0]['message']) ? $registros[0]['message'] : 'El usuario y/o la contraseña son incorrectos.';
+    echo json_encode([
+      'success' => false,
+      'message' => $msg
+    ]);
+    exit;
+  }
+}
 
 // Comprobar si el usuario y la contraseña no están vacíos
 if ($name != '' && $ps != '') {
