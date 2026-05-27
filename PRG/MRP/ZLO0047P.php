@@ -23,7 +23,7 @@
         </nav>
     </div>
     </header>
-    <div id="body-div" class="flex-grow-1 bg-white">
+    <div id="body-div" class="flex-grow-1 ps-3 pe-3">
         <div id="loaderExcel" class="d-none">
             <button class="btn btn-success position-absolute top-0 start-50 translate-top p-4"
                 style="z-index: 9999; margin-top: 350px;" type="button" disabled>
@@ -37,7 +37,9 @@
                 <i class="fa-solid fa-gear fa-spin text-white" style="font-size:200px;"></i>
             </div>
         </div>
-        <div class="mx-h bg-white table-responsive px-3">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-3">
+                <div class="mx-h table-responsive px-3">
             <div class="d-flex justify-content-between">
 
                 <div class="mt-3">
@@ -61,6 +63,17 @@
                     <div class="form-check form-switch fs-4 m-0">
                         <input class="form-check-input" type="checkbox" role="switch" id="ckShowDoc">
                     </div>
+                </div>
+                <div class="btn-group" role="group" id="btnGroupPais" aria-label="Filtro por país">
+                    <input type="radio" class="btn-check" name="radioPais" id="radioPaisTodos" value="0"
+                        autocomplete="off" checked>
+                    <label class="btn btn-outline-secondary" for="radioPaisTodos">Todos</label>
+                    <input type="radio" class="btn-check" name="radioPais" id="radioPaisExtranjeros" value="E"
+                        autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="radioPaisExtranjeros">Extranjeros</label>
+                    <input type="radio" class="btn-check" name="radioPais" id="radioPaisLocales" value="1"
+                        autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="radioPaisLocales">Locales</label>
                 </div>
             </div>
             <table class="table stripe table-hover" id="table">
@@ -92,6 +105,8 @@
 
                 </tbody>
             </table>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -198,6 +213,7 @@
                                     <select class="form-select" id="cbbPais">
                                         <option value="0">Todos</option>
                                         <option value="E">Extranjero</option>
+                                        <option value="1">Local</option>
                                     </select>
                                 </div>
                             </div>
@@ -500,6 +516,22 @@
         const ckShowDoc = document.getElementById('ckShowDoc');
         const cbbNacio = document.getElementById('cbbNacio');
         const ckFechaDoc = document.getElementById('ckFechaDoc');
+
+        // Sincronizar btn-group de país con cbbPais y recargar tabla
+        document.querySelectorAll('input[name="radioPais"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                cbbPais.value = this.value;
+                retryRequest = false;
+                cont = 0;
+                table.ajax.reload();
+            });
+        });
+        // Sincronizar cbbPais con btn-group si se cambia el select manualmente
+        cbbPais.addEventListener('change', function () {
+            var val = this.value;
+            var match = document.querySelector('input[name="radioPais"][value="' + val + '"]');
+            if (match) match.checked = true;
+        });
         const currentYear = new Date().getFullYear();
         let cont = 0;
         let retryRequest = false;
