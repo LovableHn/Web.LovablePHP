@@ -57,6 +57,24 @@
                                     class="btn btn-primary active">Talla</button>
                             </div>
                         </div>
+                        <div class="d-flex align-items-center gap-2 flex-nowrap" style="white-space: nowrap;">
+                            <span>Línea:</span>
+                            <select id="selLinea" class="form-select" style="width: auto;">
+                                <option value="1" selected>En Línea</option>
+                                <option value="2">Descontinuados</option>
+                                <option value="3">Obsoletos</option>
+                                <option value="4">Eliminados</option>
+                                <option value="5">Todos</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-nowrap" style="white-space: nowrap;">
+                            <span>Existencia:</span>
+                            <select id="selExistencia" class="form-select" style="width: auto;">
+                                <option value="0" selected>Con existencia</option>
+                                <option value="1">Sin existencia</option>
+                                <option value="2">Todos</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="d-flex flex-nowrap gap-4">
                         <div>
@@ -214,7 +232,8 @@
                             search: d.search.value,
                             columns: d.columns,
                             order: d.order,
-                            viewType: viewType
+                            enLinea: $('#selLinea').val(),
+                            esExistente: $('#selExistencia').val()
                         })
                         return data;
                     },
@@ -600,7 +619,9 @@
                         search: d.search.value,
                         columns: d.columns,
                         order: d.order,
-                        viewType: viewType
+                        viewType: viewType,
+                        enLinea: $('#selLinea').val(),
+                        esExistente: $('#selExistencia').val()
                     };
 
                     const queryRes = await fetch('https://portal.lovable.com.hn/lovableAdmin/api/zlo0058p/filtered-products-query', {
@@ -715,6 +736,9 @@
                     .search(this.value)
                     .draw();
             }
+        });
+        $('#selLinea, #selExistencia').on('change', function () {
+            table.draw();
         });
         function getTableHeight() {
             const tamanio = (window.innerHeight * 0.7 - 242) + "px";

@@ -81,7 +81,6 @@ if ($code == 200) {
   $_SESSION['PROVE2'] = $registros[0]['data'][0]['PROVE2'];
   $_SESSION['PERCXP'] = $registros[0]['data'][0]['PERCXP'];
   $_SESSION['PERFAC'] = $registros[0]['data'][0]['PERFAC'];
-  $_SESSION['PERREQ'] = $registros[0]['data'][0]['PERREQ'];
 }
 
 // Cerrar la conexión cURL
@@ -148,9 +147,9 @@ if ($name != '' && $ps != '') {
     ?>
     <script>
       // Establecer las cookies con los datos del usuario
-      var prove1 = "<?php echo isset($_SESSION['PROVE1'])? $_SESSION['PROVE1']: ''; ?>";
-      var prove2 = "<?php echo isset($_SESSION['PROVE2'])? $_SESSION['PROVE2']: ''; ?>";
-      var user = "<?php echo isset($_SESSION['CODUSU'])? $_SESSION['CODUSU']: ''; ?>";
+      var prove1 = "<?php echo isset($_SESSION['PROVE1']) ? $_SESSION['PROVE1'] : ''; ?>";
+      var prove2 = "<?php echo isset($_SESSION['PROVE2']) ? $_SESSION['PROVE2'] : ''; ?>";
+      var user = "<?php echo isset($_SESSION['CODUSU']) ? $_SESSION['CODUSU'] : ''; ?>";
       var fechaExpiracion = new Date();
       fechaExpiracion.setTime(fechaExpiracion.getTime() + 1 * 24 * 60 * 60 * 1000);
       var cookie1 = "prove1" + "=" + encodeURIComponent(prove1) + ";expires=" + fechaExpiracion.toUTCString() + ";path=/";
@@ -160,8 +159,8 @@ if ($name != '' && $ps != '') {
       var cookie3 = "codusu" + "=" + encodeURIComponent(user) + ";expires=" + fechaExpiracion.toUTCString() + ";path=/";
       document.cookie = cookie3;
       // Redirigir al usuario
-      location.href ="/Lovablehn.proveedores/";
-     </script>
+      location.href = "/Lovablehn.proveedores/";
+    </script>
     <?php
   } else {
     // Si 'PROVE1' y 'PROVE2' son 0, comprobar el valor de la variable de sesión 'val'
@@ -169,27 +168,27 @@ if ($name != '' && $ps != '') {
       // Si 'val' es 1, comprobar el nivel del usuario y redirigirlo en consecuencia
       if ($_SESSION['NIVEL'] == 1) {
         $_SESSION['INDEX'] = 'index.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/');
+        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/');
         $_SESSION['INDEX'] = "index.php";
-      } elseif ($_SESSION['NIVEL'] == 2){
+      } elseif ($_SESSION['NIVEL'] == 2) {
         $_SESSION['INDEX'] = 'homepage.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/homepage.php');
+        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/homepage.php');
         $_SESSION['INDEX'] = "homepage.php";
-      } elseif ($_SESSION['NIVEL'] == 3){
+      } elseif ($_SESSION['NIVEL'] == 3) {
         $_SESSION['INDEX'] = 'homepag.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/homepag.php');
-      } elseif ($_SESSION['NIVEL'] == 0){
+        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/homepag.php');
+      } elseif ($_SESSION['NIVEL'] == 0) {
         $_SESSION['INDEX'] = 'home.php';
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/home.php');
+        header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/home.php');
       }
     } else {
       // Si 'val' no es 1, redirigir al usuario a la página de login
       $_SESSION['val'] = "2";
-        header('Location: /'.$_SESSION['DEV'].'LovablePHP/login.php');
+      header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/login.php');
     }
   }
 } else {
   // Si el usuario o la contraseña están vacíos, redirigir al usuario a la página de login
-      header('Location: /'.$_SESSION['DEV'].'LovablePHP/login.php');
+  header('Location: /' . $_SESSION['DEV'] . 'LovablePHP/login.php');
 }
 ?>
