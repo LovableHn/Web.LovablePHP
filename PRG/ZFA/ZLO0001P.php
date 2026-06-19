@@ -4,9 +4,69 @@
 <head>
     <meta charset="utf-8">
     <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
+    <link rel="stylesheet" href="../../assets/css/vendors/select2.min.css">
     <style>
     .bg-secondary2 {
         background-color: #E7E7E7 !important;
+    }
+    /* Custom premium styles for Select2 */
+    .select2-container--default .select2-selection--multiple {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 8px !important;
+        min-height: 45px !important;
+        padding: 4px 8px !important;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+    }
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+        border-color: #86b7fe !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    }
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: #0d6efd !important;
+        border: none !important;
+        color: #fff !important;
+        border-radius: 6px !important;
+        padding: 3px 10px !important;
+        font-weight: 500 !important;
+        font-size: 0.85rem !important;
+        margin-top: 5px !important;
+    }
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        color: #fff !important;
+        margin-right: 5px !important;
+        border-right: none !important;
+        font-weight: bold !important;
+    }
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+        background-color: rgba(255, 255, 255, 0.2) !important;
+        color: #fff !important;
+    }
+    .select2-container--default .select2-search--inline .select2-search__field {
+        margin-top: 7px !important;
+        font-family: inherit !important;
+    }
+    .select2-dropdown {
+        border-radius: 12px !important;
+        border: 1px solid rgba(0, 0, 0, 0.15) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        overflow: hidden !important;
+        z-index: 1050 !important;
+    }
+    .select2-results__option {
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        margin: 4px 6px !important;
+        font-size: 0.9rem !important;
+    }
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+        background-color: #0d6efd !important;
+    }
+    .select2-container--default .select2-results__option[aria-selected=true] {
+        background-color: rgba(13, 110, 253, 0.15) !important;
+        color: #0d6efd !important;
     }
     </style>
 </head>
@@ -101,7 +161,7 @@
                             role="tab" tabindex="0">Anual</li>
                         <li id="tab3" class="tablist__tab text-center p-3 " aria-controls="panel1" aria-selected="true"
                             role="tab" tabindex="0">Promedio por Transacción</li>
-                        <li id="tab4" class="tablist__tab text-center p-3 float-sm-end" aria-controls="panel1" aria-selected="true"
+                        <li id="tab4" class="tablist__tab text-center p-3 float-sm-end" aria-controls="panelHistorico" aria-selected="true"
                             role="tab" tabindex="0"><svg class="svg-inline--fa fa-clock-rotate-left me-2" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="clock-rotate-left" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"></path></svg>
                             Consulta Historica</li>
                     </ul>
@@ -177,6 +237,67 @@
                             </table>
                         </div>
                     </div>
+                    
+                    <!-- Panel Histórico -->
+                    <div id="panelHistorico" class="tablist__panel p-3 d-none" aria-labelledby="tab4" role="tabpanel">
+                        <!-- Controles de Filtros Históricos -->
+                        <div class="card mb-4 border-0 shadow-sm" style="background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border-radius: 12px;">
+                            <div class="card-body p-3">
+                                <div class="row align-items-end">
+                                    <div class="col-sm-12 col-md-3 mb-2 mb-md-0">
+                                        <label class="fw-bold text-secondary mb-1" style="font-size: 0.9rem;">
+                                            <i class="fa-solid fa-calendar-days me-1"></i> Años a comparar:
+                                        </label>
+                                        <input type="number" class="form-control border-0 shadow-sm text-center" id="aniosHistorico" value="5" min="1" max="50" style="border-radius: 8px; height: 45px;">
+                                    </div>
+                                    <div class="col-sm-12 col-md-6 mb-2 mb-md-0">
+                                        <label class="fw-bold text-secondary mb-1" style="font-size: 0.9rem;">
+                                            <i class="fa-solid fa-store me-1"></i> Tiendas a incluir:
+                                        </label>
+                                        <select class="form-select border-0 shadow-sm" id="tiendasHistorico" multiple="multiple" style="border-radius: 8px; height: 45px;">
+                                            <!-- Las tiendas se cargarán dinámicamente -->
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3">
+                                        <button type="button" class="btn btn-primary w-100 fw-bold shadow-sm d-flex align-items-center justify-content-center" id="btnCargarHistorico" style="border-radius: 8px; height: 45px; background: linear-gradient(135deg, #0d6efd, #0a58ca); border: none;">
+                                            <i class="fa-solid fa-arrows-rotate me-2"></i> Actualizar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contenedores de Gráficos -->
+                        <div class="row">
+                            <div class="col-lg-6 col-12 mb-4">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+                                    <div class="card-header bg-white border-0 pt-3 pb-0 d-flex align-items-center justify-content-between">
+                                        <h5 class="card-title fw-bold text-dark mb-0" style="font-size: 1.1rem;">
+                                            <i class="fa-solid fa-chart-line text-primary me-2"></i>Comparativa Anual
+                                        </h5>
+                                        <span class="badge bg-light text-dark shadow-sm py-2 px-3 fw-semibold" style="font-size: 0.8rem;" id="badgeAnioFiltro">Anual</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="chartAnualContainer" style="width: 100%; height: 450px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-6 col-12 mb-4">
+                                <div class="card border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
+                                    <div class="card-header bg-white border-0 pt-3 pb-0 d-flex align-items-center justify-content-between">
+                                        <h5 class="card-title fw-bold text-dark mb-0" style="font-size: 1.1rem;">
+                                            <i class="fa-solid fa-chart-area text-success me-2"></i>Comparativa Mensual
+                                        </h5>
+                                        <span class="badge bg-light text-dark shadow-sm py-2 px-3 fw-semibold" style="font-size: 0.8rem;" id="badgeMensualFiltro">Mes a Mes</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="chartMensualContainer" style="width: 100%; height: 450px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -186,6 +307,7 @@
     <div class="footer bg-blck flex-grow-1 d-flex justify-content-center">
         <p class="bggray responsive-font-example"><i>Lovable de Honduras S.A. de C.V</i></p>
     </div>
+    <script src="../../assets/js/vendors/select2.min.js"></script>
     <?php include '../../assets/js/PRG/ZFA/ZLO0001P/ZLO0001P.php'; ?>
 </body>
 
